@@ -32,7 +32,7 @@ window.ADS = {
   naver: {
     mid: [],
     bottom: [
-      { name: "건강식품", text: "", link: "https://naver.me/FIcu9oHO" }
+      // { name: "상품 이름", text: "", link: "https://naver.me/..." }  ← 쇼핑커넥트에서 받은 제휴 링크
     ]
   },
   // 광고가 없을 때 '광고 자리(병원 광고 문의)' 빈 칸을 보여줄지 (true=보여줌, false=숨김)
