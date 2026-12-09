@@ -250,11 +250,15 @@ function recent(){const r=store.get();$("#recent").innerHTML=r.length?`<span cla
 let deferred=null;
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 const inFrame=(()=>{try{return window.self!==window.top}catch(x){return true}})();
+const UA=navigator.userAgent;
+const how=/iphone|ipad|ipod/i.test(UA)?"사파리 아래 공유 버튼(□↑) → '홈 화면에 추가'를 눌러 주세요."
+  :/SamsungBrowser/i.test(UA)?"삼성 인터넷: 주소창 오른쪽 설치 아이콘(↓)을 누르거나, 아래 메뉴(≡) → '현재 페이지 추가' → '홈 화면'을 눌러 주세요."
+  :"크롬: 오른쪽 위 메뉴(⋮) → '앱 설치' 또는 '홈 화면에 추가'를 눌러 주세요.";
+if(inFrame){$("#install").style.display="inline-block";$("#install").addEventListener("click",()=>{$("#installmsg").textContent="여기서는 설치가 안 돼요. 휴대폰 인터넷에서 lsungminlee.github.io/hospital-guide 를 열고 이 버튼을 눌러 주세요."})}
 if(!standalone&&!inFrame){
-  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  if(ios){$("#installmsg").textContent="아이폰은 사파리 아래 공유 버튼(□↑) → '홈 화면에 추가'를 누르면 앱처럼 설치돼요."}
-  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("#install").style.display="inline-block"});
-  $("#install").addEventListener("click",async()=>{if(!deferred){$("#installmsg").textContent="크롬 메뉴(⋮) → '앱 설치' 또는 '홈 화면에 추가'를 눌러 주세요.";return}
+  $("#install").style.display="inline-block";
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
+  $("#install").addEventListener("click",async()=>{if(!deferred){$("#installmsg").textContent=how;return}
     deferred.prompt();const r=await deferred.userChoice;deferred=null;$("#install").style.display="none";
     $("#installmsg").textContent=r.outcome==="accepted"?"설치했어요. 홈 화면의 '병원가이드' 아이콘으로 여세요.":"나중에 다시 눌러 설치할 수 있어요."});
   window.addEventListener("appinstalled",()=>{$("#install").style.display="none"});
