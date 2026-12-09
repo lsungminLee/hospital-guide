@@ -58,6 +58,7 @@ button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:12px;m
 .links a.go span{color:inherit;opacity:.85}
 .none{font-size:16px}
 #recent:empty{display:none}
+.hb{display:block;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);color:var(--ink);text-decoration:none;text-align:left}.hb img{display:block;width:100%;height:auto}.hb div{padding:12px 14px}.hb b{display:block;font-size:18px}.hb small{display:block;color:var(--mute);font-size:14px}.hb .t{display:inline-block;margin-top:8px;font-weight:700;color:var(--main)}.ad .why{font-size:12px;color:var(--mute);margin:4px 0 0;text-align:left}#adask{display:none;font-size:14px;text-align:center;margin:0 0 8px}#adask a{color:var(--main)}
 .ad{display:none;margin:0 0 16px;text-align:center}.ad .lab{font-size:12px;color:var(--mute);margin:0 0 4px;text-align:left}.ad ins{margin:0 auto}
 .notice{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
 .notice b{color:var(--ink)}
@@ -198,6 +199,7 @@ main{padding-bottom:90px}
 
   <div class="ad" id="ad-bottom" aria-label="광고"><p class="lab">광고</p></div>
 
+  <p id="adask"></p>
   <p class="notice"><b>꼭 읽어주세요.</b> 이 앱은 진료과를 고를 때 참고하라고 만든 안내용이에요. 의사의 진단이나 치료를 대신하지 않아요. 증상이 심하거나 갑자기 나빠지면 바로 119(응급)에 전화하세요. 병원 운영 시간과 진료 여부는 방문 전에 병원에 꼭 확인하세요.</p>
 </main>
 
@@ -275,10 +277,20 @@ function ads(){
   const A=window.ADS;if(!A)return;
   let kakao=false,google=false;
   const id=v=>/^[A-Za-z0-9_-]+$/.test(v||"");
+  const today=new Date().toISOString().slice(0,10),H=A.house||{},hk={mid:"top",bottom:"bottom"};
+  const okUrl=u=>/^(https:\/\/|ads\/)/.test(u||"");
   ["mid","bottom"].forEach(k=>{
     const box=$("#ad-"+k);if(!box)return;
     const f=A.adfit&&A.adfit[k],g=A.adsense||{};
-    if(f&&id(f.unit)){
+    const hs=(H[hk[k]]||[]).filter(x=>x&&x.name&&(!x.until||x.until>=today));
+    if(hs.length){
+      const x=hs[Math.floor(Math.random()*hs.length)],tel=(x.tel||"").replace(/[^0-9]/g,"");
+      const href=okUrl(x.link)?x.link:(tel?"tel:"+tel:"");
+      const inner=`${okUrl(x.img)?`<img src="${esc(x.img)}" alt="${esc(x.name)} 광고" loading="lazy">`:""}<div><b>${esc(x.name)}</b>${x.text?`<small>${esc(x.text)}</small>`:""}${tel?`<span class="t">📞 ${esc(x.tel)}</span>`:""}</div>`;
+      box.insertAdjacentHTML("beforeend",href?`<a class="hb" href="${esc(href)}" target="_blank" rel="noopener sponsored">${inner}</a>`:`<div class="hb">${inner}</div>`);
+      box.insertAdjacentHTML("beforeend",`<p class="why">광고비를 받고 싣는 광고예요. 앱이 추천하는 병원이 아니에요.</p>`);
+      box.style.display="block";
+    }else if(f&&id(f.unit)){
       const w=+f.width||320,h=+f.height||50,cb="adFail_"+k;
       window[cb]=()=>{box.style.display="none"};
       box.insertAdjacentHTML("beforeend",`<ins class="kakao_ad_area" style="display:none;" data-ad-unit="${f.unit}" data-ad-width="${w}" data-ad-height="${h}" data-ad-onfail="${cb}"></ins>`);
@@ -288,6 +300,11 @@ function ads(){
       box.style.display="block";google=true;
     }
   });
+  const C=A.contact||{},ct=[];
+  if(/[0-9]/.test(C.tel||""))ct.push(`<a href="tel:${esc(C.tel.replace(/[^0-9]/g,""))}">전화 ${esc(C.tel)}</a>`);
+  if(/^[^@\s]+@[^@\s]+$/.test(C.email||""))ct.push(`<a href="mailto:${esc(C.email)}?subject=${encodeURIComponent("병원가이드 광고 문의")}">메일</a>`);
+  if(/^https:\/\//.test(C.kakao||""))ct.push(`<a href="${esc(C.kakao)}" target="_blank" rel="noopener">카카오톡</a>`);
+  if(ct.length){$("#adask").innerHTML="🏥 병원 광고 문의: "+ct.join(" · ");$("#adask").style.display="block"}
   const load=src=>{const t=document.createElement("script");t.async=true;t.src=src;t.charset="utf-8";if(src.includes("googlesyndication"))t.crossOrigin="anonymous";document.body.appendChild(t);return t};
   if(kakao)load("https://t1.kakaocdn.net/kas/static/ba.min.js");
   if(google){load("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+A.adsense.client);
