@@ -1,5 +1,5 @@
-// 진료과 길잡이 서비스워커: 앱 화면은 저장해 두고, 응급실 자료는 항상 새로 받기
-const C = "jg-v1";
+// 병원가이드 서비스워커: 앱 화면은 저장해 두고, 응급실 자료는 항상 새로 받기
+const C = "jg-v2";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k))))); self.clients.claim(); });

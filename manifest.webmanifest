@@ -1,6 +1,6 @@
 {
-  "name": "진료과 길잡이",
-  "short_name": "진료과 길잡이",
+  "name": "병원가이드",
+  "short_name": "병원가이드",
   "description": "증상으로 진료과를 찾고, 근처 병원·응급실·택시·119까지 연결하는 안내 앱 (진료과 안내 참고용)",
   "lang": "ko",
   "id": "/hospital-guide/",
