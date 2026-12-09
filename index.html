@@ -298,6 +298,9 @@ function ads(){
     }else if(id(g.client)&&id(g[k])){
       box.insertAdjacentHTML("beforeend",`<ins class="adsbygoogle" style="display:block" data-ad-client="${g.client}" data-ad-slot="${g[k]}" data-ad-format="auto" data-full-width-responsive="true"></ins>`);
       box.style.display="block";google=true;
+    }else if(A.showEmpty){
+      box.insertAdjacentHTML("beforeend",`<div class="hb" style="border-style:dashed;text-align:center"><div><b>광고 자리</b><small>이 자리에 병원 광고를 실을 수 있어요. 아래 '병원 광고 문의'로 연락 주세요.</small></div></div>`);
+      box.style.display="block";
     }
   });
   const C=A.contact||{},ct=[];

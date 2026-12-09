@@ -18,6 +18,8 @@ window.ADS = {
     bottom: [
     ]
   },
+  // 광고가 없을 때 '광고 자리(병원 광고 문의)' 빈 칸을 보여줄지 (true=보여줌, false=숨김)
+  showEmpty: true,
   // 광고 문의 받을 연락처 (비어 있으면 '광고 문의' 버튼이 안 보여요)
   contact: { tel: "", email: "", kakao: "" },
 
