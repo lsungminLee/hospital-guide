@@ -21,7 +21,8 @@ window.ADS = {
   // 광고가 없을 때 '광고 자리(병원 광고 문의)' 빈 칸을 보여줄지 (true=보여줌, false=숨김)
   showEmpty: true,
   // 광고 문의 받을 연락처 (비어 있으면 '광고 문의' 버튼이 안 보여요)
-  contact: { tel: "", email: "", kakao: "" },
+  //  email은 스팸 수집을 줄이려고 ["아이디", "도메인"] 두 조각으로 나눠 적어요.
+  contact: { tel: "", email: ["speedlsk", "naver.com"], kakao: "" },
 
   // 카카오 애드핏: 애드핏 화면 > 광고단위 만들기 후 'DAN-...' 으로 시작하는 ID를 넣어요.
   //  - mid: 병원 찾기(지도) 아래 자리,  bottom: 맨 아래 안내문 위 자리

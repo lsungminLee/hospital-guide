@@ -305,7 +305,8 @@ function ads(){
   });
   const C=A.contact||{},ct=[];
   if(/[0-9]/.test(C.tel||""))ct.push(`<a href="tel:${esc(C.tel.replace(/[^0-9]/g,""))}">전화 ${esc(C.tel)}</a>`);
-  if(/^[^@\s]+@[^@\s]+$/.test(C.email||""))ct.push(`<a href="mailto:${esc(C.email)}?subject=${encodeURIComponent("병원가이드 광고 문의")}">메일</a>`);
+  const em=Array.isArray(C.email)?C.email.join("\u0040"):(C.email||"");
+  if(/^[^@\s]+@[^@\s]+$/.test(em))ct.push(`<a href="mailto:${esc(em)}?subject=${encodeURIComponent("병원가이드 광고 문의")}&body=${encodeURIComponent("병원 이름:\n연락처:\n원하는 광고 자리(위/아래):\n광고 기간:\n문의 내용:\n")}">✉️ 메일 보내기</a>`);
   if(/^https:\/\//.test(C.kakao||""))ct.push(`<a href="${esc(C.kakao)}" target="_blank" rel="noopener">카카오톡</a>`);
   if(ct.length){$("#adask").innerHTML="🏥 병원 광고 문의: "+ct.join(" · ");$("#adask").style.display="block"}
   const load=src=>{const t=document.createElement("script");t.async=true;t.src=src;t.charset="utf-8";if(src.includes("googlesyndication"))t.crossOrigin="anonymous";document.body.appendChild(t);return t};
