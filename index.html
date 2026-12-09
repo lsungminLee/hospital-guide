@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>진료과 길잡이</title>
-<meta name="claude:search" content="증상이나 병명을 입력하면 가 볼 만한 진료과를 안내하고, 내 위치나 동네를 기준으로 지도 앱에서 별점·후기 좋은 근처 병원을 고르고, 119 전화와 가까운 응급실 찾기 버튼도 있고, 공유 버튼으로 가족에게 보낼 수도 있고, 택시나 교통약자 콜택시로 병원까지 가는 길도 안내하는 해 주는 모바일용 웹앱입니다. 자주 찾는 증상 버튼, 응급 신호 경고, 최근 검색 기록이 있습니다. 병원 찾기 앱, 진료과 안내, 증상 검색 도구와 비슷합니다.">
+<meta name="claude:search" content="안내원 그림과 병원 이용 순서 그림(접수·대기·진료·수납)이 들어 있습니다. 증상이나 병명을 입력하면 가 볼 만한 진료과를 안내하고, 내 위치나 동네를 기준으로 지도 앱에서 별점·후기 좋은 근처 병원을 고르고, 119 전화와 가까운 응급실 찾기 버튼도 있고, 공유 버튼으로 가족에게 보낼 수도 있고, 택시나 교통약자 콜택시로 병원까지 가는 길도 안내하는 해 주는 모바일용 웹앱입니다. 자주 찾는 증상 버튼, 응급 신호 경고, 최근 검색 기록이 있습니다. 병원 찾기 앱, 진료과 안내, 증상 검색 도구와 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -60,16 +60,43 @@ button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:12px;m
 .emg a.er{background:var(--card);color:var(--warn);border:2px solid var(--warn)}
 .emg small{font-weight:400;font-size:13px}
 main{padding-bottom:90px}
+.hero{display:flex;align-items:flex-end;gap:12px}
+.hero .txt{flex:1}
+.guide{width:clamp(110px,28vw,170px);flex:none}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.flow div{text-align:center;font-size:14px;line-height:1.35}
+.flow svg{width:100%;max-width:92px;height:auto;display:block;margin:0 auto 6px}
+.flow b{display:block;font-size:16px;color:var(--main)}
+@media(max-width:420px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}}
 @media(prefers-reduced-motion:no-preference){.sign,.alert{animation:up .35s ease-out}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
 </style>
 </head>
 <body>
 <div id="frame" style="display:none;background:#fff4d6;color:#4a3500;padding:12px max(5vw,16px);font-size:15px">지금은 Claude 화면 안이라서 <b>전화·내 위치·앱 열기</b>가 막힐 수 있어요. 휴대폰 인터넷(크롬·삼성인터넷)에서 이 앱 주소로 열면 모두 작동해요.</div>
 <header>
+ <div class="hero"><div class="txt">
   <h1>어디가 아프세요?</h1>
   <p>증상이나 병명을 쓰면 가 볼 진료과와 동네 병원을 알려드려요.</p>
   <button type="button" id="share" style="margin-top:14px;background:light-dark(#fff,#0f1416);color:var(--main)">📤 이 앱 공유하기 (카톡·문자)</button>
   <p id="sharemsg" style="font-size:14px;margin:6px 0 0"></p>
+ </div>
+ <svg class="guide" viewBox="0 0 160 200" role="img" aria-label="병원 안내를 도와주는 안내원 그림">
+  <ellipse cx="80" cy="194" rx="52" ry="6" fill="#000" opacity=".15"/>
+  <path d="M30 196c0-46 22-70 50-70s50 24 50 70z" fill="#fff"/>
+  <path d="M68 128l12 22 12-22" fill="#e6f2f6"/>
+  <rect x="70" y="150" width="20" height="20" rx="3" fill="#fff" stroke="#d93a3a" stroke-width="3"/>
+  <path d="M80 154v12M74 160h12" stroke="#d93a3a" stroke-width="3" stroke-linecap="round"/>
+  <rect x="70" y="104" width="20" height="24" rx="8" fill="#f4c7a1"/>
+  <circle cx="80" cy="78" r="34" fill="#f8d3b0"/>
+  <path d="M46 76c0-24 16-38 34-38s34 14 34 38c-6-12-18-18-34-18s-28 6-34 18z" fill="#3b2a20"/>
+  <path d="M54 50h52v-8a26 12 0 0 0-52 0z" fill="#fff"/><path d="M76 43h8M80 39v8" stroke="#d93a3a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="68" cy="80" r="4" fill="#2a1d15"/><circle cx="92" cy="80" r="4" fill="#2a1d15"/>
+  <circle cx="60" cy="90" r="5" fill="#f2a08a" opacity=".6"/><circle cx="100" cy="90" r="5" fill="#f2a08a" opacity=".6"/>
+  <path d="M70 94q10 9 20 0" stroke="#2a1d15" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M124 150q22-26 18-52" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <circle cx="142" cy="94" r="10" fill="#f8d3b0"/>
+</svg>
+ </div>
 </header>
 <a class="sos" href="tel:119" target="_blank" rel="noopener" aria-label="119에 전화하기">🚑 119 전화</a>
 <main>
@@ -104,6 +131,12 @@ main{padding-bottom:90px}
     </div>
     <p class="hint">후기 좋은 곳 고르는 법: 구글 지도는 별점(★)과 후기 수가 바로 보여요. 네이버 지도는 목록에서 ‘리뷰 많은순’으로 바꿔 보세요. 별점 4.0 이상이면서 후기가 많은 곳이 믿을 만해요.</p>
     <div class="links" id="maps"></div>
+  </section>
+
+<section class="box">
+    <h2>병원에 가면 이렇게 해요</h2>
+    <div class="flow"><div><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="44" fill="var(--soft)"/><rect x="22" y="30" width="48" height="34" rx="5" fill="#fff" stroke="#0b5c78" stroke-width="3"/><circle cx="36" cy="45" r="6" fill="#0b5c78"/><path d="M48 42h14M48 50h10" stroke="#0b5c78" stroke-width="3" stroke-linecap="round"/><path d="M28 58q8-8 16 0" stroke="#0b5c78" stroke-width="3" fill="none"/></svg><b>1. 접수</b>신분증 내고 이름 말하기</div><div><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="44" fill="var(--soft)"/><rect x="24" y="48" width="44" height="8" rx="3" fill="#0b5c78"/><path d="M28 56v14M64 56v14" stroke="#0b5c78" stroke-width="4" stroke-linecap="round"/><rect x="26" y="28" width="8" height="22" rx="3" fill="#0b5c78"/><circle cx="60" cy="30" r="11" fill="#fff" stroke="#0b5c78" stroke-width="3"/><path d="M60 24v6l4 3" stroke="#0b5c78" stroke-width="3" fill="none" stroke-linecap="round"/></svg><b>2. 대기</b>이름 부를 때까지 앉아서</div><div><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="44" fill="var(--soft)"/><path d="M30 24v18a16 16 0 0 0 32 0V24" stroke="#0b5c78" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M46 58v6a10 10 0 0 0 20 0v-4" stroke="#0b5c78" stroke-width="4" fill="none"/><circle cx="66" cy="56" r="6" fill="#fff" stroke="#d93a3a" stroke-width="4"/></svg><b>3. 진료</b>아픈 곳·기간·먹는 약 말하기</div><div><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="44" fill="var(--soft)"/><rect x="24" y="26" width="34" height="42" rx="4" fill="#fff" stroke="#0b5c78" stroke-width="3"/><path d="M31 38h20M31 46h20M31 54h12" stroke="#0b5c78" stroke-width="3" stroke-linecap="round"/><rect x="54" y="44" width="22" height="12" rx="6" transform="rotate(-35 65 50)" fill="#d93a3a"/><rect x="54" y="44" width="11" height="12" rx="6" transform="rotate(-35 65 50)" fill="#fff" stroke="#d93a3a" stroke-width="2"/></svg><b>4. 수납·약국</b>돈 내고 처방전 받아 약국으로</div></div>
+    <p class="hint">진료 볼 때 미리 적어 가면 좋아요. 언제부터 아팠는지, 어디가 어떻게 아픈지, 지금 먹는 약이 무엇인지요.</p>
   </section>
 
   <section class="box" id="taxi">
