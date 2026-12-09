@@ -58,6 +58,7 @@ button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:12px;m
 .links a.go span{color:inherit;opacity:.85}
 .none{font-size:16px}
 #recent:empty{display:none}
+.ad{display:none;margin:0 0 16px;text-align:center}.ad .lab{font-size:12px;color:var(--mute);margin:0 0 4px;text-align:left}.ad ins{margin:0 auto}
 .notice{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
 .notice b{color:var(--ink)}
 .sos{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;display:flex;align-items:center;gap:6px;background:var(--warn);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:0 20px;min-height:56px;border-radius:30px;box-shadow:0 6px 20px rgb(217 58 58/.45)}
@@ -156,6 +157,8 @@ main{padding-bottom:90px}
 
   </section>
 
+<div class="ad" id="ad-mid" aria-label="광고"><p class="lab">광고</p></div>
+
 <section class="box">
     <h2>병원에 가면 이렇게 해요</h2>
     <div class="flow"><div><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="44" fill="var(--soft)"/><rect x="22" y="30" width="48" height="34" rx="5" fill="#fff" stroke="#0b5c78" stroke-width="3"/><circle cx="36" cy="45" r="6" fill="#0b5c78"/><path d="M48 42h14M48 50h10" stroke="#0b5c78" stroke-width="3" stroke-linecap="round"/><path d="M28 58q8-8 16 0" stroke="#0b5c78" stroke-width="3" fill="none"/></svg><b>1. 접수</b>신분증 내고 이름 말하기</div><div><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="44" fill="var(--soft)"/><rect x="24" y="48" width="44" height="8" rx="3" fill="#0b5c78"/><path d="M28 56v14M64 56v14" stroke="#0b5c78" stroke-width="4" stroke-linecap="round"/><rect x="26" y="28" width="8" height="22" rx="3" fill="#0b5c78"/><circle cx="60" cy="30" r="11" fill="#fff" stroke="#0b5c78" stroke-width="3"/><path d="M60 24v6l4 3" stroke="#0b5c78" stroke-width="3" fill="none" stroke-linecap="round"/></svg><b>2. 대기</b>이름 부를 때까지 앉아서</div><div><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="44" fill="var(--soft)"/><path d="M30 24v18a16 16 0 0 0 32 0V24" stroke="#0b5c78" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M46 58v6a10 10 0 0 0 20 0v-4" stroke="#0b5c78" stroke-width="4" fill="none"/><circle cx="66" cy="56" r="6" fill="#fff" stroke="#d93a3a" stroke-width="4"/></svg><b>3. 진료</b>아픈 곳·기간·먹는 약 말하기</div><div><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="44" fill="var(--soft)"/><rect x="24" y="26" width="34" height="42" rx="4" fill="#fff" stroke="#0b5c78" stroke-width="3"/><path d="M31 38h20M31 46h20M31 54h12" stroke="#0b5c78" stroke-width="3" stroke-linecap="round"/><rect x="54" y="44" width="22" height="12" rx="6" transform="rotate(-35 65 50)" fill="#d93a3a"/><rect x="54" y="44" width="11" height="12" rx="6" transform="rotate(-35 65 50)" fill="#fff" stroke="#d93a3a" stroke-width="2"/></svg><b>4. 수납·약국</b>돈 내고 처방전 받아 약국으로</div></div>
@@ -193,10 +196,13 @@ main{padding-bottom:90px}
     <p class="hint" id="affnote"></p>
   </section>
 
+  <div class="ad" id="ad-bottom" aria-label="광고"><p class="lab">광고</p></div>
+
   <p class="notice"><b>꼭 읽어주세요.</b> 이 앱은 진료과를 고를 때 참고하라고 만든 안내용이에요. 의사의 진단이나 치료를 대신하지 않아요. 증상이 심하거나 갑자기 나빠지면 바로 119(응급)에 전화하세요. 병원 운영 시간과 진료 여부는 방문 전에 병원에 꼭 확인하세요.</p>
 </main>
 
 <script src="partners.js"></script>
+<script src="ads.js"></script>
 <script>
 {
 const R=[
@@ -265,6 +271,28 @@ if(!standalone&&!inFrame){
   if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 }
 let pos=null;
+function ads(){
+  const A=window.ADS;if(!A)return;
+  let kakao=false,google=false;
+  const id=v=>/^[A-Za-z0-9_-]+$/.test(v||"");
+  ["mid","bottom"].forEach(k=>{
+    const box=$("#ad-"+k);if(!box)return;
+    const f=A.adfit&&A.adfit[k],g=A.adsense||{};
+    if(f&&id(f.unit)){
+      const w=+f.width||320,h=+f.height||50,cb="adFail_"+k;
+      window[cb]=()=>{box.style.display="none"};
+      box.insertAdjacentHTML("beforeend",`<ins class="kakao_ad_area" style="display:none;" data-ad-unit="${f.unit}" data-ad-width="${w}" data-ad-height="${h}" data-ad-onfail="${cb}"></ins>`);
+      box.style.display="block";kakao=true;
+    }else if(id(g.client)&&id(g[k])){
+      box.insertAdjacentHTML("beforeend",`<ins class="adsbygoogle" style="display:block" data-ad-client="${g.client}" data-ad-slot="${g[k]}" data-ad-format="auto" data-full-width-responsive="true"></ins>`);
+      box.style.display="block";google=true;
+    }
+  });
+  const load=src=>{const t=document.createElement("script");t.async=true;t.src=src;t.charset="utf-8";if(src.includes("googlesyndication"))t.crossOrigin="anonymous";document.body.appendChild(t);return t};
+  if(kakao)load("https://t1.kakaocdn.net/kas/static/ba.min.js");
+  if(google){load("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+A.adsense.client);
+    document.querySelectorAll("ins.adsbygoogle").forEach(()=>{(window.adsbygoogle=window.adsbygoogle||[]).push({})})}
+}
 function aff(){
   const P=window.PARTNERS;if(!P)return;
   const ok=x=>x&&x.name&&/^https:\/\//.test(x.url||"");
@@ -346,7 +374,7 @@ try{$("#dest").value=localStorage.getItem("jg_dest")||""}catch(x){}
 
 try{$("#area").value=localStorage.getItem("jg_area")||""}catch(x){}
 try{if(window.self!==window.top)$("#frame").style.display="block"}catch(x){$("#frame").style.display="block"}
-recent();maps();locate();aff();
+recent();maps();locate();aff();ads();
 $("#dest").addEventListener("change",aff);
 }
 </script>
