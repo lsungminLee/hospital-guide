@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>진료과 길잡이</title>
-<meta name="claude:search" content="증상이나 병명을 입력하면 가 볼 만한 진료과를 안내하고, 내 위치나 동네를 기준으로 지도 앱에서 별점·후기 좋은 근처 병원을 고르고, 119 전화와 가까운 응급실 찾기 버튼도 있고, 택시나 교통약자 콜택시로 병원까지 가는 길도 안내하는 해 주는 모바일용 웹앱입니다. 자주 찾는 증상 버튼, 응급 신호 경고, 최근 검색 기록이 있습니다. 병원 찾기 앱, 진료과 안내, 증상 검색 도구와 비슷합니다.">
+<meta name="claude:search" content="증상이나 병명을 입력하면 가 볼 만한 진료과를 안내하고, 내 위치나 동네를 기준으로 지도 앱에서 별점·후기 좋은 근처 병원을 고르고, 119 전화와 가까운 응급실 찾기 버튼도 있고, 공유 버튼으로 가족에게 보낼 수도 있고, 택시나 교통약자 콜택시로 병원까지 가는 길도 안내하는 해 주는 모바일용 웹앱입니다. 자주 찾는 증상 버튼, 응급 신호 경고, 최근 검색 기록이 있습니다. 병원 찾기 앱, 진료과 안내, 증상 검색 도구와 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -68,6 +68,8 @@ main{padding-bottom:90px}
 <header>
   <h1>어디가 아프세요?</h1>
   <p>증상이나 병명을 쓰면 가 볼 진료과와 동네 병원을 알려드려요.</p>
+  <button type="button" id="share" style="margin-top:14px;background:light-dark(#fff,#0f1416);color:var(--main)">📤 이 앱 공유하기 (카톡·문자)</button>
+  <p id="sharemsg" style="font-size:14px;margin:6px 0 0"></p>
 </header>
 <a class="sos" href="tel:119" target="_blank" rel="noopener" aria-label="119에 전화하기">🚑 119 전화</a>
 <main>
@@ -220,6 +222,11 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b
 $("#f").addEventListener("submit",ev=>{ev.preventDefault();show($("#q").value)});
 $("#area").addEventListener("input",maps);
 $("#gps").addEventListener("click",locate);
+const APP="https://lsungminlee.github.io/hospital-guide/";
+$("#share").addEventListener("click",async()=>{const m=$("#sharemsg");
+  if(navigator.share){try{await navigator.share({title:"진료과 길잡이",text:"아플 때 어느 과로 갈지 알려주고, 병원·택시·119까지 연결해 주는 앱이에요.",url:APP});return}catch(x){if(x&&x.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(APP);m.textContent="주소를 복사했어요. 카톡에 붙여 넣어 보내세요."}catch(x){m.textContent="주소: "+APP}});
+
 $("#copy").addEventListener("click",async()=>{const v=norm($("#dest").value),m=$("#copymsg");if(!v){m.textContent="먼저 병원 이름을 적어 주세요.";$("#dest").focus();return}
   try{await navigator.clipboard.writeText(v);m.textContent="복사했어요. 택시 앱 목적지 칸을 길게 눌러 붙여 넣으세요."}catch(x){$("#dest").select();m.textContent="자동 복사가 안 돼요. 글자를 길게 눌러 복사해 주세요."}
   try{localStorage.setItem("jg_dest",v)}catch(x){}});
