@@ -290,6 +290,10 @@ function ads(){
       box.insertAdjacentHTML("beforeend",href?`<a class="hb" href="${esc(href)}" target="_blank" rel="noopener sponsored">${inner}</a>`:`<div class="hb">${inner}</div>`);
       box.insertAdjacentHTML("beforeend",`<p class="why">광고비를 받고 싣는 광고예요. 앱이 추천하는 병원이 아니에요.</p>`);
       box.style.display="block";
+    }else if(((A.coupang||{})[k]||[]).some(x=>x&&x.name&&/^https:\/\/link\.coupang\.com\//.test(x.link||""))){
+      const cs=A.coupang[k].filter(x=>x&&x.name&&/^https:\/\/link\.coupang\.com\//.test(x.link||"")),x=cs[Math.floor(Math.random()*cs.length)];
+      box.insertAdjacentHTML("beforeend",`<a class="hb" href="${esc(x.link)}" target="_blank" rel="noopener sponsored"><div><b>${esc(x.name)}</b>${x.text?`<small>${esc(x.text)}</small>`:""}<span class="t">쿠팡에서 보기 ›</span></div></a><p class="why">이 광고는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>`);
+      box.style.display="block";
     }else if(f&&id(f.unit)){
       const w=+f.width||320,h=+f.height||50,cb="adFail_"+k;
       window[cb]=()=>{box.style.display="none"};
