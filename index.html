@@ -279,6 +279,9 @@ function ads(){
   const id=v=>/^[A-Za-z0-9_-]+$/.test(v||"");
   const today=new Date().toISOString().slice(0,10),H=A.house||{},hk={mid:"top",bottom:"bottom"};
   const okUrl=u=>/^(https:\/\/|ads\/)/.test(u||"");
+  const shop=k=>[
+    ...((A.coupang||{})[k]||[]).filter(x=>x&&x.name&&/^https:\/\/link\.coupang\.com\//.test(x.link||"")).map(x=>({...x,src:"쿠팡",note:"이 광고는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."})),
+    ...((A.naver||{})[k]||[]).filter(x=>x&&x.name&&/^https:\/\/(naver\.me|[a-z.]*naver\.com)\//.test(x.link||"")).map(x=>({...x,src:"네이버",note:"이 광고는 네이버 쇼핑커넥트 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다."}))];
   ["mid","bottom"].forEach(k=>{
     const box=$("#ad-"+k);if(!box)return;
     const f=A.adfit&&A.adfit[k],g=A.adsense||{};
@@ -290,9 +293,9 @@ function ads(){
       box.insertAdjacentHTML("beforeend",href?`<a class="hb" href="${esc(href)}" target="_blank" rel="noopener sponsored">${inner}</a>`:`<div class="hb">${inner}</div>`);
       box.insertAdjacentHTML("beforeend",`<p class="why">광고비를 받고 싣는 광고예요. 앱이 추천하는 병원이 아니에요.</p>`);
       box.style.display="block";
-    }else if(((A.coupang||{})[k]||[]).some(x=>x&&x.name&&/^https:\/\/link\.coupang\.com\//.test(x.link||""))){
-      const cs=A.coupang[k].filter(x=>x&&x.name&&/^https:\/\/link\.coupang\.com\//.test(x.link||"")),x=cs[Math.floor(Math.random()*cs.length)];
-      box.insertAdjacentHTML("beforeend",`<a class="hb" href="${esc(x.link)}" target="_blank" rel="noopener sponsored"><div><b>${esc(x.name)}</b>${x.text?`<small>${esc(x.text)}</small>`:""}<span class="t">쿠팡에서 보기 ›</span></div></a><p class="why">이 광고는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>`);
+    }else if(shop(k).length){
+      const cs=shop(k),x=cs[Math.floor(Math.random()*cs.length)];
+      box.insertAdjacentHTML("beforeend",`<a class="hb" href="${esc(x.link)}" target="_blank" rel="noopener sponsored"><div><b>${esc(x.name)}</b>${x.text?`<small>${esc(x.text)}</small>`:""}<span class="t">${x.src}에서 보기 ›</span></div></a><p class="why">${x.note}</p>`);
       box.style.display="block";
     }else if(f&&id(f.unit)){
       const w=+f.width||320,h=+f.height||50,cb="adFail_"+k;
