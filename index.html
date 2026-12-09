@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>진료과 길잡이</title>
-<meta name="claude:search" content="안내원 그림과 병원 이용 순서 그림(접수·대기·진료·수납)이 들어 있습니다. 증상이나 병명을 입력하면 가 볼 만한 진료과를 안내하고, 내 위치나 동네를 기준으로 지도 앱에서 별점·후기 좋은 근처 병원을 고르고, 119 전화와 가까운 응급실 찾기 버튼도 있고, 공유 버튼으로 가족에게 보낼 수도 있고, 택시나 교통약자 콜택시로 병원까지 가는 길도 안내하는 해 주는 모바일용 웹앱입니다. 자주 찾는 증상 버튼, 응급 신호 경고, 최근 검색 기록이 있습니다. 병원 찾기 앱, 진료과 안내, 증상 검색 도구와 비슷합니다.">
+<meta name="claude:search" content="네이버 예약 버튼이 있는 병원을 찾아 예약하러 가는 버튼도 있습니다. 안내원 그림과 병원 이용 순서 그림(접수·대기·진료·수납)이 들어 있습니다. 증상이나 병명을 입력하면 가 볼 만한 진료과를 안내하고, 내 위치나 동네를 기준으로 지도 앱에서 별점·후기 좋은 근처 병원을 고르고, 119 전화와 가까운 응급실 찾기 버튼도 있고, 공유 버튼으로 가족에게 보낼 수도 있고, 택시나 교통약자 콜택시로 병원까지 가는 길도 안내하는 해 주는 모바일용 웹앱입니다. 자주 찾는 증상 버튼, 응급 신호 경고, 최근 검색 기록이 있습니다. 병원 찾기 앱, 진료과 안내, 증상 검색 도구와 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -131,6 +131,8 @@ main{padding-bottom:90px}
     </div>
     <p class="hint">후기 좋은 곳 고르는 법: 구글 지도는 별점(★)과 후기 수가 바로 보여요. 네이버 지도는 목록에서 ‘리뷰 많은순’으로 바꿔 보세요. 별점 4.0 이상이면서 후기가 많은 곳이 믿을 만해요.</p>
     <div class="links" id="maps"></div>
+    <p class="hint"><b>네이버 예약하는 법:</b> ① '네이버로 예약하기'를 눌러요. ② 병원 이름 옆에 초록 <b>[예약]</b> 버튼이 있는 곳을 골라요. ③ 날짜·시간을 고르고 네이버 로그인 후 '예약 신청'을 누르면 끝이에요. 예약 버튼이 없는 병원은 전화로 물어보세요. 실제 예약은 네이버 화면에서 직접 하시는 거예요.</p>
+
   </section>
 
 <section class="box">
@@ -236,6 +238,7 @@ function maps(){
   const lab=near?"내 주변 "+dn:kw;
   $("#maps").innerHTML=
    `<a class="go" href="${g}" target="_blank" rel="noopener">구글 지도: 별점 보고 고르기 <span>${esc(lab)}</span></a>`+
+   `<a class="go" href="https://m.search.naver.com/search.naver?query=${encodeURIComponent((area?area:"근처")+" "+dn+" 예약")}" target="_blank" rel="noopener" style="background:#03a94f;border-color:#03a94f">📅 네이버로 예약하기 <span>예약 버튼 있는 병원</span></a>`+
    `<a href="${nv}" target="_blank" rel="noopener">네이버 지도: 리뷰 많은순 <span>${esc(lab)}</span></a>`+
    `<a href="https://map.kakao.com/link/search/${near?encodeURIComponent(dn):e}" target="_blank" rel="noopener">카카오맵에서 찾기 <span>${esc(lab)}</span></a>`+
    `<a href="https://www.e-gen.or.kr" target="_blank" rel="noopener">밤·주말 문 연 병원·약국 <span>응급의료포털</span></a>`+
