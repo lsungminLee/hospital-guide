@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>진료과 길잡이</title>
+<meta name="claude:search" content="증상이나 병명을 입력하면 가 볼 만한 진료과를 안내하고, 내 위치나 동네를 기준으로 지도 앱에서 별점·후기 좋은 근처 병원을 고르고, 119 전화와 가까운 응급실 찾기 버튼도 있고, 택시나 교통약자 콜택시로 병원까지 가는 길도 안내하는 해 주는 모바일용 웹앱입니다. 자주 찾는 증상 버튼, 응급 신호 경고, 최근 검색 기록이 있습니다. 병원 찾기 앱, 진료과 안내, 증상 검색 도구와 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분하고 믿음직한 안내 창구, 쉬운 말
+   IDEA: 병원 로비의 '진료과 안내 표지판'
+   PICTURE: 입력하면 바로 뜨는 큰 안내판(추천 진료과 카드)
+   COLOUR and TYPE: 흰 바탕, 깊은 청록 #0b5c78, 응급만 빨강 #d93a3a, IBM Plex Sans KR
+   LAYOUT: 한 열, 위에서 아래로 1 증상 → 2 진료과 → 3 동네 병원 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1416);--ink:light-dark(#14202a,#e8eef1);--mute:light-dark(#5b6b76,#9aabb5);
+--main:light-dark(#0b5c78,#5ec2e0);--soft:light-dark(#e6f2f6,#16303a);--line:light-dark(#d6e2e8,#27404a);
+--warn:#d93a3a;--warnbg:light-dark(#fdecec,#3a1717);--card:light-dark(#ffffff,#141c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+header{background:var(--main);color:light-dark(#fff,#0f1416);padding:28px max(5vw,16px) 92px}
+header h1{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.1;text-wrap:balance}
+header p{margin:8px 0 0;font-size:16px;opacity:.9}
+main{max-width:720px;margin:-68px auto 0;padding:0 16px 40px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 6px 24px rgb(0 0 0/.06)}
+.step{font-size:14px;font-weight:700;color:var(--main);margin:0 0 6px}
+h2{font-size:22px;margin:0 0 12px;line-height:1.3}
+.row{display:flex;gap:8px}
+input{flex:1;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:52px}
+input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:12px;min-height:48px;padding:0 18px;background:var(--main);color:light-dark(#fff,#0f1416)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{background:var(--soft);color:var(--ink);font-weight:600;font-size:16px;min-height:44px;padding:0 14px}
+.hint{font-size:14px;color:var(--mute);margin:10px 0 0}
+#result:empty{display:none}
+.sign{border-radius:16px;background:var(--soft);padding:18px;margin-top:4px}
+.sign .lab{font-size:14px;color:var(--mute);margin:0}
+.dept{font-size:clamp(30px,8vw,42px);font-weight:700;line-height:1.15;color:var(--main);margin:4px 0 6px}
+.also{margin:6px 0 0;font-size:16px}
+.also b{color:var(--main)}
+.why{margin:10px 0 0;font-size:16px}
+.alert{background:var(--warnbg);border:2px solid var(--warn);border-radius:16px;padding:16px;margin-bottom:14px}
+.alert strong{color:var(--warn);font-size:19px;display:block}
+.alert p{margin:6px 0 0;font-size:16px}
+.links{display:grid;gap:10px;margin-top:14px}
+.links a{display:flex;justify-content:space-between;align-items:center;min-height:54px;padding:0 16px;border-radius:12px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.links a span{color:var(--mute);font-weight:400;font-size:14px}
+.links a.go{background:var(--main);border-color:var(--main);color:light-dark(#fff,#0f1416)}
+.links a.go span{color:inherit;opacity:.85}
+.none{font-size:16px}
+#recent:empty{display:none}
+.notice{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
+.notice b{color:var(--ink)}
+.sos{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;display:flex;align-items:center;gap:6px;background:var(--warn);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:0 20px;min-height:56px;border-radius:30px;box-shadow:0 6px 20px rgb(217 58 58/.45)}
+.emg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.emg a{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:64px;border-radius:12px;font-weight:700;text-decoration:none;padding:6px}
+.emg a.call{background:var(--warn);color:#fff;font-size:20px}
+.emg a.er{background:var(--card);color:var(--warn);border:2px solid var(--warn)}
+.emg small{font-weight:400;font-size:13px}
+main{padding-bottom:90px}
+@media(prefers-reduced-motion:no-preference){.sign,.alert{animation:up .35s ease-out}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<div id="frame" style="display:none;background:#fff4d6;color:#4a3500;padding:12px max(5vw,16px);font-size:15px">지금은 Claude 화면 안이라서 <b>전화·내 위치·앱 열기</b>가 막힐 수 있어요. 휴대폰 인터넷(크롬·삼성인터넷)에서 이 앱 주소로 열면 모두 작동해요.</div>
+<header>
+  <h1>어디가 아프세요?</h1>
+  <p>증상이나 병명을 쓰면 가 볼 진료과와 동네 병원을 알려드려요.</p>
+</header>
+<a class="sos" href="tel:119" target="_blank" rel="noopener" aria-label="119에 전화하기">🚑 119 전화</a>
+<main>
+  <section class="box" style="border-color:var(--warn)">
+    <h2 style="color:var(--warn)">급하면 바로 119</h2>
+    <p class="hint" style="margin-top:0">가슴 통증, 숨참, 마비, 의식 저하, 심한 출혈이면 망설이지 말고 119에 전화하세요. 응급이 아니어도 119에서 의료 상담과 가까운 병원 안내를 받을 수 있어요.</p>
+    <div class="emg" id="emg"></div>
+  </section>
+
+  <section class="box">
+    <p class="step">1단계</p>
+    <h2>증상·병명 입력</h2>
+    <form id="f" class="row">
+      <input id="q" type="search" placeholder="예) 허리 통증, 눈 충혈, 당뇨" autocomplete="off" aria-label="증상 또는 병명">
+      <button type="submit">찾기</button>
+    </form>
+    <div class="chips" id="chips"></div>
+    <div class="chips" id="recent"></div>
+  </section>
+
+  <section class="box" id="result"></section>
+
+  <section class="box">
+    <p class="step">3단계</p>
+    <h2>우리 동네 병원 찾기</h2>
+    <div class="row">
+      <button type="button" id="gps">📍 내 위치로 찾기</button>
+    </div>
+    <p class="hint" id="gpsmsg">내 위치를 확인하면 근처 병원을 별점·후기 순으로 볼 수 있어요.</p>
+    <div class="row" style="margin-top:10px">
+      <input id="area" placeholder="또는 동네 이름 예) 수원 영통동" autocomplete="off" aria-label="동네 이름">
+    </div>
+    <p class="hint">후기 좋은 곳 고르는 법: 구글 지도는 별점(★)과 후기 수가 바로 보여요. 네이버 지도는 목록에서 ‘리뷰 많은순’으로 바꿔 보세요. 별점 4.0 이상이면서 후기가 많은 곳이 믿을 만해요.</p>
+    <div class="links" id="maps"></div>
+  </section>
+
+  <section class="box" id="taxi">
+    <p class="step">4단계</p>
+    <h2>병원까지 택시 타기</h2>
+    <p class="hint" style="margin-top:0">혼자 가기 힘드시면 택시를 부르세요. 지도에서 고른 병원 이름을 적어 두고 복사해서 택시 앱 목적지에 붙여 넣으면 편해요.</p>
+    <div class="row" style="margin-top:10px">
+      <input id="dest" placeholder="가실 병원 이름 예) 영통 OO내과" autocomplete="off" aria-label="가실 병원 이름">
+      <button type="button" id="copy">복사</button>
+    </div>
+    <p class="hint" id="copymsg"></p>
+    <div class="links">
+      <a class="go" href="kakaot://launch" id="kt" target="_blank" rel="noopener">카카오 T 앱 열기 <span>택시 호출</span></a>
+      <a href="https://apps.apple.com/kr/app/id981110422" target="_blank" rel="noopener">카카오 T 설치 (아이폰) <span>앱스토어</span></a>
+      <a href="https://play.google.com/store/apps/details?id=com.kakao.taxi" target="_blank" rel="noopener">카카오 T 설치 (안드로이드) <span>플레이스토어</span></a>
+    </div>
+    <h2 style="margin-top:22px;font-size:19px">휠체어 이용 등 거동이 많이 불편하시면</h2>
+    <p class="hint" style="margin-top:0">교통약자 콜택시(특별교통수단)는 일반 택시보다 요금이 싸요. 미리 회원 등록이 필요할 수 있으니 처음이면 전화로 먼저 물어보세요.</p>
+    <div class="links">
+      <a href="tel:15884388" target="_blank" rel="noopener">서울 장애인콜택시 <span>1588-4388</span></a>
+      <a href="tel:16004477" target="_blank" rel="noopener">서울 복지콜(시각·신장장애인) <span>1600-4477</span></a>
+      <a href="tel:16660420" target="_blank" rel="noopener">경기도 교통약자 광역이동지원센터 <span>1666-0420</span></a>
+      <a href="https://search.naver.com/search.naver?query=%EA%B5%90%ED%86%B5%EC%95%BD%EC%9E%90+%EC%9D%B4%EB%8F%99%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0" id="othercity" target="_blank" rel="noopener">다른 지역 센터 찾기 <span>네이버 검색</span></a>
+    </div>
+    <p class="hint">전화 버튼이 안 눌리면 번호를 보고 직접 걸어 주세요. 위급하면 택시 말고 <b>119</b>에 전화하세요.</p>
+  </section>
+
+  <p class="notice"><b>꼭 읽어주세요.</b> 이 앱은 진료과를 고를 때 참고하라고 만든 안내용이에요. 의사의 진단이나 치료를 대신하지 않아요. 증상이 심하거나 갑자기 나빠지면 바로 119(응급)에 전화하세요. 병원 운영 시간과 진료 여부는 방문 전에 병원에 꼭 확인하세요.</p>
+</main>
+
+<script>
+{
+const R=[
+ {k:["가슴 통증","가슴통증","가슴이 답답","흉통","숨이 차","호흡곤란","마비","말이 어눌","의식","실신","기절","심한 출혈","피를 토","극심한 두통","갑자기 두통"],em:1,d:"응급실",a:["심장내과(순환기내과)","신경과"],w:"심장·뇌 질환일 수 있는 위험 신호예요."},
+ {k:["감기","기침","콧물","몸살","열","발열","독감","목감기"],d:"내과",a:["이비인후과","가정의학과"],w:"가벼운 감기·몸살은 동네 내과나 가정의학과에서 먼저 봐요. 목·코 증상이 크면 이비인후과도 좋아요."},
+ {k:["목 아픔","목이 아파","편도","코막힘","비염","축농증","귀","중이염","이명","귀울림","어지럼","현기증"],d:"이비인후과",a:["신경과"],w:"귀·코·목 증상은 이비인후과가 기본이에요. 어지럼이 오래가면 신경과도 함께 봐요."},
+ {k:["배","복통","소화","속쓰림","위염","역류","설사","변비","구토","메스꺼","장염","간수치","지방간","내시경"],d:"소화기내과",a:["내과"],w:"위·장·간 같은 소화기 문제를 주로 봐요. 동네 내과에서도 많이 진료해요."},
+ {k:["당뇨","혈당","갑상선","고지혈","콜레스테롤","비만"],d:"내분비내과",a:["내과","가정의학과"],w:"꾸준한 관리는 동네 내과·가정의학과에서도 할 수 있어요."},
+ {k:["고혈압","혈압","두근","부정맥","심장"],d:"심장내과(순환기내과)",a:["내과"],w:"혈압·심장 박동 문제는 순환기내과에서 봐요. 동네 내과에서 먼저 시작해도 돼요."},
+ {k:["천식","폐렴","폐","가래","숨쉬기"],d:"호흡기내과",a:["내과"],w:"폐와 기관지 문제를 봐요."},
+ {k:["허리","목디스크","디스크","무릎","어깨","관절","손목","발목","골절","삐었","인대","오십견","족저근막"],d:"정형외과",a:["재활의학과","신경외과"],w:"뼈·관절·근육 통증은 정형외과가 기본이에요. 재활 치료는 재활의학과도 좋아요."},
+ {k:["두통","편두통","손발 저림","저림","떨림","치매","기억력","불면"],d:"신경과",a:["신경외과","정신건강의학과"],w:"두통·저림·떨림 같은 신경 증상을 봐요."},
+ {k:["피부","여드름","두드러기","가려움","간지러","습진","아토피","무좀","탈모","대상포진","사마귀"],d:"피부과",a:[],w:"피부·머리카락·손발톱 문제를 봐요."},
+ {k:["눈","충혈","시력","백내장","녹내장","안구건조","다래끼","눈물"],d:"안과",a:[],w:"눈과 시력 문제를 봐요."},
+ {k:["치아","이가","잇몸","충치","사랑니","임플란트","턱"],d:"치과",a:["구강악안면외과"],w:"이·잇몸·턱 문제는 치과에서 봐요."},
+ {k:["소변","방광","전립선","요로","신장결석","요로결석","발기"],d:"비뇨의학과",a:["신장내과"],w:"소변·방광·전립선 문제를 봐요."},
+ {k:["생리","월경","임신","질염","자궁","난소","폐경","갱년기","유방"],d:"산부인과",a:["유방외과"],w:"여성 생식기·임신·생리 문제를 봐요. 유방 멍울은 유방외과도 봐요."},
+ {k:["아이","아기","소아","어린이","예방접종"],d:"소아청소년과",a:["가정의학과"],w:"아이(보통 만 18세 이하)는 소아청소년과에서 봐요."},
+ {k:["우울","불안","공황","스트레스","잠이 안","화병","중독"],d:"정신건강의학과",a:["신경과"],w:"마음 건강 문제를 봐요. 상담만 해도 괜찮아요."},
+ {k:["치질","치핵","항문","탈장","맹장","충수","혹","지방종"],d:"외과",a:["대장항문외과"],w:"항문·탈장·몸의 혹 같은 수술이 필요할 수 있는 문제를 봐요."},
+ {k:["건강검진","피로","예방","만성"],d:"가정의학과",a:["내과"],w:"어디로 갈지 모를 때 먼저 가기 좋은 과예요."}
+];
+const CH=["감기·몸살","허리 통증","배 아픔","두통","눈 충혈","피부 가려움","무릎 통증","당뇨","잇몸","불면"];
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cur="";
+const store={get(){try{return JSON.parse(localStorage.getItem("jg_recent")||"[]")}catch(e){return[]}},set(v){try{localStorage.setItem("jg_recent",JSON.stringify(v))}catch(e){}}};
+const norm=t=>t.replace(/\s+/g," ").trim();
+function find(t){
+  const s=t.replace(/\s/g,"");let hit=null,em=null;
+  for(const r of R){for(const k of r.k){if(s.includes(k.replace(/\s/g,""))){if(r.em){em=r}else if(!hit||k.length>hit.len){hit={r,len:k.length}}}}}
+  return{em,hit:hit&&hit.r};
+}
+function show(t){
+  t=norm(t);if(!t)return;$("#q").value=t;
+  const {em,hit}=find(t);let h="";
+  if(em)h+=`<div class="alert" role="alert"><strong>위험할 수 있는 증상이에요</strong><p>${esc(em.w)} 참지 말고 바로 <b>119</b>에 전화하거나 가까운 응급실로 가세요.</p><div class="emg">${emgHtml()}</div></div>`;
+  if(hit){cur=hit.d;
+    h+=`<p class="step">2단계</p><h2>“${esc(t)}”이면</h2><div class="sign"><p class="lab">먼저 가 볼 진료과</p><p class="dept">${esc(hit.d)}</p>`+
+      (hit.a.length?`<p class="also">함께 볼 수 있는 과: ${hit.a.map(x=>`<b>${esc(x)}</b>`).join(", ")}</p>`:"")+
+      `<p class="why">${esc(hit.w)}</p></div>`+
+      `<div class="chips">${[hit.d,...hit.a].map(x=>`<button type="button" data-d="${esc(x)}">${esc(x)}로 찾기</button>`).join("")}</div>`;
+  }else if(em){cur="응급실"}
+  else{cur="가정의학과";
+    h+=`<p class="step">2단계</p><h2>딱 맞는 과를 못 찾았어요</h2><p class="none">어디로 갈지 모르겠으면 <b>가정의학과</b>나 동네 <b>내과</b>에서 먼저 상담해 보세요. 다른 말로 다시 써 봐도 좋아요. 예) “허리가 아파요” → “허리 통증”</p>`}
+  $("#result").innerHTML=h;
+  const r=store.get().filter(x=>x!==t);r.unshift(t);store.set(r.slice(0,5));recent();maps();
+  $("#result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function recent(){const r=store.get();$("#recent").innerHTML=r.length?`<span class="hint" style="width:100%;margin:0">최근 검색</span>`+r.map(x=>`<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join(""):""}
+let pos=null;
+function emgHtml(){
+  const er=pos?`https://www.google.com/maps/search/${encodeURIComponent("응급실")}/@${pos[0]},${pos[1]},14z`:`https://map.naver.com/p/search/${encodeURIComponent((norm($("#area").value)?norm($("#area").value)+" ":"")+"응급실")}`;
+  return `<a class="call" href="tel:119" target="_blank" rel="noopener">📞 119 전화<small>구급차·의료상담</small></a><a class="er" href="${er}" target="_blank" rel="noopener">가까운 응급실<small>지도에서 찾기</small></a><a class="er" href="https://www.e-gen.or.kr" target="_blank" rel="noopener" style="grid-column:1/-1">응급의료포털 (e-gen)<small>지금 문 연 응급실·병원·약국</small></a>`;
+}
+function emg(){$("#emg").innerHTML=emgHtml()}
+
+function maps(){
+  emg();
+  const area=norm($("#area").value),d=cur||"병원";
+  const dn=d==="응급실"?"응급실":d.replace(/\(.*\)/,"");
+  const near=pos&&!area;
+  const kw=(area?area+" ":"")+dn;const e=encodeURIComponent(kw);
+  try{localStorage.setItem("jg_area",area)}catch(x){}
+  const g=near?`https://www.google.com/maps/search/${encodeURIComponent(dn)}/@${pos[0]},${pos[1]},15z`:`https://www.google.com/maps/search/?api=1&query=${e}`;
+  const nv=near?`https://map.naver.com/p/search/${encodeURIComponent(dn)}?c=${pos[1]},${pos[0]},15,0,0,0,dh`:`https://map.naver.com/p/search/${e}`;
+  const lab=near?"내 주변 "+dn:kw;
+  $("#maps").innerHTML=
+   `<a class="go" href="${g}" target="_blank" rel="noopener">구글 지도: 별점 보고 고르기 <span>${esc(lab)}</span></a>`+
+   `<a href="${nv}" target="_blank" rel="noopener">네이버 지도: 리뷰 많은순 <span>${esc(lab)}</span></a>`+
+   `<a href="https://map.kakao.com/link/search/${near?encodeURIComponent(dn):e}" target="_blank" rel="noopener">카카오맵에서 찾기 <span>${esc(lab)}</span></a>`+
+   `<a href="https://www.e-gen.or.kr" target="_blank" rel="noopener">밤·주말 문 연 병원·약국 <span>응급의료포털</span></a>`+
+   `<a href="https://www.hira.or.kr" target="_blank" rel="noopener">병원 평가·정보 확인 <span>건강보험심사평가원</span></a>`;
+}
+function locate(){
+  const m=$("#gpsmsg");
+  const fail=()=>{m.textContent="이 화면에서는 위치를 받지 못했어요. 동네 이름을 넣거나, 아래 지도 버튼을 누르면 휴대폰 지도 앱이 내 위치 근처로 찾아줘요."};
+  if(!navigator.geolocation){fail();return}
+  m.textContent="내 위치를 확인하는 중이에요…";
+  try{navigator.geolocation.getCurrentPosition(p=>{pos=[p.coords.latitude.toFixed(5),p.coords.longitude.toFixed(5)];$("#area").value="";m.textContent="내 위치를 확인했어요. 아래 버튼을 누르면 내 주변 병원이 나와요.";maps()},fail,{timeout:8000,maximumAge:600000})}catch(x){fail()}
+}
+$("#chips").innerHTML=CH.map(x=>`<button type="button" data-q="${x}">${x}</button>`).join("");
+document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
+  if(b.dataset.q){show(b.dataset.q)}
+  if(b.dataset.d){cur=b.dataset.d;maps();$("#area").focus()}});
+$("#f").addEventListener("submit",ev=>{ev.preventDefault();show($("#q").value)});
+$("#area").addEventListener("input",maps);
+$("#gps").addEventListener("click",locate);
+$("#copy").addEventListener("click",async()=>{const v=norm($("#dest").value),m=$("#copymsg");if(!v){m.textContent="먼저 병원 이름을 적어 주세요.";$("#dest").focus();return}
+  try{await navigator.clipboard.writeText(v);m.textContent="복사했어요. 택시 앱 목적지 칸을 길게 눌러 붙여 넣으세요."}catch(x){$("#dest").select();m.textContent="자동 복사가 안 돼요. 글자를 길게 눌러 복사해 주세요."}
+  try{localStorage.setItem("jg_dest",v)}catch(x){}});
+try{$("#dest").value=localStorage.getItem("jg_dest")||""}catch(x){}
+
+try{$("#area").value=localStorage.getItem("jg_area")||""}catch(x){}
+try{if(window.self!==window.top)$("#frame").style.display="block"}catch(x){$("#frame").style.display="block"}
+recent();maps();locate();
+}
+</script>
+</body>
+</html>
