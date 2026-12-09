@@ -187,9 +187,16 @@ main{padding-bottom:90px}
     <p class="hint">전화 버튼이 안 눌리면 번호를 보고 직접 걸어 주세요. 위급하면 택시 말고 <b>119</b>에 전화하세요.</p>
   </section>
 
+  <section class="box" id="aff" style="display:none">
+    <h2 style="font-size:19px">병원 갈 때 챙기면 좋은 것</h2>
+    <div class="links" id="afflinks"></div>
+    <p class="hint" id="affnote"></p>
+  </section>
+
   <p class="notice"><b>꼭 읽어주세요.</b> 이 앱은 진료과를 고를 때 참고하라고 만든 안내용이에요. 의사의 진단이나 치료를 대신하지 않아요. 증상이 심하거나 갑자기 나빠지면 바로 119(응급)에 전화하세요. 병원 운영 시간과 진료 여부는 방문 전에 병원에 꼭 확인하세요.</p>
 </main>
 
+<script src="partners.js"></script>
 <script>
 {
 const R=[
@@ -254,6 +261,22 @@ if(!standalone&&!inFrame){
   if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 }
 let pos=null;
+function aff(){
+  const P=window.PARTNERS;if(!P)return;
+  const ok=x=>x&&x.name&&/^https:\/\//.test(x.url||"");
+  const cp=(P.coupang||[]).filter(ok),nv=(P.naver||[]).filter(ok),ag=P.agoda&&/^https:\/\//.test(P.agoda.url||"")?P.agoda.url:"";
+  let html="",notes=[];
+  html+=cp.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener sponsored">${esc(x.name)} <span>쿠팡</span></a>`).join("");
+  html+=nv.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener sponsored">${esc(x.name)} <span>네이버</span></a>`).join("");
+  if(ag){const d=norm($("#dest")?$("#dest").value:"");const u=ag.includes("{q}")?ag.replace("{q}",encodeURIComponent(d||"병원")):ag;
+    html+=`<a href="${esc(u)}" target="_blank" rel="noopener sponsored">먼 큰 병원 진료 갈 때 근처 숙소 <span>아고다</span></a>`}
+  if(cp.length)notes.push("이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.");
+  if(nv.length)notes.push("네이버 링크는 브랜드커넥트 제휴 링크로, 구매 시 수수료를 받을 수 있습니다.");
+  if(ag)notes.push("아고다 링크는 제휴 링크로, 예약 시 수수료를 받을 수 있습니다.");
+  if(!html)return;
+  $("#afflinks").innerHTML=html;$("#affnote").textContent="[광고] "+notes.join(" ")+" 상품은 진료를 대신하지 않으며, 사용 전 설명서를 확인하세요.";$("#aff").style.display="block";
+}
+
 let ER=null;
 function bed(v,lab){const n=v==null?"-":(v<=0?"0":String(v));return `<div class="${v!=null&&v<=0?"no":""}"><b>${n}</b>${lab}</div>`}
 function km(a,b,c,d){const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))}
@@ -319,7 +342,8 @@ try{$("#dest").value=localStorage.getItem("jg_dest")||""}catch(x){}
 
 try{$("#area").value=localStorage.getItem("jg_area")||""}catch(x){}
 try{if(window.self!==window.top)$("#frame").style.display="block"}catch(x){$("#frame").style.display="block"}
-recent();maps();locate();
+recent();maps();locate();aff();
+$("#dest").addEventListener("change",aff);
 }
 </script>
 </body>
