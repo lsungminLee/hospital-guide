@@ -18,6 +18,15 @@ window.ADS = {
     bottom: [
     ]
   },
+  // ── 쿠팡 파트너스 상품 카드 (병원 광고가 없는 자리에 나와요) ──
+  //  link: 쿠팡 파트너스 단축 링크(https://link.coupang.com/a/...)
+  //  ※ 효능(간·숙취 등) 문구는 넣지 않아요. 대가 표시 문구는 자동으로 붙어요.
+  coupang: {
+    mid: [
+      { name: "헛개차", text: "", link: "https://link.coupang.com/a/jl3aAXnoOW" }
+    ],
+    bottom: []
+  },
   // 광고가 없을 때 '광고 자리(병원 광고 문의)' 빈 칸을 보여줄지 (true=보여줌, false=숨김)
   showEmpty: true,
   // 광고 문의 받을 연락처 (비어 있으면 '광고 문의' 버튼이 안 보여요)
