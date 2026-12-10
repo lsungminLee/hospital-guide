@@ -58,7 +58,7 @@ button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:12px;m
 .links a.go span{color:inherit;opacity:.85}
 .none{font-size:16px}
 #recent:empty{display:none}
-.hb{display:block;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);color:var(--ink);text-decoration:none;text-align:left}.hb img{display:block;width:100%;height:auto}.hb div{padding:12px 14px}.hb b{display:block;font-size:18px}.hb small{display:block;color:var(--mute);font-size:14px}.hb .t{display:inline-block;margin-top:8px;font-weight:700;color:var(--main)}.ad .why{font-size:12px;color:var(--mute);margin:4px 0 0;text-align:left}#adask{display:none;font-size:14px;text-align:center;margin:0 0 8px}#adask a{color:var(--main)}
+.hb{display:block;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);color:var(--ink);text-decoration:none;text-align:left}.hb img{display:block;width:100%;height:auto}.hb div{padding:12px 14px}.hb b{display:block;font-size:18px}.hb small{display:block;color:var(--mute);font-size:14px}.hb .t{display:inline-block;margin-top:8px;font-weight:700;color:var(--main)}.ad .why{font-size:12px;color:var(--mute);margin:4px 0 0;text-align:left}#adask{display:none;margin:0 0 14px;padding:16px;border:2px dashed light-dark(#9fd0e0,#2f5a68);border-radius:18px;background:light-dark(#f4fbfe,#132126);text-align:center}#adask b{display:block;font-size:19px;color:var(--main)}#adask small{display:block;font-size:14.5px;color:var(--mute);margin:4px 0 10px;line-height:1.45}.awl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.awl a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;background:var(--main);color:light-dark(#fff,#0f1416);font-weight:700;text-decoration:none;font-size:16px}#adtop{display:none;position:relative;z-index:1;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:-12px 0 16px;padding:8px 12px;border-radius:14px;background:rgb(255 255 255/.16);font-size:15px;font-weight:700}#adtop a{color:#fff;background:rgb(255 255 255/.22);padding:4px 10px;border-radius:10px;text-decoration:none;font-size:14.5px}
 .pc{display:block;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 28px rgb(0 0 0/.12);color:var(--ink);text-decoration:none;text-align:left}.pc-img{position:relative;height:240px;background:#fff}.pc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px 10px 26px;opacity:0;transition:opacity .7s}.pc-img img.on{opacity:1}.dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px}.dots i{width:7px;height:7px;border-radius:4px;background:rgb(0 0 0/.18);transition:width .3s}.dots i.on{width:20px;background:var(--pc)}.pc-body{padding:14px 16px 16px;border-top:1px solid var(--line)}.pc-tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--pc);padding:2px 10px;border-radius:20px}.pc-body b{display:block;font-size:19px;line-height:1.35;margin:8px 0 12px}.pc-btn{display:flex;justify-content:center;align-items:center;min-height:50px;border-radius:12px;background:var(--pc);color:#fff;font-weight:700;font-size:17px}
 .ad{display:none;margin:0 0 16px;text-align:center}.ad .lab{font-size:12px;color:var(--mute);margin:0 0 4px;text-align:left}.ad ins{margin:0 auto}
 .notice{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
@@ -187,6 +187,7 @@ body.sub header{display:none}body.sub #topbar{display:flex}body.sub main{margin-
 <body>
 <div id="frame" style="display:none;background:#fff4d6;color:#4a3500;padding:12px max(5vw,16px);font-size:15px">지금은 Claude 화면 안이라서 <b>전화·내 위치·앱 열기</b>가 막힐 수 있어요. 휴대폰 인터넷(크롬·삼성인터넷)에서 이 앱 주소로 열면 모두 작동해요.</div>
 <header>
+ <div id="adtop"></div>
  <div class="hero"><div class="txt">
   <h1>어디가 아프세요?</h1>
   <p>증상이나 병명을 쓰면 가 볼 진료과와 동네 병원을 알려드려요.</p>
@@ -494,11 +495,11 @@ function ads(){
     }
   });
   const C=A.contact||{},ct=[];
-  if(/[0-9]/.test(C.tel||""))ct.push(`<a href="tel:${esc(C.tel.replace(/[^0-9]/g,""))}">전화 ${esc(C.tel)}</a>`);
+  if(/[0-9]/.test(C.tel||""))ct.push(`<a href="tel:${esc(C.tel.replace(/[^0-9]/g,""))}">📞 ${esc(C.tel)}</a>`);
   const em=Array.isArray(C.email)?C.email.join("\u0040"):(C.email||"");
-  if(/^[^@\s]+@[^@\s]+$/.test(em))ct.push(`<a href="mailto:${esc(em)}?subject=${encodeURIComponent("병원가이드 광고 문의")}&body=${encodeURIComponent("병원 이름:\n연락처:\n원하는 광고 자리(위/아래):\n광고 기간:\n문의 내용:\n")}">✉️ 메일 보내기</a>`);
+  if(/^[^@\s]+@[^@\s]+$/.test(em))ct.push(`<a href="mailto:${esc(em)}?subject=${encodeURIComponent("병원가이드 광고 문의")}&body=${encodeURIComponent("병원 이름:\n연락처:\n원하는 광고 자리(위/아래):\n광고 기간:\n문의 내용:\n")}">✉️ ${esc(em)}</a>`);
   if(/^https:\/\//.test(C.kakao||""))ct.push(`<a href="${esc(C.kakao)}" target="_blank" rel="noopener">카카오톡</a>`);
-  if(ct.length){$("#adask").innerHTML="🏥 병원 광고 문의: "+ct.join(" · ");$("#adask").style.display="block"}
+  if(ct.length){$("#adask").innerHTML=`<b>🏥 병원 광고 문의 환영합니다</b><small>이 앱에 우리 병원을 알리고 싶으시면 편하게 연락 주세요.<br>월 정액 광고만 받아요.</small><div class="awl">${ct.join("")}</div>`;$("#adask").style.display="block";$("#adtop").innerHTML=`<span>🏥 병원 광고 문의 환영합니다</span>${ct.join("")}`;$("#adtop").style.display="flex"}
   const load=src=>{const t=document.createElement("script");t.async=true;t.src=src;t.charset="utf-8";if(src.includes("googlesyndication"))t.crossOrigin="anonymous";document.body.appendChild(t);return t};
   if(kakao)load("https://t1.kakaocdn.net/kas/static/ba.min.js");
   if(google){load("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+A.adsense.client);
