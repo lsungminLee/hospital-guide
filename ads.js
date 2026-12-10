@@ -20,10 +20,11 @@ window.ADS = {
   },
   // ── 쿠팡 파트너스 상품 카드 (병원 광고가 없는 자리에 나와요) ──
   //  link: 쿠팡 파트너스 단축 링크(https://link.coupang.com/a/...)
+  //  img: 상품 사진 (저장소 ads/ 폴더에 넣고 "ads/파일.jpg", 또는 쿠팡이 준 이미지 주소)
   //  ※ 효능(간·숙취 등) 문구는 넣지 않아요. 대가 표시 문구는 자동으로 붙어요.
   coupang: {
     mid: [
-      { name: "헛개차", text: "", link: "https://link.coupang.com/a/jl3aAXnoOW" }
+      { name: "헛개차", text: "", img: "", link: "https://link.coupang.com/a/jl3aAXnoOW" }
     ],
     bottom: []
   },
@@ -32,7 +33,7 @@ window.ADS = {
   naver: {
     mid: [],
     bottom: [
-      { name: "락피도 징크시럽 키즈 스틱 30포, 3개", text: "", link: "https://naver.me/FEgLsWnI" }
+      { name: "락피도 징크시럽 키즈 스틱 30포, 3개", text: "", img: "", link: "https://naver.me/FEgLsWnI" }
       // { name: "상품 이름", text: "", link: "https://naver.me/..." }  ← 쇼핑커넥트에서 받은 제휴 링크
     ]
   },

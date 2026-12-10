@@ -295,7 +295,7 @@ function ads(){
       box.style.display="block";
     }else if(shop(k).length){
       const cs=shop(k),x=cs[Math.floor(Math.random()*cs.length)];
-      box.insertAdjacentHTML("beforeend",`<a class="hb" href="${esc(x.link)}" target="_blank" rel="noopener sponsored"><div><b>${esc(x.name)}</b>${x.text?`<small>${esc(x.text)}</small>`:""}<span class="t">${x.src}에서 보기 ›</span></div></a><p class="why">${x.note}</p>`);
+      box.insertAdjacentHTML("beforeend",`<a class="hb" href="${esc(x.link)}" target="_blank" rel="noopener sponsored">${okUrl(x.img)?`<img src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy" style="max-height:220px;object-fit:contain;background:#fff">`:""}<div><b>${esc(x.name)}</b>${x.text?`<small>${esc(x.text)}</small>`:""}<span class="t">${x.src}에서 보기 ›</span></div></a><p class="why">${x.note}</p>`);
       box.style.display="block";
     }else if(f&&id(f.unit)){
       const w=+f.width||320,h=+f.height||50,cb="adFail_"+k;
