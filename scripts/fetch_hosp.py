@@ -14,6 +14,8 @@ import xml.etree.ElementTree as ET
 
 URL = "https://apis.data.go.kr/B551182/hospInfoServicev2/getHospBasisList"
 NMC = "https://apis.data.go.kr/B552657/HsptlAsembySearchService/"
+PHARM = "https://apis.data.go.kr/B552657/ErmctInsttInfoInqireService/"  # 국립중앙의료원 전국 약국 정보 조회 서비스
+PHARM_OUT = "data/pharm"
 KEY = os.environ.get("DATA_GO_KR_KEY", "").strip()
 # 앱에서 쓰는 진료과(심평원 진료과목코드)
 DEPTS = ["01", "02", "03", "04", "05", "06", "08", "09", "10", "11", "12", "13",
@@ -189,6 +191,91 @@ def fetch_hours(hours):
     print(f"진료시간: 완료 {sum(len(v) for v in hours['rows'].values())}곳", flush=True)
 
 
+def days_of(it):
+    days = []
+    for d in range(1, 9):
+        a, b = hhmm(it.get(f"dutyTime{d}s")), hhmm(it.get(f"dutyTime{d}c"))
+        days.append(a + b if a and b else "")
+    return ",".join(days)
+
+
+def fetch_pharm(ph):
+    """약국 이어 받기. ph = {"done", "rows": [[이름, 주소, 전화, 위도, 경도, 시간]], "part": {...}}"""
+    if left() < 120 or (not ph.get("part") and not stale(ph.get("done"))):
+        return False
+    part = ph.setdefault("part", {"op": "getParmacyFullDown", "page": 1, "size": 500, "rows": [], "fails": 0})
+    try:
+        while True:
+            total, items = call({"pageNo": part["page"], "numOfRows": part["size"]}, PHARM + part["op"])
+            if part["page"] == 1 and total and len(items) < min(part["size"], total):
+                part["size"] = max(len(items), 1)
+                total, items = call({"pageNo": 1, "numOfRows": part["size"]}, PHARM + part["op"])
+            for it in items:
+                try:
+                    lat, lon = round(float(it.get("wgs84Lat") or 0), 5), round(float(it.get("wgs84Lon") or 0), 5)
+                except ValueError:
+                    continue
+                if not (32 < lat < 39.5 and 124 < lon < 132):
+                    continue
+                part["rows"].append([it.get("dutyName", ""), it.get("dutyAddr", ""), it.get("dutyTel1", ""),
+                                     lat, lon, days_of(it)])
+            if not items or part["page"] * part["size"] >= total:
+                break
+            part["page"] += 1
+            if part["page"] % 20 == 0:
+                print(f"  약국: {part['page'] * part['size']} / {total}", flush=True)
+            time.sleep(0.2)
+    except OutOfTime:
+        print("약국: 시간 다 써서 다음에 이어 받음", flush=True)
+        return False
+    except Exception as e:
+        part["fails"] = part.get("fails", 0) + 1
+        print(f"약국 {part['op']} 실패({part['fails']}번째): {e}", flush=True)
+        busy = "오류 99" in str(e) or "504" in str(e) or "timed out" in str(e)
+        if not busy and part["op"] == "getParmacyFullDown":
+            part.update(op="getParmacyListInfoInqire", page=1, size=500, rows=[], fails=0)
+        return False
+    if len(part["rows"]) < 5000:
+        print(f"약국이 {len(part['rows'])}곳뿐이라 다음에 다시 받음", flush=True)
+        del ph["part"]
+        return False
+    seen, rows = set(), []
+    for r in part["rows"]:
+        k = (r[0], r[3], r[4])
+        if k not in seen:
+            seen.add(k)
+            rows.append(r)
+    ph["rows"] = rows
+    ph["done"] = today()
+    del ph["part"]
+    print(f"약국: 완료 {len(rows)}곳", flush=True)
+    return True
+
+
+def build_pharm(ph):
+    rows = ph.get("rows") or []
+    if not rows:
+        return
+    tiles = {}
+    for r in rows:
+        tiles.setdefault(f"{math.floor(r[3] * 10)}_{math.floor(r[4] * 10)}", []).append(r)
+    tmp = PHARM_OUT + ".new"
+    shutil.rmtree(tmp, ignore_errors=True)
+    os.makedirs(tmp)
+    for tid, rs in tiles.items():
+        rs.sort()
+        with open(f"{tmp}/{tid}.json", "w", encoding="utf-8") as f:
+            json.dump(rs, f, ensure_ascii=False, separators=(",", ":"))
+    with open(f"{tmp}/info.json", "w", encoding="utf-8") as f:
+        json.dump({"updated": ph["done"], "count": len(rows),
+                   "source": "국립중앙의료원 전국 약국 정보 조회 서비스(공공데이터포털)",
+                   "fields": ["이름", "주소", "전화", "위도", "경도", "운영시간(월,화,수,목,금,토,일,공휴일 각 HHMMHHMM)"]},
+                  f, ensure_ascii=False)
+    shutil.rmtree(PHARM_OUT, ignore_errors=True)
+    os.rename(tmp, PHARM_OUT)
+    print("약국 저장:", len(rows), "곳,", len(tiles), "칸")
+
+
 def match_hours(rows, n, t, y, x):
     best = None
     tel2 = "".join(c for c in t if c.isdigit())
@@ -288,12 +375,17 @@ def main():
     master = load("master.json", {})
     depts = load("depts.json", {})
     hours = load("hours.json", {})
+    ph = load("pharm.json", {})
     try:
-        fetch_depts(master, depts)
+        # 국립중앙의료원 자료(약국·진료시간)는 빨리 받히므로 먼저, 느린 심평원 자료는 남은 시간에
+        if fetch_pharm(ph) or (ph.get("rows") and not os.path.exists(PHARM_OUT)):
+            build_pharm(ph)
         fetch_hours(hours)
+        fetch_depts(master, depts)
     finally:
         save("depts.json", depts)
         save("hours.json", hours)
+        save("pharm.json", ph)
         save("master.json", master)
     todo = [c for c in DEPTS if not depts.get(c, {}).get("done")]
     print("처음 받기가 아직 안 끝난 과:", " ".join(todo) or "없음", flush=True)
