@@ -9,6 +9,7 @@
 환경변수 DATA_GO_KR_KEY: 공공데이터포털 '일반 인증키(Decoding)'
 환경변수 HOSP_BUDGET_MIN: 이번 실행에서 받기에 쓸 최대 시간(분, 기본 140)"""
 import json, math, os, shutil, sys, time, urllib.parse, urllib.request
+import re
 import xml.etree.ElementTree as ET
 
 URL = "https://apis.data.go.kr/B551182/hospInfoServicev2/getHospBasisList"
@@ -199,6 +200,45 @@ def match_hours(rows, n, t, y, x):
     return best[1] if best else ""
 
 
+def area_key(addr):
+    """주소 -> '경기도 수원시 영통구 영통동' 같은 동네 이름(못 찾으면 None)"""
+    head = addr.split(",")[0].split()
+    if len(head) < 2:
+        return None
+    region = [head[0]]
+    for t in head[1:4]:
+        if re.search(r"(시|군|구)$", t):
+            region.append(t)
+        else:
+            break
+    dong = None
+    m = re.findall(r"\(([^()]*)\)", addr)
+    if m:
+        d = m[-1].split(",")[0].strip()
+        if re.search(r"(동|읍|면|가|리)$", d) and " " not in d:
+            dong = d
+    if not dong:
+        for t in head[len(region):len(region) + 2]:
+            if re.search(r"(동|읍|면|가)$", t) and not re.search(r"(로|길)$", t):
+                dong = t
+                break
+    return " ".join(region + ([dong] if dong else []))
+
+
+def areas(rows):
+    """동네 이름 -> 그 동네 병원 위치 평균. 앱의 '동네 이름으로 찾기'에 씀."""
+    acc = {}
+    for n, k, a, t, y, x in rows:
+        key = area_key(a)
+        if not key:
+            continue
+        parts = key.split()
+        for i in range(2, len(parts) + 1):  # '경기도 수원시', '경기도 수원시 영통구', ... 모두
+            s = acc.setdefault(" ".join(parts[:i]), [0.0, 0.0, 0])
+            s[0] += y; s[1] += x; s[2] += 1
+    return sorted([[k, round(v[0] / v[2], 5), round(v[1] / v[2], 5), v[2]] for k, v in acc.items()])
+
+
 def build(master, depts, hours):
     hosp = {}
     for code in DEPTS:
@@ -229,6 +269,8 @@ def build(master, depts, hours):
                    "fields": ["이름", "종류", "주소", "전화", "위도", "경도", "진료과코드",
                               "진료시간(월,화,수,목,금,토,일,공휴일 각 HHMMHHMM)"]},
                   f, ensure_ascii=False)
+    with open(f"{tmp}/areas.json", "w", encoding="utf-8") as f:
+        json.dump(areas([master[yk] for yk in hosp]), f, ensure_ascii=False, separators=(",", ":"))
     shutil.rmtree(OUT, ignore_errors=True)
     os.rename(tmp, OUT)
     # 어느 과에도 없는 기관은 캐시에서 정리

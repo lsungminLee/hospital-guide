@@ -79,17 +79,20 @@ main{padding-bottom:90px}
 .flow b{display:block;font-size:16px;color:var(--main)}
 @media(max-width:420px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}}
 .erl{display:grid;gap:10px;margin-top:14px}
-.hl{display:grid;gap:10px;margin-top:10px}
-.hc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
-.hc h3{margin:0;font-size:17px;line-height:1.35}
-.hc .d{font-size:14px;color:var(--mute);margin-top:2px}
+.hl{display:grid;gap:6px;margin-top:8px}
+.hc{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 12px;background:var(--bg)}
+.hc .hm{flex:1;min-width:0}
+.hc h3{margin:0;font-size:16px;line-height:1.3}
+.hc .d{font-size:13.5px;color:var(--mute);margin-top:3px;line-height:1.5}
 .hc .d b{color:var(--main)}
-.hc .bt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.hc .bt a,.hc .bt button{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;font-size:15px;font-weight:700;text-decoration:none;width:auto;margin:0}
+.hc .bt{display:flex;gap:6px;flex:none}
+.hc .bt a{display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:52px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;font-size:20px;line-height:1;text-decoration:none}
+.hc .bt a small{font-size:11px;font-weight:700;margin-top:3px}
 .hc .bt a.tel{background:var(--main);border-color:var(--main);color:#fff}
+details.tip{margin-top:10px;font-size:14px;color:var(--mute)}details.tip summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
 #hlist .more{margin-top:10px}
 .hf{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
-.hf button{width:auto;min-height:40px;padding:0 12px;font-size:14px;margin:0;border-radius:20px;border:1px solid var(--line);background:var(--card);color:inherit}
+.hf button{width:auto;min-height:38px;padding:0 11px;font-size:13.5px;margin:0;border-radius:20px;border:1px solid var(--line);background:var(--card);color:inherit}
 .hf button.on{background:var(--main);border-color:var(--main);color:#fff}
 .st{display:inline-block;padding:1px 8px;border-radius:8px;font-size:13px;font-weight:700;margin-right:4px}
 .st.op{background:#e3f6e8;color:#11733a}.st.cl{background:light-dark(#eee,#333);color:var(--mute)}.st.sn{background:#fff1d6;color:#8a5a00}
@@ -243,14 +246,17 @@ main{position:relative;z-index:1;margin-top:-60px}
     <div class="row">
       <button type="button" id="gps">📍 내 위치로 찾기</button>
     </div>
-    <p class="hint" id="gpsmsg">내 위치를 확인하면 가까운 병원 목록이 거리순으로 나오고, 지도 앱에서 별점·후기도 볼 수 있어요.</p>
+    <p class="hint" id="gpsmsg">내 위치나 동네 이름으로 가까운 병원을 찾아요.</p>
     <div class="row" style="margin-top:10px">
-      <input id="area" placeholder="또는 동네 이름 예) 수원 영통동" autocomplete="off" aria-label="동네 이름">
+      <input id="area" type="search" enterkeyhint="search" placeholder="또는 동네 이름 예) 수원 영통동" autocomplete="off" aria-label="동네 이름">
+      <button type="button" id="areago" style="width:auto;flex:none;padding:0 20px">확인</button>
     </div>
-    <p class="hint">후기 좋은 곳 고르는 법: 구글 지도는 별점(★)과 후기 수가 바로 보여요. 네이버 지도는 목록에서 ‘리뷰 많은순’으로 바꿔 보세요. 별점 4.0 이상이면서 후기가 많은 곳이 믿을 만해요.</p>
+    <p class="hint" id="areamsg"></p>
     <div id="hlist"></div>
     <div class="links" id="maps"></div>
-    <p class="hint"><b>네이버 예약하는 법:</b> ① '네이버로 예약하기'를 눌러요. ② 병원 이름 옆에 초록 <b>[예약]</b> 버튼이 있는 곳을 골라요. ③ 날짜·시간을 고르고 네이버 로그인 후 '예약 신청'을 누르면 끝이에요. 예약 버튼이 없는 병원은 전화로 물어보세요. 실제 예약은 네이버 화면에서 직접 하시는 거예요.</p>
+    <details class="tip"><summary>💡 후기 보는 법 · 네이버 예약하는 법</summary>
+    <p>구글 지도는 별점(★)과 후기 수가 바로 보여요. 네이버 지도는 목록에서 ‘리뷰 많은순’으로 바꿔 보세요. 별점 4.0 이상이면서 후기가 많은 곳이 믿을 만해요.</p>
+    <p><b>네이버 예약하는 법:</b> ① '네이버로 예약하기'를 눌러요. ② 병원 이름 옆에 초록 <b>[예약]</b> 버튼이 있는 곳을 골라요. ③ 날짜·시간을 고르고 네이버 로그인 후 '예약 신청'을 누르면 끝이에요. 예약 버튼이 없는 병원은 전화로 물어보세요. 실제 예약은 네이버 화면에서 직접 하시는 거예요.</p></details>
 
   </section>
 
@@ -504,16 +510,42 @@ function hpass(x){
 }
 async function tile(id){if(!(id in TILES)){TILES[id]=fetch(`data/hosp/${id}.json`).then(r=>r.ok?r.json():[]).catch(()=>[])}return TILES[id]}
 async function hospNear(la,lo,ring){const a=Math.floor(la*10),b=Math.floor(lo*10),ps=[];for(let i=-ring;i<=ring;i++)for(let j=-ring;j<=ring;j++)ps.push(tile(`${a+i}_${b+j}`));return (await Promise.all(ps)).flat()}
+let apos=null; // 동네 이름으로 찾은 위치 [위도, 경도, 이름]
+const hpos=()=>apos||(!norm($("#area").value)&&pos)||null;
+let AREAS=null;
+async function geocode(q){
+  const tk=q.replace(/[(),]/g," ").split(/\s+/).filter(Boolean);
+  try{
+    if(!AREAS){const r=await fetch("data/hosp/areas.json");if(r.ok)AREAS=await r.json()}
+    if(AREAS){let best=null;
+      for(const a of AREAS){if(tk.every(t=>a[0].includes(t))&&(!best||a[3]>best[3]))best=a}
+      if(!best)for(const a of AREAS){if(tk.every(t=>a[0].includes(t.replace(/(시|군|구)$/,"")))&&(!best||a[3]>best[3]))best=a}
+      if(best)return [best[1],best[2],best[0]]}
+  }catch(x){}
+  try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&countrycodes=kr&limit=1&accept-language=ko&q="+encodeURIComponent(q));
+    const j=await r.json();if(j&&j[0])return [(+j[0].lat).toFixed(5),(+j[0].lon).toFixed(5),j[0].display_name.split(",").slice(0,3).reverse().join(" ").trim()]}catch(x){}
+  return null;
+}
+async function areaGo(quiet){
+  const q=norm($("#area").value),m=$("#areamsg");
+  if(!q){$("#area").focus();return}
+  m.textContent="동네를 찾는 중이에요…";
+  const g=await geocode(q);
+  if(norm($("#area").value)!==q)return;
+  if(!g){apos=null;m.textContent="그 동네를 찾지 못했어요. ‘수원 영통동’처럼 시 이름과 동 이름을 같이 써 보세요.";maps();return}
+  apos=g;m.textContent=`📍 ${g[2]} 기준이에요.`;$("#gpsmsg").textContent="내 위치나 동네 이름으로 가까운 병원을 찾아요.";maps();
+  if(quiet!==true)$("#hlist").scrollIntoView({behavior:"smooth",block:"start"});
+}
 async function hosp(){
-  const box=$("#hlist");
-  if(!pos||norm($("#area").value)){box.innerHTML="";return}
-  const code=hAll?null:dcode(cur),key=pos.join()+"|"+code;
+  const box=$("#hlist"),P=hpos();
+  if(!P){box.innerHTML="";return}
+  const code=hAll?null:dcode(cur),key=P.slice(0,2).join()+"|"+code;
   if(key!==hKey){hN=10;hKey=key}
   try{
     if(!HINFO){const r=await fetch("data/hosp/info.json",{cache:"no-store"});if(!r.ok)throw 0;HINFO=await r.json()}
   }catch(x){box.innerHTML=`<p class="hint">가까운 병원 목록은 자료를 준비 중이에요. 그동안 아래 지도 버튼으로 찾아 주세요.</p>`;return}
   box.innerHTML=`<p class="hint">가까운 병원을 찾는 중이에요…</p>`;
-  const la=+pos[0],lo=+pos[1];
+  const la=+P[0],lo=+P[1];
   let rows=[];
   for(const ring of [1,2,4]){
     rows=(await hospNear(la,lo,ring)).filter(r=>!code||String(r[6]).split(".").includes(code)).map(r=>({r,h:r[7]||"",s:hstat(r[7])})).filter(hpass).map(o=>o.r);
@@ -521,24 +553,26 @@ async function hosp(){
   }
   const list=rows.map(r=>({n:r[0],k:r[1],a:r[2],t:r[3],km:km(la,lo,r[4],r[5]),d:String(r[6]).split(".").filter(c=>c!=="00").map(c=>DN[c]).filter(Boolean),s:hstat(r[7])})).sort((a,b)=>a.km-b.km);
   const dname=code?DN[code]:"";
-  const head=`<h3 style="margin:16px 0 4px;font-size:18px">📋 가까운 ${dname?`<b style="color:var(--main)">${esc(dname)}</b> 진료 `:""}병원 (거리순)</h3>`+
-    (code?`<button type="button" class="more" id="hall" style="width:auto;min-height:40px;padding:0 12px;font-size:14px">모든 병원 보기</button>`:(dcode(cur)?`<button type="button" class="more" id="hdept" style="width:auto;min-height:40px;padding:0 12px;font-size:14px">${esc(DN[dcode(cur)])}만 보기</button>`:""))+
+  const sw=code?`<button type="button" id="hall" style="width:auto;min-height:36px;padding:0 10px;font-size:13.5px;margin:0">전체 보기</button>`:(dcode(cur)?`<button type="button" id="hdept" style="width:auto;min-height:36px;padding:0 10px;font-size:13.5px;margin:0">${esc(DN[dcode(cur)])}만</button>`:"");
+  const head=`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 2px"><h3 style="margin:0;font-size:17px">📋 가까운 ${dname?`<b style="color:var(--main)">${esc(dname)}</b> `:""}병원</h3>${sw}</div>`+
     (HINFO.hours?`<div class="hf">${[["open","🟢 지금 진료 중"],["night","🌙 평일 저녁 7시 이후"],["sat","토요일 진료"],["sun","일요일·공휴일 진료"]].map(([k,l])=>`<button type="button" data-hf="${k}" class="${HF[k]?"on":""}">${l}</button>`).join("")}</div>`:"");
   if(!list.length){box.innerHTML=head+`<p class="hint">${Object.values(HF).some(Boolean)?"조건에 맞는 병원을 근처에서 찾지 못했어요. 위 조건 버튼을 눌러 꺼 보세요.":"근처에서 찾지 못했어요. 아래 지도 버튼으로 찾아 주세요."}</p>`;return}
   const dist=v=>v<1?Math.round(v*100)*10+"m":v.toFixed(1)+"km";
   box.innerHTML=head+`<div class="hl">`+list.slice(0,hN).map((x,i)=>{
     const tel=(x.t||"").replace(/[^0-9]/g,"");
     const q=encodeURIComponent(x.n+" "+x.a.split(" ").slice(0,2).join(" "));
-    return `<div class="hc"><h3>${i+1}. ${esc(x.n)}</h3>${x.s?`<div class="d"><span class="st ${x.s.c}">${x.s.l}</span>${esc(x.s.txt)}</div>`:""}<div class="d"><b>${dist(x.km)}</b> · ${esc(x.k)}${x.d.length?" · "+esc(x.d.slice(0,4).join(", "))+(x.d.length>4?" 외":""):""}</div><div class="d">${esc(x.a)}</div><div class="bt">${tel?`<a class="tel" href="tel:${tel}" target="_blank" rel="noopener">📞 전화</a>`:""}<a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener">🗺️ 지도·후기</a><button type="button" data-taxi="${esc(x.n)}">🚕 택시</button></div></div>`}).join("")+`</div>`+
+    const st=x.s?`<span class="st ${x.s.c}" style="white-space:nowrap">${x.s.l}${x.s.o&&x.s.txt?" ~"+esc(x.s.txt.slice(-5)):""}</span>`:"";
+    const sub=x.d.length?esc(x.d.slice(0,2).join("·"))+(x.d.length>2?" 외":""):esc(x.k);
+    return `<div class="hc"><div class="hm"><h3>${i+1}. ${esc(x.n)}</h3><div class="d"><b>${dist(x.km)}</b> · ${sub}${st?"<br>"+st:""}</div></div><div class="bt">${tel?`<a class="tel" href="tel:${tel}" target="_blank" rel="noopener" aria-label="${esc(x.n)} 전화">📞<small>전화</small></a>`:""}<a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener" aria-label="${esc(x.n)} 지도">🗺️<small>지도</small></a></div></div>`}).join("")+`</div>`+
     (list.length>hN&&hN<50?`<button type="button" class="more" id="hmore">더 보기</button>`:"")+
-    `<p class="hint">자료: ${esc(HINFO.source||"건강보험심사평가원")} · ${esc(HINFO.updated||"")} 기준(매주 갱신). 진료시간은 병원이 신고한 값이라 공휴일·점심시간·임시 휴진은 다를 수 있으니 가기 전에 전화로 확인하세요. 순서는 거리순이며 추천·광고가 아니에요.</p>`;
+    `<p class="hint">거리순이며 추천·광고가 아니에요. 진료시간은 바뀔 수 있으니 가기 전에 전화로 확인하세요. 자료: 건강보험심사평가원 ${esc(HINFO.updated||"")}</p>`;
 }
 function locate(){
   const m=$("#gpsmsg");
   const fail=()=>{m.textContent="이 화면에서는 위치를 받지 못했어요. 동네 이름을 넣거나, 아래 지도 버튼을 누르면 휴대폰 지도 앱이 내 위치 근처로 찾아줘요."};
   if(!navigator.geolocation){fail();return}
   m.textContent="내 위치를 확인하는 중이에요…";
-  try{navigator.geolocation.getCurrentPosition(p=>{pos=[p.coords.latitude.toFixed(5),p.coords.longitude.toFixed(5)];$("#area").value="";m.textContent="내 위치를 확인했어요. 아래에 가까운 병원이 거리순으로 나와요. 별점·후기는 지도 버튼으로 보세요.";maps();erLoad()},fail,{timeout:8000,maximumAge:600000})}catch(x){fail()}
+  try{navigator.geolocation.getCurrentPosition(p=>{pos=[p.coords.latitude.toFixed(5),p.coords.longitude.toFixed(5)];$("#area").value="";apos=null;$("#areamsg").textContent="";m.textContent="📍 내 위치 기준으로 가까운 병원이에요.";maps();erLoad()},fail,{timeout:8000,maximumAge:600000})}catch(x){fail()}
 }
 $("#chips").innerHTML=CH.map(x=>`<button type="button" data-q="${x}">${x}</button>`).join("");
 document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
@@ -551,7 +585,10 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b
   if(b.id==="hdept"){hAll=false;hosp()}
   if(b.dataset.taxi){$("#dest").value=b.dataset.taxi;$("#taxi").scrollIntoView({behavior:"smooth",block:"start"})}});
 $("#f").addEventListener("submit",ev=>{ev.preventDefault();show($("#q").value)});
-$("#area").addEventListener("input",maps);
+$("#area").addEventListener("input",()=>{apos=null;$("#areamsg").textContent="";maps()});
+$("#area").addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();areaGo()}});
+setTimeout(()=>{if(norm($("#area").value)&&!apos)areaGo(true)},300);
+$("#areago").addEventListener("click",()=>areaGo());
 $("#gps").addEventListener("click",locate);
 const APP="https://lsungminlee.github.io/hospital-guide/";
 $("#share").addEventListener("click",async()=>{const m=$("#sharemsg");
