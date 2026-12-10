@@ -1,0 +1,32 @@
+name: 병원 목록 자료 갱신
+on:
+  schedule:
+    - cron: "0 18 * * 0"   # 매주 월요일 새벽 3시(한국 시간)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hosp-data
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 자료 받기
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: python scripts/fetch_hosp.py
+      - name: 바뀐 자료 올리기
+        run: |
+          git config user.name "hosp-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/hosp
+          git diff --cached --quiet && exit 0
+          git commit -m "병원 목록 자료 갱신"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
