@@ -334,6 +334,10 @@ const R=[
 ];
 const CH=["감기·몸살","허리 통증","배 아픔","두통","눈 충혈","피부 가려움","무릎 통증","당뇨","잇몸","불면"];
 const $=s=>document.querySelector(s);
+// 진동 알림(안드로이드만, 아이폰은 조용히 넘어감)
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(x){}};
+const BZ={tap:30,ok:[60,80,60],no:[180]};
+document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b&&!b.classList.contains("alarm"))buzz(BZ.tap)},true);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let cur="";
 const store={get(){try{return JSON.parse(localStorage.getItem("jg_recent")||"[]")}catch(e){return[]}},set(v){try{localStorage.setItem("jg_recent",JSON.stringify(v))}catch(e){}}};
@@ -535,8 +539,8 @@ async function areaGo(quiet){
   m.textContent="동네를 찾는 중이에요…";
   const g=await geocode(q);
   if(norm($("#area").value)!==q)return;
-  if(!g){apos=null;m.textContent="그 동네를 찾지 못했어요. ‘수원 영통동’처럼 시 이름과 동 이름을 같이 써 보세요.";maps();return}
-  apos=g;m.textContent=`📍 ${g[2]} 기준이에요.`;$("#gpsmsg").textContent="내 위치나 동네 이름으로 가까운 병원을 찾아요.";maps();
+  if(!g){apos=null;buzz(BZ.no);m.textContent="그 동네를 찾지 못했어요. ‘수원 영통동’처럼 시 이름과 동 이름을 같이 써 보세요.";maps();return}
+  apos=g;buzz(BZ.ok);m.textContent=`📍 ${g[2]} 기준이에요.`;$("#gpsmsg").textContent="내 위치나 동네 이름으로 가까운 병원을 찾아요.";maps();
   if(quiet!==true)$("#hlist").scrollIntoView({behavior:"smooth",block:"start"});
 }
 async function hosp(){
@@ -572,10 +576,10 @@ async function hosp(){
 }
 function locate(){
   const m=$("#gpsmsg");
-  const fail=()=>{m.textContent="이 화면에서는 위치를 받지 못했어요. 동네 이름을 넣거나, 아래 지도 버튼을 누르면 휴대폰 지도 앱이 내 위치 근처로 찾아줘요."};
+  const fail=()=>{buzz(BZ.no);m.textContent="이 화면에서는 위치를 받지 못했어요. 동네 이름을 넣거나, 아래 지도 버튼을 누르면 휴대폰 지도 앱이 내 위치 근처로 찾아줘요."};
   if(!navigator.geolocation){fail();return}
   m.textContent="내 위치를 확인하는 중이에요…";
-  try{navigator.geolocation.getCurrentPosition(p=>{pos=[p.coords.latitude.toFixed(5),p.coords.longitude.toFixed(5)];$("#area").value="";apos=null;$("#areamsg").textContent="";m.textContent="📍 내 위치 기준으로 가까운 병원이에요.";maps();setTimeout(()=>$("#hlist").scrollIntoView({behavior:"smooth",block:"start"}),300);erLoad()},fail,{timeout:8000,maximumAge:600000})}catch(x){fail()}
+  try{navigator.geolocation.getCurrentPosition(p=>{pos=[p.coords.latitude.toFixed(5),p.coords.longitude.toFixed(5)];$("#area").value="";apos=null;$("#areamsg").textContent="";buzz(BZ.ok);m.textContent="📍 내 위치 기준으로 가까운 병원이에요.";maps();setTimeout(()=>$("#hlist").scrollIntoView({behavior:"smooth",block:"start"}),300);erLoad()},fail,{timeout:8000,maximumAge:600000})}catch(x){fail()}
 }
 $("#chips").innerHTML=CH.map(x=>`<button type="button" data-q="${x}">${x}</button>`).join("");
 document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
@@ -693,7 +697,7 @@ async function erChat(n){
   return `<div class="cer">`+list.map(x=>{const t=(x.tel||"").replace(/[^0-9]/g,"");return `<div class="it"><b>${esc(sn(x.name))}</b><div class="d">${x.km.toFixed(1)}km · ${cnt(x.er)}</div><div class="bt">${t?`<a class="tel" href="tel:${t}" target="_blank" rel="noopener">📞 전화</a>`:""}<a href="https://map.naver.com/p/search/${encodeURIComponent(x.name)}" target="_blank" rel="noopener">🗺️ 길찾기</a></div></div>`}).join("")+`</div><small>빈 자리는 병원이 입력한 숫자(${esc(String(ER.updated).slice(-5))} 기준)라 실제와 다를 수 있어요. 가기 전에 전화로 확인하세요.</small>`}
 function erGo(){const m=tok;run(async()=>{
   if(!navigator.geolocation){await say("이 화면에서는 위치를 받을 수 없어요. 위 '가까운 응급실' 지도 버튼을 눌러 주세요.");return}
-  await new Promise(ok=>{try{navigator.geolocation.getCurrentPosition(p=>{pos=[p.coords.latitude.toFixed(5),p.coords.longitude.toFixed(5)];try{maps();erLoad()}catch(x){}ok()},()=>ok(),{timeout:8000,maximumAge:600000})}catch(x){ok()}});
+  await new Promise(ok=>{try{navigator.geolocation.getCurrentPosition(p=>{pos=[p.coords.latitude.toFixed(5),p.coords.longitude.toFixed(5)];buzz(BZ.ok);try{maps();erLoad()}catch(x){}ok()},()=>ok(),{timeout:8000,maximumAge:600000})}catch(x){ok()}});
   if(m!==tok)return;
   if(!pos){await say("위치를 받지 못했어요. 휴대폰 위치 켜기를 확인하거나, 위 '가까운 응급실' 지도 버튼을 눌러 주세요.");return}
   await say("🏥 <b>가까운 응급실</b>이에요."+await erChat(S.em?3:2));
