@@ -60,6 +60,25 @@ button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:12px;m
 #recent:empty{display:none}
 .hb{display:block;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);color:var(--ink);text-decoration:none;text-align:left}.hb img{display:block;width:100%;height:auto}.hb div{padding:12px 14px}.hb b{display:block;font-size:18px}.hb small{display:block;color:var(--mute);font-size:14px}.hb .t{display:inline-block;margin-top:8px;font-weight:700;color:var(--main)}.ad .why{font-size:12px;color:var(--mute);margin:4px 0 0;text-align:left}#adask{display:none;margin:0 0 14px;padding:16px;border:2px dashed light-dark(#9fd0e0,#2f5a68);border-radius:18px;background:light-dark(#f4fbfe,#132126);text-align:center}#adask b{display:block;font-size:19px;color:var(--main)}#adask small{display:block;font-size:14.5px;color:var(--mute);margin:4px 0 10px;line-height:1.45}.awl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.awl a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;background:var(--main);color:light-dark(#fff,#0f1416);font-weight:700;text-decoration:none;font-size:16px}#adtop{display:none;position:relative;z-index:1;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:-12px 0 16px;padding:8px 12px;border-radius:14px;background:rgb(255 255 255/.16);font-size:15px;font-weight:700}#adtop a{color:#fff;background:rgb(255 255 255/.22);padding:4px 10px;border-radius:10px;text-decoration:none;font-size:14.5px}
 .pc{display:block;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 28px rgb(0 0 0/.12);color:var(--ink);text-decoration:none;text-align:left}.pc-img{position:relative;height:240px;background:#fff}.pc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px 10px 26px;opacity:0;transition:opacity .7s}.pc-img img.on{opacity:1}.dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px}.dots i{width:7px;height:7px;border-radius:4px;background:rgb(0 0 0/.18);transition:width .3s}.dots i.on{width:20px;background:var(--pc)}.pc-body{padding:14px 16px 16px;border-top:1px solid var(--line)}.pc-tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--pc);padding:2px 10px;border-radius:20px}.pc-body b{display:block;font-size:19px;line-height:1.35;margin:8px 0 12px}.pc-btn{display:flex;justify-content:center;align-items:center;min-height:50px;border-radius:12px;background:var(--pc);color:#fff;font-weight:700;font-size:17px}
+/* 상품 광고는 작게(가로 한 줄) */
+.pc{display:flex;align-items:stretch;border-radius:14px;box-shadow:0 4px 12px rgb(0 0 0/.08)}
+.pc .pc-img{flex:none;width:96px;height:auto;min-height:96px;border-right:1px solid var(--line)}
+.pc .pc-img img{padding:6px 6px 14px}.pc .dots{bottom:4px;gap:3px}.pc .dots i{width:5px;height:5px}.pc .dots i.on{width:12px}
+.pc .pc-body{flex:1;border-top:0;padding:10px 12px;display:flex;flex-direction:column;justify-content:center}
+.pc .pc-body b{font-size:15.5px;margin:4px 0 6px;line-height:1.35}.pc .pc-tag{align-self:flex-start;font-size:11px;padding:1px 8px}
+.pc .pc-btn{min-height:36px;font-size:14px;border-radius:9px;align-self:flex-start;padding:0 12px}
+/* 병원 광고는 크게, 여러 장이면 옆으로 넘김(사진·영상) */
+.hs{position:relative;border-radius:20px;overflow:hidden;border:2px solid light-dark(#cfe6ef,#27404a);background:var(--card);box-shadow:0 10px 28px rgb(11 92 120/.14);text-align:left}
+.hs-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}.hs-track::-webkit-scrollbar{display:none}
+.hs-sl{flex:0 0 100%;scroll-snap-align:start;color:var(--ink);text-decoration:none;display:block}
+.hs-m{position:relative;aspect-ratio:16/9;background:#0d2a35}
+.hs-m img,.hs-m video,.hs-m iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.hs-m .ply{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;background:rgb(0 0 0/.55);color:#fff;font-size:34px;padding:0}
+.hs-m .mute{position:absolute;right:10px;bottom:10px;min-height:40px;padding:0 12px;font-size:14px;background:rgb(0 0 0/.55);color:#fff;border-radius:20px}
+.hs-tx{padding:14px 16px 16px}.hs-tx b{display:block;font-size:21px;line-height:1.3}.hs-tx small{display:block;font-size:16px;color:var(--mute);margin-top:4px;line-height:1.45}
+.hs-bt{display:flex;gap:8px;margin-top:12px}.hs-bt span{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:var(--main);color:#fff;font-weight:700;font-size:17px}.hs-bt span.l{background:var(--soft);color:var(--main)}
+.hs .dots{position:static;padding:0 0 12px}.hs .dots i{--pc:var(--main)}
+.hs-tag{position:absolute;left:10px;top:10px;z-index:2;background:rgb(255 255 255/.9);color:#0b5c78;font-size:12px;font-weight:700;padding:2px 10px;border-radius:20px}
 .ad{display:none;margin:0 0 16px;text-align:center}.ad .lab{font-size:12px;color:var(--mute);margin:0 0 4px;text-align:left}.ad ins{margin:0 auto}
 .notice{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
 .notice b{color:var(--ink)}
@@ -490,6 +509,30 @@ if(!standalone&&!inFrame){
   if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 }
 let pos=null;
+// 병원 광고판: 사진(여러 장 가능)·mp4 영상·유튜브를 한 장씩 옆으로 넘겨 보여 줘요
+const ytId=v=>{const m=String(v||"").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||String(v||"").match(/^([\w-]{11})$/);return m?m[1]:""};
+function houseSlider(hs){
+  const okUrl=u=>/^(https:\/\/|ads\/)/.test(u||"");
+  const sl=hs.map(x=>{const tel=(x.tel||"").replace(/[^0-9]/g,""),img=(Array.isArray(x.img)?x.img:[x.img]).filter(okUrl)[0]||"",yt=ytId(x.youtube),vd=/\.mp4(\?|$)/i.test(x.video||"")&&okUrl(x.video)?x.video:"";
+    const m=vd?`<video muted playsinline loop preload="none" ${img?`poster="${esc(img)}"`:""} src="${esc(vd)}"></video><button type="button" class="mute" data-mute>🔇 소리 켜기</button>`
+      :yt?`<img src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="${esc(x.name)} 영상" loading="lazy"><button type="button" class="ply" data-yt="${yt}" aria-label="영상 보기">▶</button>`
+      :img?`<img src="${esc(img)}" alt="${esc(x.name)} 광고" loading="lazy">`:"";
+    const link=okUrl(x.link)?x.link:"";
+    return `<div class="hs-sl">${m?`<div class="hs-m">${m}</div>`:""}<div class="hs-tx"><b>${esc(x.name)}</b>${x.text?`<small>${esc(x.text)}</small>`:""}<div class="hs-bt">${tel?`<a href="tel:${tel}" style="display:contents"><span>📞 전화하기</span></a>`:""}${link?`<a href="${esc(link)}" target="_blank" rel="noopener sponsored" style="display:contents"><span class="l">자세히 보기 ›</span></a>`:""}</div></div></div>`}).join("");
+  return `<div class="hs"><span class="hs-tag">병원 광고</span><div class="hs-track">${sl}</div>${hs.length>1?`<div class="dots">${hs.map((x,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:""}</div>`;
+}
+function houseRun(hs){
+  const tr=hs.querySelector(".hs-track"),sl=[...tr.children],dt=[...hs.querySelectorAll(".dots i")];let n=0,seen=false,hold=false;
+  const save=navigator.connection&&navigator.connection.saveData;
+  const vids=()=>sl.forEach((s,i)=>{const v=s.querySelector("video");if(!v)return;if(i===n&&seen&&!save){v.play().catch(()=>{})}else v.pause()});
+  const go=i=>{n=(i+sl.length)%sl.length;tr.scrollLeft=n*tr.clientWidth;dt.forEach((d,k)=>d.classList.toggle("on",k===n));vids()};
+  tr.addEventListener("scroll",()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==n){n=i;dt.forEach((d,k)=>d.classList.toggle("on",k===n));vids()}},{passive:true});
+  try{new IntersectionObserver(e=>{seen=e[0].isIntersecting;vids()},{threshold:.5}).observe(hs)}catch(x){seen=true;vids()}
+  hs.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
+    if(b.dataset.yt){hold=true;b.parentNode.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&mute=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="병원 광고 영상"></iframe>`}
+    if(b.dataset.mute!==undefined){const v=b.parentNode.querySelector("video");v.muted=!v.muted;b.textContent=v.muted?"🔇 소리 켜기":"🔊 소리 끄기";if(!v.muted){hold=true;v.play().catch(()=>{})}}});
+  if(sl.length>1)setInterval(()=>{if(document.hidden||hold||!seen)return;const v=sl[n].querySelector("video");if(v&&!v.paused&&v.currentTime<12)return;go(n+1)},5000);
+}
 function ads(){
   const A=window.ADS;if(!A)return;
   let kakao=false,google=false;
@@ -504,12 +547,9 @@ function ads(){
     const f=A.adfit&&A.adfit[k],g=A.adsense||{};
     const hs=(H[hk[k]]||[]).filter(x=>x&&x.name&&(!x.until||x.until>=today));
     if(hs.length){
-      const x=hs[Math.floor(Math.random()*hs.length)],tel=(x.tel||"").replace(/[^0-9]/g,"");
-      const href=okUrl(x.link)?x.link:(tel?"tel:"+tel:"");
-      const inner=`${okUrl(x.img)?`<img src="${esc(x.img)}" alt="${esc(x.name)} 광고" loading="lazy">`:""}<div><b>${esc(x.name)}</b>${x.text?`<small>${esc(x.text)}</small>`:""}${tel?`<span class="t">📞 ${esc(x.tel)}</span>`:""}</div>`;
-      box.insertAdjacentHTML("beforeend",href?`<a class="hb" href="${esc(href)}" target="_blank" rel="noopener sponsored">${inner}</a>`:`<div class="hb">${inner}</div>`);
+      box.insertAdjacentHTML("beforeend",houseSlider(hs.sort(()=>Math.random()-.5)));
       box.insertAdjacentHTML("beforeend",`<p class="why">광고비를 받고 싣는 광고예요. 앱이 추천하는 병원이 아니에요.</p>`);
-      box.style.display="block";
+      box.style.display="block";houseRun(box.querySelector(".hs"));
     }else if(shop(k).length){
       const cs=shop(k),x=cs[Math.floor(Math.random()*cs.length)];
       const imgs=(Array.isArray(x.img)?x.img:[x.img]).filter(okUrl);
