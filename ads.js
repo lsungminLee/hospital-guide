@@ -24,7 +24,7 @@ window.ADS = {
   //  ※ 효능(간·숙취 등) 문구는 넣지 않아요. 대가 표시 문구는 자동으로 붙어요.
   coupang: {
     mid: [
-      { name: "광동 진한 헛개차 500ml 24개", text: "", img: ["ads/hutgae.jpg", "ads/hutgae2.jpg"], link: "https://link.coupang.com/a/jl3aAXnoOW" }
+      { name: "광동 진한 헛개차 500ml 24개", text: "", img: ["ads/hutgae.jpg", "ads/hutgae3.jpg", "ads/hutgae2.jpg"], link: "https://link.coupang.com/a/jl3aAXnoOW" }
     ],
     bottom: []
   },
