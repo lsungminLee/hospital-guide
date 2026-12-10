@@ -122,8 +122,6 @@ main{position:relative;z-index:1;margin-top:-60px}
 .box{border-radius:22px;border-color:light-dark(#d9ebf2,#27404a);box-shadow:0 10px 30px rgb(11 92 120/.10)}
 .step{display:inline-block;background:var(--ic,var(--main));color:#fff;padding:2px 12px;border-radius:20px;font-size:14px}
 .ermini{margin-top:12px;border:2px solid var(--warn);border-radius:16px;background:var(--warnbg);padding:12px 14px}.ermini .mh{display:flex;white-space:nowrap;align-items:center;gap:8px;color:var(--warn);font-size:17px}.ermini .mh small{margin-left:auto;font-size:12px;color:var(--mute);font-weight:400}.ermini .bi{flex:none;width:32px;height:32px;border-radius:50%;background:var(--warn);display:grid;place-items:center;font-size:17px}.erbtn{width:100%;background:var(--warn);color:#fff;min-height:48px}.ers{display:grid;gap:6px;margin-top:8px}.ers a{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:12px;padding:8px 10px;text-decoration:none;color:var(--ink)}.ers .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:16px}.ers .nm small{display:block;font-weight:400;font-size:13px;color:var(--mute)}.ers .cnt{flex:none;text-align:center;min-width:64px;border-radius:10px;padding:2px 6px;font-size:12px;font-weight:700;background:#e3f6e8;color:#11733a}.ers .cnt b{display:block;font-size:20px;line-height:1.2}.ers .cnt.full{background:#fdecec;color:#d93a3a}.ers .cnt.na{background:light-dark(#eee,#333);color:var(--mute)}.erd{margin-top:8px}.erd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:var(--warn);list-style:none}.erd summary::-webkit-details-marker{display:none}.erd summary::after{content:" ▾";margin-left:4px}.erd[open] summary::after{content:" ▴"}
-.box[data-ico=tele]{--ic:#16917f;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='6' width='14' height='12' rx='2'/%3E%3Cpath d='M16 10l6-3v10l-6-3z'/%3E%3Cpath d='M9 9v6M6 12h6'/%3E%3C/svg%3E")}
-.tele{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.tele a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:76px;border-radius:14px;border:2px solid #16917f;background:light-dark(#e8f7f4,#12302b);color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;text-align:center;padding:6px}.tele a small{font-weight:400;font-size:12px;color:var(--mute)}.tele a::before{content:"📹";font-size:22px}.tnote{margin:12px 0 0;padding:0 0 0 18px;font-size:14px;color:var(--mute)}.tnote li{margin:2px 0}
 </style>
 </head>
 <body>
@@ -212,20 +210,6 @@ main{position:relative;z-index:1;margin-top:-60px}
   </section>
 
 <div class="ad" id="ad-mid" aria-label="광고"><p class="lab">광고</p></div>
-
-<section class="box" data-ico="tele">
-    <p class="step">집에서 진료</p>
-    <h2>화상진료(비대면진료) 받기</h2>
-    <p class="hint" style="margin-top:0">병원 가기 힘들면 휴대폰 영상통화로 의사를 만날 수 있어요. 아래 앱 이름을 누르면 깔려 있는 앱이 바로 열리고, 없으면 설치 화면으로 가요.</p>
-    <div class="tele" id="tele"></div>
-    <ul class="tnote">
-      <li>2026년 12월 24일부터 법으로 정식 시행돼요.</li>
-      <li>처음 보는 병원은 사는 시·도 안의 동네 의원에서, 약은 보통 7일치까지예요. 세부 기준은 바뀔 수 있어요.</li>
-      <li>진료비·약 배송은 앱과 병원마다 달라요. 앱 안에서 꼭 확인하세요.</li>
-      <li><b style="color:var(--warn)">숨이 차거나 가슴이 아프면 화상진료 말고 119</b>에 전화하세요.</li>
-    </ul>
-    <p class="hint" style="font-size:12px">가나다순이에요. 광고나 제휴가 아니에요.</p>
-  </section>
 
 <section class="box" data-ico="flow">
     <h2>병원에 가면 이렇게 해요</h2>
@@ -511,9 +495,6 @@ function locate(){
   m.textContent="내 위치를 확인하는 중이에요…";
   try{navigator.geolocation.getCurrentPosition(p=>{pos=[p.coords.latitude.toFixed(5),p.coords.longitude.toFixed(5)];$("#area").value="";m.textContent="내 위치를 확인했어요. 아래에 가까운 병원이 거리순으로 나와요. 별점·후기는 지도 버튼으로 보세요.";maps();erLoad()},fail,{timeout:8000,maximumAge:600000})}catch(x){fail()}
 }
-const TELE=[["굿닥","com.ksncho.hospitalinfo","517637141"],["나만의닥터","com.merakiplace.mydoctor","1584940053"],["닥터나우","com.baedalyakgook_user","1513718380"]];
-(function(){const ua=navigator.userAgent,and=/Android/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua);
-$("#tele").innerHTML=TELE.map(([n,pk,ap])=>{const play="https://play.google.com/store/apps/details?id="+pk;const href=and?`intent://#Intent;package=${pk};S.browser_fallback_url=${encodeURIComponent(play)};end`:ios?`https://apps.apple.com/kr/app/id${ap}`:play;return `<a href="${href}" target="_blank" rel="noopener">${n}<small>${and?"앱 열기":"앱 받기"}</small></a>`}).join("")})();
 $("#chips").innerHTML=CH.map(x=>`<button type="button" data-q="${x}">${x}</button>`).join("");
 document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
   if(b.dataset.q){show(b.dataset.q)}
