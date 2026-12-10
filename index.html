@@ -295,8 +295,6 @@ header h1,header .hero p,header .hero button{word-break:keep-all}@media(max-widt
       <button type="button" id="areago" style="width:auto;flex:none;padding:0 20px">확인</button>
     </div>
     <p class="hint" id="areamsg"></p>
-    <div id="hlist"></div>
-    <div class="links" id="maps"></div>
     <details class="tip"><summary>💡 후기 보는 법 · 네이버 예약하는 법</summary>
     <p>구글 지도는 별점(★)과 후기 수가 바로 보여요. 네이버 지도는 목록에서 ‘리뷰 많은순’으로 바꿔 보세요. 별점 4.0 이상이면서 후기가 많은 곳이 믿을 만해요.</p>
     <p><b>네이버 예약하는 법:</b> ① '네이버로 예약하기'를 눌러요. ② 병원 이름 옆에 초록 <b>[예약]</b> 버튼이 있는 곳을 골라요. ③ 날짜·시간을 고르고 네이버 로그인 후 '예약 신청'을 누르면 끝이에요. 예약 버튼이 없는 병원은 전화로 물어보세요. 실제 예약은 네이버 화면에서 직접 하시는 거예요.</p></details>
@@ -305,6 +303,19 @@ header h1,header .hero p,header .hero button{word-break:keep-all}@media(max-widt
 
   <div class="adslot"></div>
  </div>
+ <div class="pg" data-pg="list">
+  <section class="box">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <p id="lbase" style="margin:0;font-weight:700;color:var(--main)"></p>
+      <button type="button" data-go="near" style="width:auto;flex:none;min-height:40px;padding:0 12px;font-size:14px;margin:0">위치 바꾸기</button>
+    </div>
+    <div id="hlist"></div>
+    <h3 style="margin:18px 0 6px;font-size:16px">🗺️ 지도에서 별점·후기 보기</h3>
+    <div class="links" id="maps"></div>
+  </section>
+  <div class="adslot"></div>
+ </div>
+
  <div class="pg" data-pg="open">
   <section class="box" id="openbox">
     <h2 style="margin-top:0">🌙 지금 문 연 병원·약국</h2>
@@ -365,7 +376,7 @@ header h1,header .hero p,header .hero button{word-break:keep-all}@media(max-widt
 <script>
 // 처음 화면 ↔ 기능 화면 나누기 (주소 끝 #find 처럼 바뀌어서 휴대폰 뒤로가기도 돼요)
 {
-const T={home:"",find:"🔍 증상으로 진료과 찾기",near:"📍 내 주변 병원",open:"🌙 지금 문 연 병원·약국",taxi:"🚕 병원까지 택시",flow:"📋 병원 이용 순서"};
+const T={home:"",find:"🔍 증상으로 진료과 찾기",near:"📍 내 주변 병원",list:"📋 가까운 병원",open:"🌙 지금 문 연 병원·약국",taxi:"🚕 병원까지 택시",flow:"📋 병원 이용 순서"};
 let now=null;
 const page=()=>{const h=location.hash.slice(1);return h==="openbox"?"open":(h in T?h:"home")};
 function route(){const p=page();if(p===now)return;now=p;
@@ -639,7 +650,7 @@ async function areaGo(quiet){
   if(norm($("#area").value)!==q)return;
   if(!g){apos=null;buzz(BZ.no);m.textContent="그 동네를 찾지 못했어요. ‘수원 영통동’처럼 시 이름과 동 이름을 같이 써 보세요.";maps();return}
   apos=g;buzz(BZ.ok);m.textContent=`📍 ${g[2]} 기준이에요.`;$("#gpsmsg").textContent="내 위치나 동네 이름으로 가까운 병원을 찾아요.";maps();
-  if(quiet!==true)$("#hlist").scrollIntoView({behavior:"smooth",block:"start"});
+  if(quiet!==true)go("list");
 }
 let OT="h",oN=10,oKey="",PINFO=null;const PT={};
 async function ptile(id){if(!(id in PT)){PT[id]=fetch(`data/pharm/${id}.json`).then(r=>r.ok?r.json():[]).catch(()=>[])}return PT[id]}
@@ -674,12 +685,13 @@ async function openList(){
 }
 async function hosp(){
   const box=$("#hlist"),P=hpos();
-  if(!P){box.innerHTML="";return}
+  $("#lbase").textContent=P?(apos?`📍 ${apos[2]} 기준`:"📍 내 위치 기준"):"";
+  if(!P){box.innerHTML=`<p class="hint">먼저 내 위치를 확인하거나 동네 이름을 넣어 주세요.</p><button type="button" data-go="near" style="width:auto;padding:0 16px">📍 위치 고르러 가기</button>`;return}
   const code=hAll?null:dcode(cur),key=P.slice(0,2).join()+"|"+code;
   if(key!==hKey){hN=10;hKey=key}
   try{
     if(!HINFO){const r=await fetch("data/hosp/info.json",{cache:"no-store"});if(!r.ok)throw 0;HINFO=await r.json()}
-  }catch(x){box.innerHTML=`<p class="hint">가까운 병원 목록은 자료를 준비 중이에요. 그동안 아래 지도 버튼으로 찾아 주세요.</p>`;return}
+  }catch(x){box.innerHTML=`<div class="hc" style="display:block;margin-top:10px"><h3>🛠️ 병원 목록을 모으는 중이에요</h3><div class="d">전국 병원 자료를 받고 있어요(곧 완성돼요). 그동안 아래 지도 버튼으로 가까운 병원을 볼 수 있어요.</div></div>`;return}
   box.innerHTML=`<p class="hint">가까운 병원을 찾는 중이에요…</p>`;
   const la=+P[0],lo=+P[1];
   let rows=[];
@@ -705,7 +717,7 @@ async function hosp(){
 }
 function locate(quiet){
   const m=$("#gpsmsg");
-  const ok=p=>{pos=[p.coords.latitude.toFixed(5),p.coords.longitude.toFixed(5)];$("#area").value="";apos=null;$("#areamsg").textContent="";buzz(BZ.ok);m.textContent="📍 내 위치 기준으로 가까운 병원이에요.";maps();if(quiet!==true)setTimeout(()=>$("#hlist").scrollIntoView({behavior:"smooth",block:"start"}),300);erLoad()};
+  const ok=p=>{pos=[p.coords.latitude.toFixed(5),p.coords.longitude.toFixed(5)];$("#area").value="";apos=null;$("#areamsg").textContent="";buzz(BZ.ok);m.textContent="📍 내 위치 기준으로 가까운 병원이에요.";maps();if(quiet!==true)go("list");erLoad()};
   const fail=e=>{
     if(quiet===true){m.textContent="📍 버튼을 누르거나 동네 이름을 넣고 확인을 눌러 주세요.";return}
     buzz(BZ.no);
@@ -724,7 +736,7 @@ function locate(quiet){
 $("#chips").innerHTML=CH.map(x=>`<button type="button" data-q="${x}">${x}</button>`).join("");
 document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
   if(b.dataset.q){show(b.dataset.q)}
-  if(b.dataset.d){cur=b.dataset.d;hAll=false;go("near");maps();if(pos&&!norm($("#area").value)){$("#hlist").scrollIntoView({behavior:"smooth",block:"start"})}else{$("#area").focus()}}
+  if(b.dataset.d){cur=b.dataset.d;hAll=false;maps();if(hpos()){go("list")}else{go("near");$("#area").focus()}}
   if(b.id==="hmore"){hN+=10;hosp()}
   if(b.dataset.ot){OT=b.dataset.ot;openList()}
   if(b.id==="omore"){oN+=10;openList()}
