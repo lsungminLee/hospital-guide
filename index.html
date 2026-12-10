@@ -142,6 +142,9 @@ main{position:relative;z-index:1;margin-top:-60px}
 .cbm.me{justify-content:flex-end}.cbm.me .bb{background:var(--main);border-color:var(--main);color:light-dark(#fff,#0f1416);border-radius:18px 18px 6px 18px}
 .cbm .bb .dp{display:block;font-size:30px;font-weight:700;color:var(--main);line-height:1.2;margin:4px 0}
 .cbm .bb small{display:block;font-size:15px;color:var(--mute);margin-top:6px;line-height:1.5}
+.cbm .bb .alarm{width:100%;margin-top:10px;min-height:58px;font-size:19px;background:#ffd23f;color:#3a2a00;border:3px solid #e0a800}
+.cbm .bb .alarm.on{background:var(--warn);color:#fff;border-color:#8f1d1d;animation:blink .8s infinite}
+@keyframes blink{50%{filter:brightness(1.25)}}
 .cbm .bb.warm{background:light-dark(#fff7f5,#2a1a18);border-color:light-dark(#f3c4bf,#5a2a26)}.cbm .bb.red{background:var(--warnbg);border:2px solid var(--warn)}.cbm .bb.red strong{color:var(--warn);font-size:21px;display:block}
 .cbm .bb .emg{margin-top:10px}.cbm .bb .emg small{color:inherit;margin:0;font-size:13px;opacity:.9}
 .dots span{display:inline-block;width:9px;height:9px;margin:0 3px;border-radius:50%;background:var(--mute);animation:cbd 1s infinite}.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
@@ -600,7 +603,7 @@ async function say(h,c=""){const my=tok;A.innerHTML="";
 function ask(list,extra=""){A.innerHTML=`<div class="cbg">${list.map(([l,v,c])=>`<button type="button" data-c="${esc(v)}" class="${c||""}">${esc(l)}</button>`).join("")}</div>${extra}`;end()}
 const run=f=>f().catch(()=>{});
 const back=[["↩ 처음부터 다시","restart","s w"]];
-function start(){tok++;S={};L.innerHTML="";run(async()=>{
+function start(){siren(false);tok++;S={};L.innerHTML="";run(async()=>{
   await say("안녕하세요! 저는 <b>상담 도우미</b>예요.<br>몇 가지만 여쭤보고 <b>어느 과</b>로 가면 좋을지 알려 드릴게요.");
   await say("<b>어디가 불편하세요?</b>");
   ask([...BP.map((p,i)=>[p[0],"p"+i]),["✏️ 직접 쓸게요","type","s w"]]);})}
@@ -618,8 +621,20 @@ function when(i){S.w=i;me(WHEN[i]);run(async()=>{await say("<b>얼마나</b> 힘
 function how(i){S.h=i;me(HOW[i]);run(async()=>{
   await say("마지막으로, 혹시 지금 <b>이런 증상</b>도 있나요?<br><small>하나라도 있으면 눌러 주세요.</small>");
   ask([...FLAG.map((w,j)=>[w,"f"+j,"r w"]),["아니요, 없어요","ok","go w"]])})}
-function danger(w){S.em=1;run(async()=>{
-  await say(`<strong>⚠️ 위험할 수 있는 증상이에요</strong>${esc(w||"빨리 진료가 필요할 수 있는 위험 신호예요.")} 참지 말고 바로 <b>119</b>에 전화하거나 가까운 응급실로 가세요.<div class="emg">${emgHtml()}</div>`,"red");
+let AC=null,SIR=null;
+function ac(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}catch(x){return null}}
+function ding(){try{navigator.vibrate&&navigator.vibrate([300,120,300])}catch(x){}
+  const c=ac();if(!c)return;const t=c.currentTime;
+  [[880,0],[1320,.18]].forEach(([f,d])=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.35,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.6);o.connect(g).connect(c.destination);o.start(t+d);o.stop(t+d+.65)})}
+function siren(on){const b=document.querySelector("#cb .alarm");
+  if(!on){if(SIR){try{SIR.o.stop()}catch(x){}clearInterval(SIR.v);SIR=null}try{navigator.vibrate&&navigator.vibrate(0)}catch(x){}if(b){b.classList.remove("on");b.textContent="🔔 도움 요청 경보음 울리기"}return}
+  const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain();
+  o.type="square";o.frequency.value=900;l.frequency.value=1.6;lg.gain.value=350;l.connect(lg).connect(o.frequency);g.gain.value=.5;o.connect(g).connect(c.destination);o.start();l.start();
+  const vib=()=>{try{navigator.vibrate&&navigator.vibrate([500,200,500,200])}catch(x){}};vib();
+  SIR={o:{stop(){o.stop();l.stop()}},v:setInterval(vib,1400)};
+  if(b){b.classList.add("on");b.textContent="🔕 경보음 멈추기"}}
+function danger(w){S.em=1;ding();run(async()=>{
+  await say(`<strong>⚠️ 위험할 수 있는 증상이에요</strong>${esc(w||"빨리 진료가 필요할 수 있는 위험 신호예요.")} 참지 말고 바로 <b>119</b>에 전화하거나 가까운 응급실로 가세요.<div class="emg">${emgHtml()}</div><button type="button" class="alarm" data-c="alarm">🔔 도움 요청 경보음 울리기</button><small style="color:inherit">혼자 있거나 말하기 힘들면 눌러서 옆 사람을 부르세요. 다시 누르면 멈춰요.</small>`,"red");
   await say("🏥 <b>가까운 응급실</b>이에요. 빈 자리를 보고 전화로 확인한 뒤 가세요."+await erChat(3));
   ask([["↩ 처음부터 다시","restart","s"],["✕ 닫기","close","s"]])})}
 function result(){me("아니요, 없어요");const f=S.f,h=f.hit;run(async()=>{
@@ -647,13 +662,14 @@ function erGo(){const m=tok;run(async()=>{
   await say("🏥 <b>가까운 응급실</b>이에요."+await erChat(S.em?3:2));
   ask(S.em?[["↩ 처음부터 다시","restart","s"],["✕ 닫기","close","s"]]:S.last)})}
 function open(){cb.classList.add("on");document.body.style.overflow="hidden";try{history.pushState({cb:1},"")}catch(x){}start()}
-function shut(viaBack){if(!cb.classList.contains("on"))return;tok++;cb.classList.remove("on");document.body.style.overflow="";if(!viaBack&&history.state&&history.state.cb)try{history.back()}catch(x){}}
+function shut(viaBack){if(!cb.classList.contains("on"))return;siren(false);tok++;cb.classList.remove("on");document.body.style.overflow="";if(!viaBack&&history.state&&history.state.cb)try{history.back()}catch(x){}}
 addEventListener("popstate",()=>shut(true));
 addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
 $("#cbx").addEventListener("click",()=>shut());
 document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
   if(b.classList.contains("cbopen")){open();return}
   const c=b.dataset.c;if(!c||!cb.contains(b))return;
+  if(c==="alarm")return siren(!SIR);
   if(c==="restart")return start();
   if(c==="close")return shut();
   if(c==="type"){me("직접 쓸게요");return typeBox()}
