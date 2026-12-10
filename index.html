@@ -110,11 +110,11 @@ details.tip{margin-top:10px;font-size:14px;color:var(--mute)}details.tip summary
 /* 그림 꾸미기 */
 .box[data-ico]{position:relative}.box[data-ico]::before{content:'';position:absolute;top:16px;right:16px;width:58px;height:58px;border-radius:var(--icr,50%);background:var(--ic) var(--isvg) center/32px no-repeat;box-shadow:0 6px 14px color-mix(in srgb,var(--ic) 35%,transparent)}.box[data-ico]>.step,.box[data-ico]>h2:first-of-type{padding-right:70px}.box[data-ico]>h2:first-child{min-height:58px;display:flex;align-items:center}
 .box[data-ico=sos]{--ic:#d93a3a;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 18v-6a5 5 0 0 1 10 0v6'/%3E%3Cpath d='M5 18h14v3H5z'/%3E%3Cpath d='M12 2v2M4.5 5.5l1.4 1.4M19.5 5.5l-1.4 1.4'/%3E%3C/svg%3E")}
-.box[data-ico=search]{--ic:#0b8fb0;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-5-5M11 8v6M8 11h6'/%3E%3C/svg%3E")}
+.box[data-ico=search],.tile[data-ico=search]{--ic:#0b8fb0;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-5-5M11 8v6M8 11h6'/%3E%3C/svg%3E")}
 .box[data-ico=result]{--ic:#2e9e6a;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3H4v6a5 5 0 0 0 10 0V3h-1'/%3E%3Cpath d='M9 14v1a5 5 0 0 0 10 0v-3'/%3E%3Ccircle cx='19' cy='10' r='2'/%3E%3C/svg%3E")}
-.box[data-ico=map]{--ic:#ef7d1a;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z'/%3E%3Cpath d='M12 7v6M9 10h6'/%3E%3C/svg%3E")}
-.box[data-ico=flow]{--ic:#7a5cc7;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='18' rx='2'/%3E%3Cpath d='M9 4V2h6v2M9 11h6M9 15h4'/%3E%3C/svg%3E")}
-.box[data-ico=taxi]{--ic:#d99000;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 16v-5l2-5h10l2 5v5'/%3E%3Cpath d='M3 16h18v3H3zM10 3h4v3'/%3E%3Ccircle cx='7.5' cy='13' r='.5'/%3E%3Ccircle cx='16.5' cy='13' r='.5'/%3E%3C/svg%3E")}
+.box[data-ico=map],.tile[data-ico=map]{--ic:#ef7d1a;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z'/%3E%3Cpath d='M12 7v6M9 10h6'/%3E%3C/svg%3E")}
+.box[data-ico=flow],.tile[data-ico=flow]{--ic:#7a5cc7;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='18' rx='2'/%3E%3Cpath d='M9 4V2h6v2M9 11h6M9 15h4'/%3E%3C/svg%3E")}
+.box[data-ico=taxi],.tile[data-ico=taxi]{--ic:#d99000;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 16v-5l2-5h10l2 5v5'/%3E%3Cpath d='M3 16h18v3H3zM10 3h4v3'/%3E%3Ccircle cx='7.5' cy='13' r='.5'/%3E%3Ccircle cx='16.5' cy='13' r='.5'/%3E%3C/svg%3E")}
 .box[data-ico=aff]{--ic:#d94c84;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l-1 13H6z'/%3E%3Cpath d='M9 8V6a3 3 0 0 1 6 0v2'/%3E%3C/svg%3E")}
 :root{--icr:50%}
 body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M18 12v12M12 18h12M54 48v12M48 54h12' stroke='%230b8fb0' stroke-width='3' stroke-linecap='round' opacity='.10'/%3E%3Ccircle cx='54' cy='18' r='3' fill='%230b8fb0' opacity='.10'/%3E%3Ccircle cx='18' cy='54' r='2' fill='%230b8fb0' opacity='.10'/%3E%3C/svg%3E"),linear-gradient(180deg,light-dark(#e4f3f9,#0f1a1e) 0,light-dark(#f6fbfd,#0f1416) 900px)}
@@ -125,6 +125,22 @@ main{position:relative;z-index:1;margin-top:-60px}
 .box{border-radius:22px;border-color:light-dark(#d9ebf2,#27404a);box-shadow:0 10px 30px rgb(11 92 120/.10)}
 .step{display:inline-block;background:var(--ic,var(--main));color:#fff;padding:2px 12px;border-radius:20px;font-size:14px}
 .ermini{margin-top:12px;border:2px solid var(--warn);border-radius:16px;background:var(--warnbg);padding:12px 14px}.ermini .mh{display:flex;white-space:nowrap;align-items:center;gap:8px;color:var(--warn);font-size:17px}.ermini .mh small{margin-left:auto;font-size:12px;color:var(--mute);font-weight:400}.ermini .bi{flex:none;width:32px;height:32px;border-radius:50%;background:var(--warn);display:grid;place-items:center;font-size:17px}.erbtn{width:100%;background:var(--warn);color:#fff;min-height:48px}.ers{display:grid;gap:6px;margin-top:8px}.ers a{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:12px;padding:8px 10px;text-decoration:none;color:var(--ink)}.ers .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:16px}.ers .nm small{display:block;font-weight:400;font-size:13px;color:var(--mute)}.ers .cnt{flex:none;text-align:center;min-width:64px;border-radius:10px;padding:2px 6px;font-size:12px;font-weight:700;background:#e3f6e8;color:#11733a}.ers .cnt b{display:block;font-size:20px;line-height:1.2}.ers .cnt.full{background:#fdecec;color:#d93a3a}.ers .cnt.na{background:light-dark(#eee,#333);color:var(--mute)}.erd{margin-top:8px}.erd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:var(--warn);list-style:none}.erd summary::-webkit-details-marker{display:none}.erd summary::after{content:" ▾";margin-left:4px}.erd[open] summary::after{content:" ▴"}
+
+/* 처음 화면(큰 버튼) + 기능별 화면 나누기 */
+.tile[data-ico=open]{--ic:#3d5bd9;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z'/%3E%3C/svg%3E")}
+.pg{display:none}.pg.on{display:block}
+#topbar{display:none;position:sticky;top:0;z-index:20;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));background:linear-gradient(180deg,#0b5c78,#1580a3);color:#fff;box-shadow:0 4px 14px rgb(11 92 120/.25)}
+#topbar button{flex:none;min-height:52px;padding:0 16px;font-size:18px;background:rgb(255 255 255/.2);color:#fff;border-radius:14px}
+#topbar b{font-size:19px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.sub header{display:none}body.sub #topbar{display:flex}body.sub main{margin-top:16px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tiles .cbopen{grid-column:1/-1;margin:0;min-height:84px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:138px;padding:16px;border-radius:20px;background:var(--card);color:var(--ink);border:2px solid light-dark(#d9ebf2,#27404a);box-shadow:0 8px 22px rgb(11 92 120/.10);text-align:left;font-weight:700}
+.tile::before{content:'';flex:none;width:52px;height:52px;border-radius:50%;background:var(--ic) var(--isvg) center/28px no-repeat;box-shadow:0 6px 14px color-mix(in srgb,var(--ic) 35%,transparent)}
+.tile b{font-size:19px;line-height:1.3}.tile small{font-size:14px;font-weight:400;color:var(--mute);line-height:1.4}
+.tile:active{transform:scale(.98)}
+.hometitle{margin:0 0 12px;font-size:20px}
+.pg[data-pg=find]:has(#result .alert) .adslot{display:none}
 /* 상담 도우미(규칙 기반 대화, 진짜 AI 아님) */
 :root{--face:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 30 80 80'%3E%3Ccircle cx='80' cy='78' r='34' fill='%23f8d3b0'/%3E%3Cpath d='M46 76c0-24 16-38 34-38s34 14 34 38c-6-12-18-18-34-18s-28 6-34 18z' fill='%233b2a20'/%3E%3Cpath d='M54 50h52v-8a26 12 0 0 0-52 0z' fill='%23fff'/%3E%3Cpath d='M76 43h8M80 39v8' stroke='%23d93a3a' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='80' r='4' fill='%232a1d15'/%3E%3Ccircle cx='92' cy='80' r='4' fill='%232a1d15'/%3E%3Ccircle cx='60' cy='90' r='5' fill='%23f2a08a' opacity='.6'/%3E%3Ccircle cx='100' cy='90' r='5' fill='%23f2a08a' opacity='.6'/%3E%3Cpath d='M70 94q10 9 20 0' stroke='%232a1d15' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
 .cbopen{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;min-height:72px;padding:10px 16px;border-radius:16px;background:linear-gradient(135deg,#0b8fb0,#0b5c78);color:#fff;text-align:left;box-shadow:0 6px 16px rgb(11 92 120/.25)}
@@ -213,8 +229,21 @@ main{position:relative;z-index:1;margin-top:-60px}
   <div class="cbl" id="cbl" aria-live="polite"></div>
   <div class="cba" id="cba"></div>
 </div>
+<div id="topbar"><button type="button" id="tbk" aria-label="처음 화면으로">← 처음</button><b id="tbt"></b></div>
 <a class="sos" href="tel:119" target="_blank" rel="noopener" aria-label="119에 전화하기">🚑 119 전화</a>
 <main>
+ <div class="pg" data-pg="home">
+  <section class="box">
+    <h2 class="hometitle">무엇을 도와드릴까요?</h2>
+    <div class="tiles">
+      <button type="button" class="cbopen"><span class="fa" aria-hidden="true"></span><span><b>💬 상담 도우미에게 묻기</b><small>버튼만 누르면 어느 과인지 알려 드려요</small></span></button>
+      <button type="button" class="tile" data-go="find" data-ico="search"><b>증상으로<br>진료과 찾기</b><small>어디가 아픈지 쓰면 돼요</small></button>
+      <button type="button" class="tile" data-go="near" data-ico="map"><b>내 주변 병원</b><small>가까운 순 목록·지도</small></button>
+      <button type="button" class="tile" data-go="open" data-ico="open"><b>지금 문 연<br>병원·약국</b><small>밤·주말에도</small></button>
+      <button type="button" class="tile" data-go="taxi" data-ico="taxi"><b>병원까지 택시</b><small>카카오T·교통약자 콜</small></button>
+      <button type="button" class="tile" data-go="flow" data-ico="flow" style="grid-column:1/-1;min-height:96px"><b>병원에 가면 이렇게 해요</b><small>접수부터 약 받기까지 순서</small></button>
+    </div>
+  </section>
   <section class="box" data-ico="sos" style="border-color:var(--warn)">
     <h2 style="color:var(--warn)">급하면 바로 119</h2>
     <p class="hint" style="margin-top:0">가슴 통증, 숨참, 마비, 의식 저하, 심한 출혈이면 바로 119에 전화하세요.</p>
@@ -228,7 +257,10 @@ main{position:relative;z-index:1;margin-top:-60px}
       </details>
     </div>
   </section>
+  <div class="adslot"></div>
+ </div>
 
+ <div class="pg" data-pg="find">
   <section class="box" data-ico="search">
     <p class="step">1단계</p>
     <h2>증상·병명 입력</h2>
@@ -242,9 +274,11 @@ main{position:relative;z-index:1;margin-top:-60px}
   </section>
 
   <section class="box" data-ico="result" id="result"></section>
+  <div class="adslot"></div>
+ </div>
+ <div class="pg" data-pg="near">
 
   <section class="box" data-ico="map">
-    <p class="step">3단계</p>
     <h2>우리 동네 병원 찾기</h2>
     <div class="row">
       <button type="button" id="gps">📍 내 위치로 찾기</button>
@@ -263,6 +297,9 @@ main{position:relative;z-index:1;margin-top:-60px}
 
   </section>
 
+  <div class="adslot"></div>
+ </div>
+ <div class="pg" data-pg="open">
   <section class="box" id="openbox">
     <h2 style="margin-top:0">🌙 지금 문 연 병원·약국</h2>
     <div class="hf" id="otab"><button type="button" data-ot="h" class="on">🏥 문 연 병원</button><button type="button" data-ot="p">💊 문 연 약국</button></div>
@@ -270,16 +307,19 @@ main{position:relative;z-index:1;margin-top:-60px}
     <p class="hint" style="margin-top:10px">더 찾아보기: <a href="https://www.e-gen.or.kr" target="_blank" rel="noopener">응급의료포털(e-gen)</a></p>
   </section>
 
-<div class="ad" id="ad-mid" aria-label="광고"><p class="lab">광고</p></div>
-
+  <div class="adslot"><div class="ad" id="ad-mid" aria-label="광고"><p class="lab">광고</p></div><div class="ad" id="ad-bottom" aria-label="광고"><p class="lab">광고</p></div></div>
+ </div>
+ <div class="pg" data-pg="flow">
 <section class="box" data-ico="flow">
     <h2>병원에 가면 이렇게 해요</h2>
     <div class="flow"><div><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="44" fill="var(--soft)"/><rect x="22" y="30" width="48" height="34" rx="5" fill="#fff" stroke="#0b5c78" stroke-width="3"/><circle cx="36" cy="45" r="6" fill="#0b5c78"/><path d="M48 42h14M48 50h10" stroke="#0b5c78" stroke-width="3" stroke-linecap="round"/><path d="M28 58q8-8 16 0" stroke="#0b5c78" stroke-width="3" fill="none"/></svg><b>1. 접수</b>신분증 내고 이름 말하기</div><div><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="44" fill="var(--soft)"/><rect x="24" y="48" width="44" height="8" rx="3" fill="#0b5c78"/><path d="M28 56v14M64 56v14" stroke="#0b5c78" stroke-width="4" stroke-linecap="round"/><rect x="26" y="28" width="8" height="22" rx="3" fill="#0b5c78"/><circle cx="60" cy="30" r="11" fill="#fff" stroke="#0b5c78" stroke-width="3"/><path d="M60 24v6l4 3" stroke="#0b5c78" stroke-width="3" fill="none" stroke-linecap="round"/></svg><b>2. 대기</b>이름 부를 때까지 앉아서</div><div><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="44" fill="var(--soft)"/><path d="M30 24v18a16 16 0 0 0 32 0V24" stroke="#0b5c78" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M46 58v6a10 10 0 0 0 20 0v-4" stroke="#0b5c78" stroke-width="4" fill="none"/><circle cx="66" cy="56" r="6" fill="#fff" stroke="#d93a3a" stroke-width="4"/></svg><b>3. 진료</b>아픈 곳·기간·먹는 약 말하기</div><div><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="44" fill="var(--soft)"/><rect x="24" y="26" width="34" height="42" rx="4" fill="#fff" stroke="#0b5c78" stroke-width="3"/><path d="M31 38h20M31 46h20M31 54h12" stroke="#0b5c78" stroke-width="3" stroke-linecap="round"/><rect x="54" y="44" width="22" height="12" rx="6" transform="rotate(-35 65 50)" fill="#d93a3a"/><rect x="54" y="44" width="11" height="12" rx="6" transform="rotate(-35 65 50)" fill="#fff" stroke="#d93a3a" stroke-width="2"/></svg><b>4. 수납·약국</b>돈 내고 처방전 받아 약국으로</div></div>
     <p class="hint">진료 볼 때 미리 적어 가면 좋아요. 언제부터 아팠는지, 어디가 어떻게 아픈지, 지금 먹는 약이 무엇인지요.</p>
   </section>
 
+  <div class="adslot"></div>
+ </div>
+ <div class="pg" data-pg="taxi">
   <section class="box" data-ico="taxi" id="taxi">
-    <p class="step">4단계</p>
     <h2>병원까지 택시 타기</h2>
     <p class="hint" style="margin-top:0">혼자 가기 힘드시면 택시를 부르세요. 지도에서 고른 병원 이름을 적어 두고 복사해서 택시 앱 목적지에 붙여 넣으면 편해요.</p>
     <div class="row" style="margin-top:10px">
@@ -309,12 +349,35 @@ main{position:relative;z-index:1;margin-top:-60px}
     <p class="hint" id="affnote"></p>
   </section>
 
-  <div class="ad" id="ad-bottom" aria-label="광고"><p class="lab">광고</p></div>
+  <div class="adslot"></div>
+ </div>
 
   <p id="adask"></p>
   <p class="notice"><b>꼭 읽어주세요.</b> 이 앱은 진료과를 고를 때 참고하라고 만든 안내용이에요. 의사의 진단이나 치료를 대신하지 않아요. 증상이 심하거나 갑자기 나빠지면 바로 119(응급)에 전화하세요. 병원 운영 시간과 진료 여부는 방문 전에 병원에 꼭 확인하세요.</p>
 </main>
 
+<script>
+// 처음 화면 ↔ 기능 화면 나누기 (주소 끝 #find 처럼 바뀌어서 휴대폰 뒤로가기도 돼요)
+{
+const T={home:"",find:"🔍 증상으로 진료과 찾기",near:"📍 내 주변 병원",open:"🌙 지금 문 연 병원·약국",taxi:"🚕 병원까지 택시",flow:"📋 병원 이용 순서"};
+let now=null;
+const page=()=>{const h=location.hash.slice(1);return h==="openbox"?"open":(h in T?h:"home")};
+function route(){const p=page();if(p===now)return;now=p;
+  document.querySelectorAll(".pg").forEach(e=>e.classList.toggle("on",e.dataset.pg===p));
+  document.body.classList.toggle("sub",p!=="home");
+  document.getElementById("tbt").textContent=T[p];
+  const slot=document.querySelector(`.pg[data-pg="${p}"] .adslot`);
+  if(slot)slot.append(document.getElementById("ad-mid"),document.getElementById("ad-bottom"));
+  window.scrollTo(0,0)}
+window.go=p=>{if(page()===p)return;
+  if(p==="home"){history.state&&history.state.pg?history.back():(history.replaceState(null,"",location.pathname+location.search),route());return}
+  history.pushState({pg:1},"","#"+p);route()};
+addEventListener("hashchange",route);addEventListener("popstate",route);
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-go]");if(!b)return;ev.preventDefault();go(b.dataset.go)});
+document.getElementById("tbk").addEventListener("click",()=>go("home"));
+route();
+}
+</script>
 <script src="partners.js"></script>
 <script src="ads.js"></script>
 <script>
@@ -498,7 +561,7 @@ function maps(){
    `<a class="go" href="https://m.search.naver.com/search.naver?query=${encodeURIComponent((area?area:"근처")+" "+dn+" 예약")}" target="_blank" rel="noopener" style="background:#03a94f;border-color:#03a94f">📅 네이버로 예약하기 <span>예약 버튼 있는 병원</span></a>`+
    `<a href="${nv}" target="_blank" rel="noopener">네이버 지도: 리뷰 많은순 <span>${esc(lab)}</span></a>`+
    `<a href="https://map.kakao.com/link/search/${near?encodeURIComponent(dn):e}" target="_blank" rel="noopener">카카오맵에서 찾기 <span>${esc(lab)}</span></a>`+
-   `<a href="#openbox">밤·주말 문 연 병원·약국 <span>앱에서 바로 보기</span></a>`+
+   `<a href="#open" data-go="open">밤·주말 문 연 병원·약국 <span>앱에서 바로 보기</span></a>`+
    `<a href="https://www.hira.or.kr" target="_blank" rel="noopener">병원 평가·정보 확인 <span>건강보험심사평가원</span></a>`;
   hosp();openList();
 }
@@ -622,7 +685,7 @@ function locate(quiet){
     m.innerHTML=e&&e.code===1
       ?"<b>위치 사용이 꺼져 있어요.</b> 휴대폰 설정 → 애플리케이션 → 병원가이드(또는 Chrome) → 권한 → 위치를 ‘앱 사용 중에만 허용’으로 바꾼 뒤 다시 눌러 주세요. 지금은 아래에 동네 이름을 넣고 <b>확인</b>을 눌러도 돼요."
       :"<b>위치를 못 찾았어요.</b> 휴대폰 위치(GPS)가 켜져 있는지 확인해 주세요. 아래에 동네 이름을 넣고 <b>확인</b>을 눌러도 돼요.";
-    const a=$("#area");a.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>a.focus(),400);
+    go("near");const a=$("#area");a.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>a.focus(),400);
   };
   if(!navigator.geolocation){fail();return}
   m.textContent="내 위치를 확인하는 중이에요… (최대 20초)";
@@ -634,7 +697,7 @@ function locate(quiet){
 $("#chips").innerHTML=CH.map(x=>`<button type="button" data-q="${x}">${x}</button>`).join("");
 document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
   if(b.dataset.q){show(b.dataset.q)}
-  if(b.dataset.d){cur=b.dataset.d;hAll=false;maps();if(pos&&!norm($("#area").value)){$("#hlist").scrollIntoView({behavior:"smooth",block:"start"})}else{$("#area").focus()}}
+  if(b.dataset.d){cur=b.dataset.d;hAll=false;go("near");maps();if(pos&&!norm($("#area").value)){$("#hlist").scrollIntoView({behavior:"smooth",block:"start"})}else{$("#area").focus()}}
   if(b.id==="hmore"){hN+=10;hosp()}
   if(b.dataset.ot){OT=b.dataset.ot;openList()}
   if(b.id==="omore"){oN+=10;openList()}
@@ -643,7 +706,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b
   if(b.dataset.hf){HF[b.dataset.hf]^=1;hN=10;hosp()}
   if(b.id==="hall"){hAll=true;hosp()}
   if(b.id==="hdept"){hAll=false;hosp()}
-  if(b.dataset.taxi){$("#dest").value=b.dataset.taxi;$("#taxi").scrollIntoView({behavior:"smooth",block:"start"})}});
+  if(b.dataset.taxi){$("#dest").value=b.dataset.taxi;go("taxi");$("#taxi").scrollIntoView({behavior:"smooth",block:"start"})}});
 $("#f").addEventListener("submit",ev=>{ev.preventDefault();show($("#q").value)});
 $("#area").addEventListener("input",()=>{apos=null;$("#areamsg").textContent="";maps()});
 $("#area").addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();areaGo()}});
@@ -769,7 +832,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b
   if(c==="type"){me("직접 쓸게요");return typeBox()}
   if(c==="ok")return result();
   if(c==="erloc"){me("내 위치로 볼게요");return erGo()}
-  if(c==="near"){const q=S.q;shut();show(q);if(!pos)locate();setTimeout(()=>$("#gps").closest("section").scrollIntoView({behavior:"smooth",block:"start"}),450);return}
+  if(c==="near"){const q=S.q;shut();show(q);if(!pos)locate();setTimeout(()=>{go("near");$("#gps").closest("section").scrollIntoView({behavior:"smooth",block:"start"})},450);return}
   if(c[0]==="p")return part(+c.slice(1));
   if(c[0]==="s"){const [i,j]=c.slice(1).split("_").map(Number),s=BP[i][1][j];me(s[0]);return got(s[0],s[1])}
   if(c[0]==="w")return when(+c.slice(1));
