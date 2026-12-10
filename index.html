@@ -572,7 +572,7 @@ function locate(){
   const fail=()=>{m.textContent="이 화면에서는 위치를 받지 못했어요. 동네 이름을 넣거나, 아래 지도 버튼을 누르면 휴대폰 지도 앱이 내 위치 근처로 찾아줘요."};
   if(!navigator.geolocation){fail();return}
   m.textContent="내 위치를 확인하는 중이에요…";
-  try{navigator.geolocation.getCurrentPosition(p=>{pos=[p.coords.latitude.toFixed(5),p.coords.longitude.toFixed(5)];$("#area").value="";apos=null;$("#areamsg").textContent="";m.textContent="📍 내 위치 기준으로 가까운 병원이에요.";maps();erLoad()},fail,{timeout:8000,maximumAge:600000})}catch(x){fail()}
+  try{navigator.geolocation.getCurrentPosition(p=>{pos=[p.coords.latitude.toFixed(5),p.coords.longitude.toFixed(5)];$("#area").value="";apos=null;$("#areamsg").textContent="";m.textContent="📍 내 위치 기준으로 가까운 병원이에요.";maps();setTimeout(()=>$("#hlist").scrollIntoView({behavior:"smooth",block:"start"}),300);erLoad()},fail,{timeout:8000,maximumAge:600000})}catch(x){fail()}
 }
 $("#chips").innerHTML=CH.map(x=>`<button type="button" data-q="${x}">${x}</button>`).join("");
 document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
