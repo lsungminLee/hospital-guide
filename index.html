@@ -263,6 +263,13 @@ main{position:relative;z-index:1;margin-top:-60px}
 
   </section>
 
+  <section class="box" id="openbox">
+    <h2 style="margin-top:0">🌙 지금 문 연 병원·약국</h2>
+    <div class="hf" id="otab"><button type="button" data-ot="h" class="on">🏥 문 연 병원</button><button type="button" data-ot="p">💊 문 연 약국</button></div>
+    <div id="olist"></div>
+    <p class="hint" style="margin-top:10px">더 찾아보기: <a href="https://www.e-gen.or.kr" target="_blank" rel="noopener">응급의료포털(e-gen)</a></p>
+  </section>
+
 <div class="ad" id="ad-mid" aria-label="광고"><p class="lab">광고</p></div>
 
 <section class="box" data-ico="flow">
@@ -490,9 +497,9 @@ function maps(){
    `<a class="go" href="https://m.search.naver.com/search.naver?query=${encodeURIComponent((area?area:"근처")+" "+dn+" 예약")}" target="_blank" rel="noopener" style="background:#03a94f;border-color:#03a94f">📅 네이버로 예약하기 <span>예약 버튼 있는 병원</span></a>`+
    `<a href="${nv}" target="_blank" rel="noopener">네이버 지도: 리뷰 많은순 <span>${esc(lab)}</span></a>`+
    `<a href="https://map.kakao.com/link/search/${near?encodeURIComponent(dn):e}" target="_blank" rel="noopener">카카오맵에서 찾기 <span>${esc(lab)}</span></a>`+
-   `<a href="https://www.e-gen.or.kr" target="_blank" rel="noopener">밤·주말 문 연 병원·약국 <span>응급의료포털</span></a>`+
+   `<a href="#openbox">밤·주말 문 연 병원·약국 <span>앱에서 바로 보기</span></a>`+
    `<a href="https://www.hira.or.kr" target="_blank" rel="noopener">병원 평가·정보 확인 <span>건강보험심사평가원</span></a>`;
-  hosp();
+  hosp();openList();
 }
 // 가까운 병원 목록(심평원 공공데이터, 매주 갱신)
 const DC={"일반의":"00","내과":"01","신경과":"02","정신건강의학과":"03","외과":"04","정형외과":"05","신경외과":"06","성형외과":"08","마취통증의학과":"09","산부인과":"10","소아청소년과":"11","안과":"12","이비인후과":"13","피부과":"14","비뇨의학과":"15","재활의학과":"21","가정의학과":"23","치과":"49"};
@@ -543,6 +550,37 @@ async function areaGo(quiet){
   apos=g;buzz(BZ.ok);m.textContent=`📍 ${g[2]} 기준이에요.`;$("#gpsmsg").textContent="내 위치나 동네 이름으로 가까운 병원을 찾아요.";maps();
   if(quiet!==true)$("#hlist").scrollIntoView({behavior:"smooth",block:"start"});
 }
+let OT="h",oN=10,oKey="",PINFO=null;const PT={};
+async function ptile(id){if(!(id in PT)){PT[id]=fetch(`data/pharm/${id}.json`).then(r=>r.ok?r.json():[]).catch(()=>[])}return PT[id]}
+async function openList(){
+  const box=$("#olist"),P=hpos();
+  document.querySelectorAll("#otab button").forEach(b=>b.classList.toggle("on",b.dataset.ot===OT));
+  if(!P){box.innerHTML=`<p class="hint">내 위치나 동네 이름을 확인하면 지금 문 연 곳이 가까운 순으로 나와요.</p><button type="button" id="oloc" style="width:auto;padding:0 16px">📍 내 위치로 찾기</button>`;return}
+  const key=P.slice(0,2).join()+OT;if(key!==oKey){oN=10;oKey=key}
+  const ph=OT==="p",la=+P[0],lo=+P[1];
+  try{
+    if(ph){if(!PINFO){const r=await fetch("data/pharm/info.json",{cache:"no-store"});if(!r.ok)throw 0;PINFO=await r.json()}}
+    else if(!HINFO){const r=await fetch("data/hosp/info.json",{cache:"no-store"});if(!r.ok)throw 0;HINFO=await r.json()}
+  }catch(x){box.innerHTML=`<p class="hint">${ph?"약국":"병원"} 자료를 준비 중이에요. 그동안 아래 ‘더 찾아보기’를 이용해 주세요.</p>`;return}
+  box.innerHTML=`<p class="hint">지금 문 연 곳을 찾는 중이에요…</p>`;
+  let rows=[];
+  for(const ring of [1,2,4]){
+    const a=Math.floor(la*10),b=Math.floor(lo*10),ps=[];
+    for(let i=-ring;i<=ring;i++)for(let j=-ring;j<=ring;j++)ps.push(ph?ptile(`${a+i}_${b+j}`):tile(`${a+i}_${b+j}`));
+    rows=(await Promise.all(ps)).flat().map(r=>ph?{n:r[0],a:r[1],t:r[2],y:r[3],x:r[4],h:r[5],k:"약국"}:{n:r[0],a:r[2],t:r[3],y:r[4],x:r[5],h:r[7],k:r[1],d:String(r[6]).split(".").map(c=>DN[c]).filter(Boolean)})
+      .map(o=>({...o,s:hstat(o.h)})).filter(o=>o.s&&o.s.o);
+    if(rows.length>=oN)break;
+  }
+  if(!rows.length){box.innerHTML=`<p class="hint">근처에서 지금 문 연 ${ph?"약국":"병원"}을 찾지 못했어요. 아프면 참지 말고 <b>119</b>나 가까운 응급실로 가세요.</p>`;return}
+  const dist=v=>v<1?Math.round(v*100)*10+"m":v.toFixed(1)+"km";
+  const list=rows.map(o=>({...o,km:km(la,lo,o.y,o.x)})).sort((a,b)=>a.km-b.km);
+  box.innerHTML=`<div class="hl">`+list.slice(0,oN).map((x,i)=>{
+    const tel=(x.t||"").replace(/[^0-9]/g,""),q=encodeURIComponent(x.n+" "+x.a.split(" ").slice(0,2).join(" "));
+    const end=x.s.txt.slice(-5),sub=ph?"약국":(x.d&&x.d.length?esc(x.d.slice(0,2).join("·"))+(x.d.length>2?" 외":""):esc(x.k));
+    return `<div class="hc"><div class="hm"><h3>${i+1}. ${esc(x.n)}</h3><div class="d"><b>${dist(x.km)}</b> · ${sub}<br><span class="st ${x.s.c}" style="white-space:nowrap">${ph?x.s.l.replace("진료","영업"):x.s.l} · ${esc(end)}까지</span></div></div><div class="bt">${tel?`<a class="tel" href="tel:${tel}" target="_blank" rel="noopener" aria-label="${esc(x.n)} 전화">📞<small>전화</small></a>`:""}<a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener" aria-label="${esc(x.n)} 지도">🗺️<small>지도</small></a></div></div>`}).join("")+`</div>`+
+    (list.length>oN&&oN<30?`<button type="button" class="more" id="omore">더 보기</button>`:"")+
+    `<p class="hint">신고된 운영시간 기준이라 공휴일·임시 휴무는 다를 수 있어요. 가기 전에 전화로 확인하세요.</p>`;
+}
 async function hosp(){
   const box=$("#hlist"),P=hpos();
   if(!P){box.innerHTML="";return}
@@ -586,6 +624,9 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b
   if(b.dataset.q){show(b.dataset.q)}
   if(b.dataset.d){cur=b.dataset.d;hAll=false;maps();if(pos&&!norm($("#area").value)){$("#hlist").scrollIntoView({behavior:"smooth",block:"start"})}else{$("#area").focus()}}
   if(b.id==="hmore"){hN+=10;hosp()}
+  if(b.dataset.ot){OT=b.dataset.ot;openList()}
+  if(b.id==="omore"){oN+=10;openList()}
+  if(b.id==="oloc"){locate()}
   if(b.id==="erloc"){locate()}
   if(b.dataset.hf){HF[b.dataset.hf]^=1;hN=10;hosp()}
   if(b.id==="hall"){hAll=true;hosp()}
