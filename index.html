@@ -486,12 +486,13 @@ function maps(){
   emg();
   const area=norm($("#area").value),d=cur||"병원";
   const dn=d==="응급실"?"응급실":d.replace(/\(.*\)/,"");
-  const near=pos&&!area;
+  const B=apos||(!area&&pos)||null,near=!!B;
   const kw=(area?area+" ":"")+dn;const e=encodeURIComponent(kw);
   try{localStorage.setItem("jg_area",area)}catch(x){}
-  const g=near?`https://www.google.com/maps/search/${encodeURIComponent(dn)}/@${pos[0]},${pos[1]},15z`:`https://www.google.com/maps/search/?api=1&query=${e}`;
-  const nv=near?`https://map.naver.com/p/search/${encodeURIComponent(dn)}?c=${pos[1]},${pos[0]},15,0,0,0,dh`:`https://map.naver.com/p/search/${e}`;
-  const lab=near?"내 주변 "+dn:kw;
+  const g=near?`https://www.google.com/maps/search/${encodeURIComponent(dn)}/@${B[0]},${B[1]},15z`:`https://www.google.com/maps/search/?api=1&query=${e}`;
+  const nv=near?`https://map.naver.com/p/search/${encodeURIComponent(dn)}?c=${B[1]},${B[0]},15,0,0,0,dh`:`https://map.naver.com/p/search/${e}`;
+  const lab=near?(apos?area:"내 주변")+" "+dn:kw;
+  if(!near&&!area){$("#maps").innerHTML=`<p class="hint">위치를 확인하거나 동네 이름을 넣으면 지도·예약 버튼도 나와요.</p>`;hosp();openList();return}
   $("#maps").innerHTML=
    `<a class="go" href="${g}" target="_blank" rel="noopener">구글 지도: 별점 보고 고르기 <span>${esc(lab)}</span></a>`+
    `<a class="go" href="https://m.search.naver.com/search.naver?query=${encodeURIComponent((area?area:"근처")+" "+dn+" 예약")}" target="_blank" rel="noopener" style="background:#03a94f;border-color:#03a94f">📅 네이버로 예약하기 <span>예약 버튼 있는 병원</span></a>`+
@@ -612,12 +613,23 @@ async function hosp(){
     (list.length>hN&&hN<50?`<button type="button" class="more" id="hmore">더 보기</button>`:"")+
     `<p class="hint">거리순이며 추천·광고가 아니에요. 진료시간은 바뀔 수 있으니 가기 전에 전화로 확인하세요. 자료: 건강보험심사평가원 ${esc(HINFO.updated||"")}</p>`;
 }
-function locate(){
+function locate(quiet){
   const m=$("#gpsmsg");
-  const fail=()=>{buzz(BZ.no);m.textContent="이 화면에서는 위치를 받지 못했어요. 동네 이름을 넣거나, 아래 지도 버튼을 누르면 휴대폰 지도 앱이 내 위치 근처로 찾아줘요."};
+  const ok=p=>{pos=[p.coords.latitude.toFixed(5),p.coords.longitude.toFixed(5)];$("#area").value="";apos=null;$("#areamsg").textContent="";buzz(BZ.ok);m.textContent="📍 내 위치 기준으로 가까운 병원이에요.";maps();if(quiet!==true)setTimeout(()=>$("#hlist").scrollIntoView({behavior:"smooth",block:"start"}),300);erLoad()};
+  const fail=e=>{
+    if(quiet===true){m.textContent="📍 버튼을 누르거나 동네 이름을 넣고 확인을 눌러 주세요.";return}
+    buzz(BZ.no);
+    m.innerHTML=e&&e.code===1
+      ?"<b>위치 사용이 꺼져 있어요.</b> 휴대폰 설정 → 애플리케이션 → 병원가이드(또는 Chrome) → 권한 → 위치를 ‘앱 사용 중에만 허용’으로 바꾼 뒤 다시 눌러 주세요. 지금은 아래에 동네 이름을 넣고 <b>확인</b>을 눌러도 돼요."
+      :"<b>위치를 못 찾았어요.</b> 휴대폰 위치(GPS)가 켜져 있는지 확인해 주세요. 아래에 동네 이름을 넣고 <b>확인</b>을 눌러도 돼요.";
+    const a=$("#area");a.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>a.focus(),400);
+  };
   if(!navigator.geolocation){fail();return}
-  m.textContent="내 위치를 확인하는 중이에요…";
-  try{navigator.geolocation.getCurrentPosition(p=>{pos=[p.coords.latitude.toFixed(5),p.coords.longitude.toFixed(5)];$("#area").value="";apos=null;$("#areamsg").textContent="";buzz(BZ.ok);m.textContent="📍 내 위치 기준으로 가까운 병원이에요.";maps();setTimeout(()=>$("#hlist").scrollIntoView({behavior:"smooth",block:"start"}),300);erLoad()},fail,{timeout:8000,maximumAge:600000})}catch(x){fail()}
+  m.textContent="내 위치를 확인하는 중이에요… (최대 20초)";
+  try{navigator.geolocation.getCurrentPosition(ok,e=>{
+    if(e&&e.code===1){fail(e);return}
+    navigator.geolocation.getCurrentPosition(ok,fail,{enableHighAccuracy:false,timeout:12000,maximumAge:600000});
+  },{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}catch(x){fail()}
 }
 $("#chips").innerHTML=CH.map(x=>`<button type="button" data-q="${x}">${x}</button>`).join("");
 document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
@@ -650,7 +662,7 @@ try{$("#dest").value=localStorage.getItem("jg_dest")||""}catch(x){}
 
 try{$("#area").value=localStorage.getItem("jg_area")||""}catch(x){}
 try{if(window.self!==window.top)$("#frame").style.display="block"}catch(x){$("#frame").style.display="block"}
-recent();maps();locate();aff();ads();
+recent();maps();locate(true);aff();ads();
 // 상담 도우미: 정해진 질문 흐름(규칙 기반, 진짜 AI 아님·비용 0원). 진료과 판단은 위 find()(R 목록)를 그대로 씀
 {
 const BP=[
