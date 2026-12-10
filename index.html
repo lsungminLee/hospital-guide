@@ -142,7 +142,7 @@ main{position:relative;z-index:1;margin-top:-60px}
 .cbm.me{justify-content:flex-end}.cbm.me .bb{background:var(--main);border-color:var(--main);color:light-dark(#fff,#0f1416);border-radius:18px 18px 6px 18px}
 .cbm .bb .dp{display:block;font-size:30px;font-weight:700;color:var(--main);line-height:1.2;margin:4px 0}
 .cbm .bb small{display:block;font-size:15px;color:var(--mute);margin-top:6px;line-height:1.5}
-.cbm .bb.red{background:var(--warnbg);border:2px solid var(--warn)}.cbm .bb.red strong{color:var(--warn);font-size:21px;display:block}
+.cbm .bb.warm{background:light-dark(#fff7f5,#2a1a18);border-color:light-dark(#f3c4bf,#5a2a26)}.cbm .bb.red{background:var(--warnbg);border:2px solid var(--warn)}.cbm .bb.red strong{color:var(--warn);font-size:21px;display:block}
 .cbm .bb .emg{margin-top:10px}.cbm .bb .emg small{color:inherit;margin:0;font-size:13px;opacity:.9}
 .dots span{display:inline-block;width:9px;height:9px;margin:0 3px;border-radius:50%;background:var(--mute);animation:cbd 1s infinite}.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
 @keyframes cbd{50%{opacity:.25;transform:translateY(-3px)}}
@@ -155,6 +155,10 @@ main{position:relative;z-index:1;margin-top:-60px}
 .cbg button.r{background:#fff;color:var(--warn);border-color:var(--warn)}
 .cbg button.s{background:var(--card);font-size:16px;min-height:50px}
 .cbt{display:flex;gap:8px;margin-top:8px}.cbt input{font-size:18px}
+.cer{display:grid;gap:8px;margin-top:10px}.cer .it{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:10px 12px}
+.cer .it b{display:block;font-size:18px;line-height:1.35}.cer .it .d{font-size:15px;color:var(--mute)}.cer .it .d em{font-style:normal;font-weight:700;color:var(--main)}.cer .it .d em.no{color:var(--warn)}
+.cer .bt{display:flex;gap:6px;margin-top:8px}.cer .bt a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid var(--warn);color:var(--warn);background:var(--card)}.cer .bt a.tel{background:var(--warn);color:#fff}
+.cbm .bb .cerloc{width:100%;margin-top:10px;background:var(--warn);color:#fff;min-height:54px;font-size:18px}
 @media(prefers-reduced-motion:no-preference){.cbm{animation:up .25s ease-out}}
 </style>
 </head>
@@ -616,6 +620,7 @@ function how(i){S.h=i;me(HOW[i]);run(async()=>{
   ask([...FLAG.map((w,j)=>[w,"f"+j,"r w"]),["아니요, 없어요","ok","go w"]])})}
 function danger(w){S.em=1;run(async()=>{
   await say(`<strong>⚠️ 위험할 수 있는 증상이에요</strong>${esc(w||"빨리 진료가 필요할 수 있는 위험 신호예요.")} 참지 말고 바로 <b>119</b>에 전화하거나 가까운 응급실로 가세요.<div class="emg">${emgHtml()}</div>`,"red");
+  await say("🏥 <b>가까운 응급실</b>이에요. 빈 자리를 보고 전화로 확인한 뒤 가세요."+await erChat(3));
   ask([["↩ 처음부터 다시","restart","s"],["✕ 닫기","close","s"]])})}
 function result(){me("아니요, 없어요");const f=S.f,h=f.hit;run(async()=>{
   const d=h?h.d:"가정의학과",also=h?h.a:["내과"],why=h?h.w:"어디로 갈지 모를 때 먼저 가기 좋은 과예요. 동네 내과도 괜찮아요.";
@@ -625,7 +630,22 @@ function result(){me("아니요, 없어요");const f=S.f,h=f.hit;run(async()=>{
   else if(S.w===3)tip="오래된 증상이에요. 언제부터 어떻게 아팠는지, <b>먹는 약</b>을 메모해 가면 좋아요. 동네 병원에서 큰 병원 진료가 필요하다고 하면 <b>진료의뢰서</b>를 받아 가세요.";
   await say(tip+"<small>이 안내는 참고용이에요. 정확한 진단은 의사에게 받으세요.</small>");
   S.d=d;const dn=d.replace(/\(.*\)/,"");
-  ask([[`📍 가까운 ${dn} 병원 보기`,"near","go w"],["다른 증상 물어보기","restart","s"],["✕ 닫기","close","s"]])})}
+  await say("<b>혹시 갑자기 심해지거나</b> 위험해 보이면 미루지 말고 가까운 응급실로 가세요. 위급하면 <b>119</b>예요."+await erChat(2),"warm");
+  S.last=[[`📍 가까운 ${dn} 병원 보기`,"near","go w"],["다른 증상 물어보기","restart","s"],["✕ 닫기","close","s"]];ask(S.last)})}
+async function erChat(n){
+  if(!pos)return `<button type="button" class="cerloc" data-c="erloc">📍 내 위치로 가까운 응급실 보기</button>`;
+  try{if(!ER){const r=await fetch("data/er.json",{cache:"no-store"});if(!r.ok)throw 0;ER=await r.json()}}catch(x){return `<small>가까운 응급실 자료를 불러오지 못했어요. 위 '가까운 응급실' 지도 버튼을 이용해 주세요.</small>`}
+  const la=+pos[0],lo=+pos[1],sn=t=>t.replace(/(의과대학|의과대학교|대학교의과대학|학교법인|의료법인|재단법인|사회복지법인)/g,"").replace(/부속/g,"");
+  const list=ER.items.map(x=>({...x,km:km(la,lo,x.lat,x.lon)})).sort((a,b)=>a.km-b.km).slice(0,n);
+  const cnt=v=>v==null?"빈 자리 정보 없음":(v<=0?`<em class="no">지금 가득 참</em>`:`빈 자리 <em>${v}</em>`);
+  return `<div class="cer">`+list.map(x=>{const t=(x.tel||"").replace(/[^0-9]/g,"");return `<div class="it"><b>${esc(sn(x.name))}</b><div class="d">${x.km.toFixed(1)}km · ${cnt(x.er)}</div><div class="bt">${t?`<a class="tel" href="tel:${t}" target="_blank" rel="noopener">📞 전화</a>`:""}<a href="https://map.naver.com/p/search/${encodeURIComponent(x.name)}" target="_blank" rel="noopener">🗺️ 길찾기</a></div></div>`}).join("")+`</div><small>빈 자리는 병원이 입력한 숫자(${esc(String(ER.updated).slice(-5))} 기준)라 실제와 다를 수 있어요. 가기 전에 전화로 확인하세요.</small>`}
+function erGo(){const m=tok;run(async()=>{
+  if(!navigator.geolocation){await say("이 화면에서는 위치를 받을 수 없어요. 위 '가까운 응급실' 지도 버튼을 눌러 주세요.");return}
+  await new Promise(ok=>{try{navigator.geolocation.getCurrentPosition(p=>{pos=[p.coords.latitude.toFixed(5),p.coords.longitude.toFixed(5)];try{maps();erLoad()}catch(x){}ok()},()=>ok(),{timeout:8000,maximumAge:600000})}catch(x){ok()}});
+  if(m!==tok)return;
+  if(!pos){await say("위치를 받지 못했어요. 휴대폰 위치 켜기를 확인하거나, 위 '가까운 응급실' 지도 버튼을 눌러 주세요.");return}
+  await say("🏥 <b>가까운 응급실</b>이에요."+await erChat(S.em?3:2));
+  ask(S.em?[["↩ 처음부터 다시","restart","s"],["✕ 닫기","close","s"]]:S.last)})}
 function open(){cb.classList.add("on");document.body.style.overflow="hidden";try{history.pushState({cb:1},"")}catch(x){}start()}
 function shut(viaBack){if(!cb.classList.contains("on"))return;tok++;cb.classList.remove("on");document.body.style.overflow="";if(!viaBack&&history.state&&history.state.cb)try{history.back()}catch(x){}}
 addEventListener("popstate",()=>shut(true));
@@ -638,6 +658,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b
   if(c==="close")return shut();
   if(c==="type"){me("직접 쓸게요");return typeBox()}
   if(c==="ok")return result();
+  if(c==="erloc"){me("내 위치로 볼게요");return erGo()}
   if(c==="near"){const q=S.q;shut();show(q);if(!pos)locate();setTimeout(()=>$("#gps").closest("section").scrollIntoView({behavior:"smooth",block:"start"}),450);return}
   if(c[0]==="p")return part(+c.slice(1));
   if(c[0]==="s"){const [i,j]=c.slice(1).split("_").map(Number),s=BP[i][1][j];me(s[0]);return got(s[0],s[1])}
