@@ -58,7 +58,7 @@ button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:12px;m
 .links a.go span{color:inherit;opacity:.85}
 .none{font-size:16px}
 #recent:empty{display:none}
-.hb{display:block;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);color:var(--ink);text-decoration:none;text-align:left}.hb img{display:block;width:100%;height:auto}.hb div{padding:12px 14px}.hb b{display:block;font-size:18px}.hb small{display:block;color:var(--mute);font-size:14px}.hb .t{display:inline-block;margin-top:8px;font-weight:700;color:var(--main)}.ad .why{font-size:12px;color:var(--mute);margin:4px 0 0;text-align:left}#adask{display:none;font-size:14px;text-align:center;margin:0 0 8px}#adask a{color:var(--main)}
+.hb{display:block;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);color:var(--ink);text-decoration:none;text-align:left}.hb img{display:block;width:100%;height:auto}.hb div{padding:12px 14px}.hb b{display:block;font-size:18px}.hb small{display:block;color:var(--mute);font-size:14px}.hb .t{display:inline-block;margin-top:8px;font-weight:700;color:var(--main)}.ad .why{font-size:12px;color:var(--mute);margin:4px 0 0;text-align:left}#adask{display:none;margin:0 0 14px;padding:16px;border:2px dashed light-dark(#9fd0e0,#2f5a68);border-radius:18px;background:light-dark(#f4fbfe,#132126);text-align:center}#adask b{display:block;font-size:19px;color:var(--main)}#adask small{display:block;font-size:14.5px;color:var(--mute);margin:4px 0 10px;line-height:1.45}.awl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.awl a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;background:var(--main);color:light-dark(#fff,#0f1416);font-weight:700;text-decoration:none;font-size:16px}#adtop{display:none;position:relative;z-index:1;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:-12px 0 16px;padding:8px 12px;border-radius:14px;background:rgb(255 255 255/.16);font-size:15px;font-weight:700}#adtop a{color:#fff;background:rgb(255 255 255/.22);padding:4px 10px;border-radius:10px;text-decoration:none;font-size:14.5px}
 .pc{display:block;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 28px rgb(0 0 0/.12);color:var(--ink);text-decoration:none;text-align:left}.pc-img{position:relative;height:240px;background:#fff}.pc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px 10px 26px;opacity:0;transition:opacity .7s}.pc-img img.on{opacity:1}.dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px}.dots i{width:7px;height:7px;border-radius:4px;background:rgb(0 0 0/.18);transition:width .3s}.dots i.on{width:20px;background:var(--pc)}.pc-body{padding:14px 16px 16px;border-top:1px solid var(--line)}.pc-tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--pc);padding:2px 10px;border-radius:20px}.pc-body b{display:block;font-size:19px;line-height:1.35;margin:8px 0 12px}.pc-btn{display:flex;justify-content:center;align-items:center;min-height:50px;border-radius:12px;background:var(--pc);color:#fff;font-weight:700;font-size:17px}
 .ad{display:none;margin:0 0 16px;text-align:center}.ad .lab{font-size:12px;color:var(--mute);margin:0 0 4px;text-align:left}.ad ins{margin:0 auto}
 .notice{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
@@ -141,6 +141,11 @@ body.sub header{display:none}body.sub #topbar{display:flex}body.sub main{margin-
 .tile:active{transform:scale(.98)}
 .hometitle{margin:0 0 12px;font-size:20px}
 .pg[data-pg=find]:has(#result .alert) .adslot{display:none}
+/* 머리 글씨가 그림·하늘색에 묻히지 않게: 진한 반투명 판 + 그림자 */
+header .hero .txt{background:rgb(6 52 70/.78);border-radius:18px;padding:14px 16px;box-shadow:0 6px 18px rgb(0 0 0/.18)}
+header h1,header .hero p{color:#fff;text-shadow:0 2px 6px rgb(0 0 0/.45)}header .hero p{opacity:1}
+header #adtop{background:rgb(6 52 70/.78)}
+header h1,header .hero p,header .hero button{word-break:keep-all}@media(max-width:480px){header .hero{gap:6px}header .hero .txt{padding:12px}header .guide{width:92px}header h1{font-size:29px}header .hero button{font-size:16px;padding:0 10px}}
 /* 상담 도우미(규칙 기반 대화, 진짜 AI 아님) */
 :root{--face:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 30 80 80'%3E%3Ccircle cx='80' cy='78' r='34' fill='%23f8d3b0'/%3E%3Cpath d='M46 76c0-24 16-38 34-38s34 14 34 38c-6-12-18-18-34-18s-28 6-34 18z' fill='%233b2a20'/%3E%3Cpath d='M54 50h52v-8a26 12 0 0 0-52 0z' fill='%23fff'/%3E%3Cpath d='M76 43h8M80 39v8' stroke='%23d93a3a' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='80' r='4' fill='%232a1d15'/%3E%3Ccircle cx='92' cy='80' r='4' fill='%232a1d15'/%3E%3Ccircle cx='60' cy='90' r='5' fill='%23f2a08a' opacity='.6'/%3E%3Ccircle cx='100' cy='90' r='5' fill='%23f2a08a' opacity='.6'/%3E%3Cpath d='M70 94q10 9 20 0' stroke='%232a1d15' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
 .cbopen{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;min-height:72px;padding:10px 16px;border-radius:16px;background:linear-gradient(135deg,#0b8fb0,#0b5c78);color:#fff;text-align:left;box-shadow:0 6px 16px rgb(11 92 120/.25)}
@@ -187,6 +192,7 @@ body.sub header{display:none}body.sub #topbar{display:flex}body.sub main{margin-
 <body>
 <div id="frame" style="display:none;background:#fff4d6;color:#4a3500;padding:12px max(5vw,16px);font-size:15px">지금은 Claude 화면 안이라서 <b>전화·내 위치·앱 열기</b>가 막힐 수 있어요. 휴대폰 인터넷(크롬·삼성인터넷)에서 이 앱 주소로 열면 모두 작동해요.</div>
 <header>
+ <div id="adtop"></div>
  <div class="hero"><div class="txt">
   <h1>어디가 아프세요?</h1>
   <p>증상이나 병명을 쓰면 가 볼 진료과와 동네 병원을 알려드려요.</p>
@@ -402,6 +408,27 @@ const R=[
  {k:["치질","치핵","항문","탈장","맹장","충수","혹","지방종"],d:"외과",a:["대장항문외과"],w:"항문·탈장·몸의 혹 같은 수술이 필요할 수 있는 문제를 봐요."},
  {k:["건강검진","피로","예방","만성"],d:"가정의학과",a:["내과"],w:"어디로 갈지 모를 때 먼저 가기 좋은 과예요."}
 ];
+// 일상 말투(어지러워요, 머리가 아파요, 가려워요 …)도 잡히도록 말 뿌리를 더해요
+const EXTRA={
+ "내과":["열나","열이나","오한","으슬","몸살기","기침나","기침이","목감기","몸이쑤","으실"],
+ "이비인후과":["어지러","어지럽","어질","빙빙","핑돌","목이따가","목따가","목이부","침삼키","코가막","코막혀","재채기","귀가아","귀아파","귀에서소리","삐소리","목소리가","쉰목"],
+ "소화기내과":["배아","배가아","배탈","속이안좋","속이쓰","속쓰려","체했","체한","체해","더부룩","소화가안","토할","토했","토해","울렁","구역","쓰림","가스가","방귀","혈변"],
+ "내분비내과":["살이쪄","살이빠","목이말라","갈증"],
+ "심장내과(순환기내과)":["두근거","가슴이두근","맥이빨","맥박","가슴이뛰"],
+ "호흡기내과":["숨쉬기힘","숨이가빠","쌕쌕","가래가","기침이오래"],
+ "정형외과":["삐끗","접질","결려","결림","뻐근","쑤셔","쑤시","허리아","허리가","무릎아","무릎이","어깨아","어깨가","발목아","손목아","팔꿈치","손가락","발가락","뼈가","넘어졌","다쳤","저려"],
+ "신경과":["머리아","머리가아","머리가지끈","지끈","띵해","골치","손이저","발이저","저리","떨려","깜빡"],
+ "피부과":["가렵","가려워","가려","간지럽","간지러워","뾰루지","발진","물집","두드러","피부가","트러블","각질","머리카락빠","머리빠"],
+ "안과":["눈이","눈아","침침","흐릿","흐려","눈곱","눈부","눈이뻑","눈이시"],
+ "치과":["이가아","이빨","치통","이가시","이시려","잇몸이","입냄새","이가흔들"],
+ "비뇨의학과":["오줌","소변이","소변볼","화장실자주","잔뇨","찔끔"],
+ "산부인과":["생리통","생리가","냉이","분비물","아랫배가"],
+ "소아청소년과":["우리애","애가","아이가","아기가"],
+ "정신건강의학과":["우울해","우울하","불안해","불안하","잠을못","잠못","잠이안와","기분이","무기력"],
+ "외과":["항문이","치질이","멍울","혹이"],
+ "가정의학과":["피곤","기운이없","힘이없","지쳐","검진"]
+};
+for(const r of R){if(EXTRA[r.d])r.k=r.k.concat(EXTRA[r.d])}
 const CH=["감기·몸살","허리 통증","배 아픔","두통","눈 충혈","피부 가려움","무릎 통증","당뇨","잇몸","불면"];
 const $=s=>document.querySelector(s);
 // 진동 알림(안드로이드만, 아이폰은 조용히 넘어감)
@@ -494,11 +521,11 @@ function ads(){
     }
   });
   const C=A.contact||{},ct=[];
-  if(/[0-9]/.test(C.tel||""))ct.push(`<a href="tel:${esc(C.tel.replace(/[^0-9]/g,""))}">전화 ${esc(C.tel)}</a>`);
+  if(/[0-9]/.test(C.tel||""))ct.push(`<a href="tel:${esc(C.tel.replace(/[^0-9]/g,""))}">📞 ${esc(C.tel)}</a>`);
   const em=Array.isArray(C.email)?C.email.join("\u0040"):(C.email||"");
-  if(/^[^@\s]+@[^@\s]+$/.test(em))ct.push(`<a href="mailto:${esc(em)}?subject=${encodeURIComponent("병원가이드 광고 문의")}&body=${encodeURIComponent("병원 이름:\n연락처:\n원하는 광고 자리(위/아래):\n광고 기간:\n문의 내용:\n")}">✉️ 메일 보내기</a>`);
+  if(/^[^@\s]+@[^@\s]+$/.test(em))ct.push(`<a href="mailto:${esc(em)}?subject=${encodeURIComponent("병원가이드 광고 문의")}&body=${encodeURIComponent("병원 이름:\n연락처:\n원하는 광고 자리(위/아래):\n광고 기간:\n문의 내용:\n")}">✉️ ${esc(em)}</a>`);
   if(/^https:\/\//.test(C.kakao||""))ct.push(`<a href="${esc(C.kakao)}" target="_blank" rel="noopener">카카오톡</a>`);
-  if(ct.length){$("#adask").innerHTML="🏥 병원 광고 문의: "+ct.join(" · ");$("#adask").style.display="block"}
+  if(ct.length){$("#adask").innerHTML=`<b>🏥 병원 광고 문의 환영합니다</b><small>이 앱에 우리 병원을 알리고 싶으시면 편하게 연락 주세요.<br>월 정액 광고만 받아요.</small><div class="awl">${ct.join("")}</div>`;$("#adask").style.display="block";$("#adtop").innerHTML=`<span>🏥 병원 광고 문의 환영합니다</span>${ct.join("")}`;$("#adtop").style.display="flex"}
   const load=src=>{const t=document.createElement("script");t.async=true;t.src=src;t.charset="utf-8";if(src.includes("googlesyndication"))t.crossOrigin="anonymous";document.body.appendChild(t);return t};
   if(kakao)load("https://t1.kakaocdn.net/kas/static/ba.min.js");
   if(google){load("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+A.adsense.client);
