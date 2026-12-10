@@ -33,7 +33,7 @@ window.ADS = {
   naver: {
     mid: [],
     bottom: [
-      { name: "락피도 징크시럽 키즈 스틱 30포, 3개", text: "", img: "", link: "https://naver.me/FEgLsWnI" }
+      { name: "락피도 징크시럽 키즈 스틱 30포, 3개", text: "", img: "ads/lacpido.jpg", link: "https://naver.me/FEgLsWnI" }
       // { name: "상품 이름", text: "", link: "https://naver.me/..." }  ← 쇼핑커넥트에서 받은 제휴 링크
     ]
   },
