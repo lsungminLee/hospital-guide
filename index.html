@@ -122,6 +122,40 @@ main{position:relative;z-index:1;margin-top:-60px}
 .box{border-radius:22px;border-color:light-dark(#d9ebf2,#27404a);box-shadow:0 10px 30px rgb(11 92 120/.10)}
 .step{display:inline-block;background:var(--ic,var(--main));color:#fff;padding:2px 12px;border-radius:20px;font-size:14px}
 .ermini{margin-top:12px;border:2px solid var(--warn);border-radius:16px;background:var(--warnbg);padding:12px 14px}.ermini .mh{display:flex;white-space:nowrap;align-items:center;gap:8px;color:var(--warn);font-size:17px}.ermini .mh small{margin-left:auto;font-size:12px;color:var(--mute);font-weight:400}.ermini .bi{flex:none;width:32px;height:32px;border-radius:50%;background:var(--warn);display:grid;place-items:center;font-size:17px}.erbtn{width:100%;background:var(--warn);color:#fff;min-height:48px}.ers{display:grid;gap:6px;margin-top:8px}.ers a{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:12px;padding:8px 10px;text-decoration:none;color:var(--ink)}.ers .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:16px}.ers .nm small{display:block;font-weight:400;font-size:13px;color:var(--mute)}.ers .cnt{flex:none;text-align:center;min-width:64px;border-radius:10px;padding:2px 6px;font-size:12px;font-weight:700;background:#e3f6e8;color:#11733a}.ers .cnt b{display:block;font-size:20px;line-height:1.2}.ers .cnt.full{background:#fdecec;color:#d93a3a}.ers .cnt.na{background:light-dark(#eee,#333);color:var(--mute)}.erd{margin-top:8px}.erd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:var(--warn);list-style:none}.erd summary::-webkit-details-marker{display:none}.erd summary::after{content:" ▾";margin-left:4px}.erd[open] summary::after{content:" ▴"}
+/* 상담 도우미(규칙 기반 대화, 진짜 AI 아님) */
+:root{--face:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 30 80 80'%3E%3Ccircle cx='80' cy='78' r='34' fill='%23f8d3b0'/%3E%3Cpath d='M46 76c0-24 16-38 34-38s34 14 34 38c-6-12-18-18-34-18s-28 6-34 18z' fill='%233b2a20'/%3E%3Cpath d='M54 50h52v-8a26 12 0 0 0-52 0z' fill='%23fff'/%3E%3Cpath d='M76 43h8M80 39v8' stroke='%23d93a3a' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='80' r='4' fill='%232a1d15'/%3E%3Ccircle cx='92' cy='80' r='4' fill='%232a1d15'/%3E%3Ccircle cx='60' cy='90' r='5' fill='%23f2a08a' opacity='.6'/%3E%3Ccircle cx='100' cy='90' r='5' fill='%23f2a08a' opacity='.6'/%3E%3Cpath d='M70 94q10 9 20 0' stroke='%232a1d15' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+.cbopen{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;min-height:72px;padding:10px 16px;border-radius:16px;background:linear-gradient(135deg,#0b8fb0,#0b5c78);color:#fff;text-align:left;box-shadow:0 6px 16px rgb(11 92 120/.25)}
+.cbopen .fa{flex:none;width:50px;height:50px;border-radius:50%;background:#fff var(--face) center/100% no-repeat}
+.cbopen b{display:block;font-size:19px;line-height:1.3}.cbopen small{display:block;font-size:14px;font-weight:400;opacity:.92;line-height:1.4}
+.cbopen::after{content:'›';margin-left:auto;font-size:34px;line-height:1;opacity:.9}
+#cb{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;background:light-dark(#eef7fb,#0f1416)}
+#cb.on{display:flex}
+.cbh{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;padding-top:calc(10px + env(safe-area-inset-top));background:linear-gradient(180deg,#0b5c78,#1580a3);color:#fff}
+.cbh .fa{flex:none;width:44px;height:44px;border-radius:50%;background:#fff var(--face) center/100% no-repeat}
+.cbh b{font-size:20px;display:block;line-height:1.2}.cbh small{font-size:13px;opacity:.9}
+.cbh button{margin-left:auto;background:rgb(255 255 255/.2);color:#fff;min-height:48px;font-size:17px;padding:0 14px}
+.cbn{margin:0;padding:8px 14px;font-size:14px;line-height:1.45;background:light-dark(#fff4d6,#3a2f10);color:light-dark(#4a3500,#f3e0a8)}
+.cbl{flex:1;overflow-y:auto;padding:14px 12px 8px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.cbm{display:flex;gap:8px;align-items:flex-end;max-width:100%}
+.cbm .fa{flex:none;width:38px;height:38px;border-radius:50%;background:#fff var(--face) center/100% no-repeat;box-shadow:0 2px 6px rgb(0 0 0/.12)}
+.cbm .bb{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:12px 15px;font-size:19px;line-height:1.55;max-width:min(86%,560px);box-shadow:0 3px 10px rgb(11 92 120/.08)}
+.cbm.me{justify-content:flex-end}.cbm.me .bb{background:var(--main);border-color:var(--main);color:light-dark(#fff,#0f1416);border-radius:18px 18px 6px 18px}
+.cbm .bb .dp{display:block;font-size:30px;font-weight:700;color:var(--main);line-height:1.2;margin:4px 0}
+.cbm .bb small{display:block;font-size:15px;color:var(--mute);margin-top:6px;line-height:1.5}
+.cbm .bb.red{background:var(--warnbg);border:2px solid var(--warn)}.cbm .bb.red strong{color:var(--warn);font-size:21px;display:block}
+.cbm .bb .emg{margin-top:10px}.cbm .bb .emg small{color:inherit;margin:0;font-size:13px;opacity:.9}
+.dots span{display:inline-block;width:9px;height:9px;margin:0 3px;border-radius:50%;background:var(--mute);animation:cbd 1s infinite}.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes cbd{50%{opacity:.25;transform:translateY(-3px)}}
+.cba{padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card);max-height:56vh;overflow-y:auto}
+.cba:empty{display:none}
+.cbg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cbg button{min-height:58px;font-size:18px;line-height:1.3;padding:6px 10px;background:var(--soft);color:var(--ink);border:2px solid light-dark(#cfe6ef,#27404a)}
+.cbg button.w{grid-column:1/-1}
+.cbg button.go{background:var(--main);color:light-dark(#fff,#0f1416);border-color:var(--main)}
+.cbg button.r{background:#fff;color:var(--warn);border-color:var(--warn)}
+.cbg button.s{background:var(--card);font-size:16px;min-height:50px}
+.cbt{display:flex;gap:8px;margin-top:8px}.cbt input{font-size:18px}
+@media(prefers-reduced-motion:no-preference){.cbm{animation:up .25s ease-out}}
 </style>
 </head>
 <body>
@@ -163,6 +197,12 @@ main{position:relative;z-index:1;margin-top:-60px}
 <path d="M0 262q100-26 200-6t200-6V300H0z" style="fill:light-dark(#e4f3f9,#0f1a1e)"/>
 </svg>
 </header>
+<div id="cb" role="dialog" aria-modal="true" aria-labelledby="cbtitle">
+  <div class="cbh"><span class="fa" aria-hidden="true"></span><div><b id="cbtitle">상담 도우미</b><small>버튼을 눌러 답해 주세요</small></div><button type="button" id="cbx">✕ 닫기</button></div>
+  <p class="cbn">ℹ️ 참고용 안내예요. 의사의 진단이 아니에요. 위급하면 바로 <b>119</b>에 전화하세요.</p>
+  <div class="cbl" id="cbl" aria-live="polite"></div>
+  <div class="cba" id="cba"></div>
+</div>
 <a class="sos" href="tel:119" target="_blank" rel="noopener" aria-label="119에 전화하기">🚑 119 전화</a>
 <main>
   <section class="box" data-ico="sos" style="border-color:var(--warn)">
@@ -186,6 +226,7 @@ main{position:relative;z-index:1;margin-top:-60px}
       <input id="q" type="search" placeholder="예) 허리 통증, 눈 충혈, 당뇨" autocomplete="off" aria-label="증상 또는 병명">
       <button type="submit">찾기</button>
     </form>
+    <button type="button" class="cbopen" id="cbgo"><span class="fa" aria-hidden="true"></span><span><b>💬 상담 도우미에게 묻기</b><small>버튼만 누르면 어느 과인지 알려 드려요</small></span></button>
     <div class="chips" id="chips"></div>
     <div class="chips" id="recent"></div>
   </section>
@@ -300,7 +341,7 @@ function show(t){
       `<div class="chips">${[hit.d,...hit.a].map(x=>`<button type="button" data-d="${esc(x)}">${esc(x)}로 찾기</button>`).join("")}</div>`;
   }else if(em){cur="응급실"}
   else{cur="가정의학과";
-    h+=`<p class="step">2단계</p><h2>딱 맞는 과를 못 찾았어요</h2><p class="none">어디로 갈지 모르겠으면 <b>가정의학과</b>나 동네 <b>내과</b>에서 먼저 상담해 보세요. 다른 말로 다시 써 봐도 좋아요. 예) “허리가 아파요” → “허리 통증”</p>`}
+    h+=`<p class="step">2단계</p><h2>딱 맞는 과를 못 찾았어요</h2><p class="none">어디로 갈지 모르겠으면 <b>가정의학과</b>나 동네 <b>내과</b>에서 먼저 상담해 보세요. 다른 말로 다시 써 봐도 좋아요. 예) “허리가 아파요” → “허리 통증”</p><button type="button" class="cbopen"><span class="fa" aria-hidden="true"></span><span><b>💬 상담 도우미에게 묻기</b><small>버튼으로 하나씩 골라 찾아요</small></span></button>`}
   $("#result").innerHTML=h;
   const r=store.get().filter(x=>x!==t);r.unshift(t);store.set(r.slice(0,5));recent();maps();
   $("#result").scrollIntoView({behavior:"smooth",block:"start"});
@@ -521,6 +562,90 @@ try{$("#dest").value=localStorage.getItem("jg_dest")||""}catch(x){}
 try{$("#area").value=localStorage.getItem("jg_area")||""}catch(x){}
 try{if(window.self!==window.top)$("#frame").style.display="block"}catch(x){$("#frame").style.display="block"}
 recent();maps();locate();aff();ads();
+// 상담 도우미: 정해진 질문 흐름(규칙 기반, 진짜 AI 아님·비용 0원). 진료과 판단은 위 find()(R 목록)를 그대로 씀
+{
+const BP=[
+ ["🤧 감기·열",[["기침이 나요","기침"],["열·몸살이 있어요","몸살"],["목이 아파요","목 아픔"],["콧물·코막힘","코막힘"],["가래가 많아요","가래"]]],
+ ["🤕 머리",[["머리가 아파요","두통"],["어지러워요","어지럼"],["손발이 저려요","저림"],["자꾸 깜빡해요","기억력"],["갑자기 깨질 듯 아파요","극심한 두통"]]],
+ ["👁️ 눈",[["눈이 빨개요","눈 충혈"],["잘 안 보여요","시력"],["눈이 뻑뻑해요","안구건조"],["다래끼가 났어요","다래끼"]]],
+ ["👂 귀·코·목",[["목이 아파요","목 아픔"],["코가 막혀요","코막힘"],["귀가 아파요","귀 통증"],["귀에서 소리가 나요","이명"]]],
+ ["❤️ 가슴·숨",[["가슴이 쥐어짜듯 아파요","가슴 통증"],["숨이 차요","숨이 차"],["가슴이 두근거려요","두근"],["혈압이 높아요","고혈압"]]],
+ ["🫃 배",[["속이 쓰려요","속쓰림"],["설사를 해요","설사"],["변비가 있어요","변비"],["토할 것 같아요","메스꺼움"],["오른쪽 아랫배가 아파요","맹장"]]],
+ ["🦴 허리·관절",[["허리가 아파요","허리 통증"],["무릎이 아파요","무릎 통증"],["어깨가 아파요","어깨 통증"],["손목·발목을 삐었어요","삐었어요"],["뼈가 부러진 것 같아요","골절"]]],
+ ["🩹 피부",[["가려워요","피부 가려움"],["두드러기가 났어요","두드러기"],["여드름·뾰루지","여드름"],["띠 모양 물집이 났어요","대상포진"],["머리가 빠져요","탈모"]]],
+ ["🦷 이·잇몸",[["이가 아파요","충치"],["잇몸이 붓고 피가 나요","잇몸"],["사랑니가 아파요","사랑니"],["턱이 아파요","턱"]]],
+ ["🚻 소변",[["소변 볼 때 아파요","요로"],["소변이 자주 마려워요","방광"],["소변 줄기가 약해요","전립선"],["옆구리가 심하게 아파요","요로결석"]]],
+ ["🌸 여성 건강",[["생리가 불규칙해요","생리"],["분비물·가려움","질염"],["가슴에 멍울이 만져져요","유방"],["갱년기 증상","갱년기"]]],
+ ["😟 마음·잠",[["잠이 안 와요","잠이 안 와요"],["기분이 계속 우울해요","우울"],["불안하고 가슴이 답답해요","불안"],["갑자기 숨 막히게 무서워요","공황"]]],
+ ["👶 아이가 아파요",[["열이 나요","어린이 열"],["기침을 해요","어린이 기침"],["배가 아프대요","어린이 배 아픔"],["예방접종","어린이 예방접종"]]],
+ ["🤷 잘 모르겠어요",[["온몸이 피곤해요","피로"],["여기저기 아파요","만성 통증 피로"],["건강검진 받고 싶어요","건강검진"]]]
+];
+const WHEN=["오늘·어제 갑자기","며칠 됐어요","몇 주 됐어요","한 달 넘었어요"];
+const HOW=["참을 만해요","꽤 불편해요","너무 심해요"];
+const FLAG=["숨이 차거나 가슴이 조여요","한쪽 팔다리에 힘이 빠지거나 말이 어눌해요","정신이 흐릿하거나 쓰러질 것 같아요","피를 토하거나 까만 변을 봤어요"];
+const cb=$("#cb"),L=$("#cbl"),A=$("#cba");
+const slow=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+let S={},tok=0;
+const end=()=>{L.scrollTop=L.scrollHeight};
+function me(t){L.insertAdjacentHTML("beforeend",`<div class="cbm me"><div class="bb">${esc(t)}</div></div>`);end()}
+async function say(h,c=""){const my=tok;A.innerHTML="";
+  if(slow){L.insertAdjacentHTML("beforeend",`<div class="cbm" id="cbdots"><span class="fa"></span><div class="bb dots" aria-label="입력 중"><span></span><span></span><span></span></div></div>`);end();
+    await new Promise(r=>setTimeout(r,650));const d=$("#cbdots");if(d)d.remove()}
+  if(my!==tok)throw 0;
+  L.insertAdjacentHTML("beforeend",`<div class="cbm"><span class="fa"></span><div class="bb ${c}">${h}</div></div>`);end()}
+function ask(list,extra=""){A.innerHTML=`<div class="cbg">${list.map(([l,v,c])=>`<button type="button" data-c="${esc(v)}" class="${c||""}">${esc(l)}</button>`).join("")}</div>${extra}`;end()}
+const run=f=>f().catch(()=>{});
+const back=[["↩ 처음부터 다시","restart","s w"]];
+function start(){tok++;S={};L.innerHTML="";run(async()=>{
+  await say("안녕하세요! 저는 <b>상담 도우미</b>예요.<br>몇 가지만 여쭤보고 <b>어느 과</b>로 가면 좋을지 알려 드릴게요.");
+  await say("<b>어디가 불편하세요?</b>");
+  ask([...BP.map((p,i)=>[p[0],"p"+i]),["✏️ 직접 쓸게요","type","s w"]]);})}
+function typeBox(){A.innerHTML=`<p style="margin:0 0 6px;font-size:16px">불편한 곳을 짧게 적어 주세요. 예) 허리 통증</p><form class="cbt" id="cbf"><input id="cbq" autocomplete="off" aria-label="증상 적기" placeholder="예) 허리 통증, 두통"><button type="submit">보내기</button></form><div class="cbg" style="margin-top:8px"><button type="button" data-c="restart" class="s w">↩ 처음부터 다시</button></div>`;
+  $("#cbf").addEventListener("submit",e=>{e.preventDefault();const t=norm($("#cbq").value);if(!t)return;me(t);got(t,t)});setTimeout(()=>{const i=$("#cbq");if(i)i.focus()},50)}
+function part(i){const p=BP[i];me(p[0].replace(/^\S+\s/,""));run(async()=>{
+  await say("<b>어떤 증상인가요?</b> 가장 가까운 걸 골라 주세요.");
+  ask([...p[1].map(([l,k],j)=>[l,"s"+i+"_"+j]),["✏️ 다른 증상이에요 (직접 쓰기)","type","s w"],...back]);})}
+function got(label,q){S.q=q;S.label=label;const f=find(q);S.f=f;
+  if(f.em)return danger(f.em.w);
+  run(async()=>{
+    if(!f.hit)await say("말씀하신 증상을 정확히 찾지는 못했어요. 그래도 몇 가지 더 여쭤볼게요.");
+    await say("<b>언제부터</b> 그랬어요?");ask(WHEN.map((w,i)=>[w,"w"+i]).concat(back))})}
+function when(i){S.w=i;me(WHEN[i]);run(async()=>{await say("<b>얼마나</b> 힘드세요?");ask(HOW.map((w,j)=>[w,"h"+j]).concat(back))})}
+function how(i){S.h=i;me(HOW[i]);run(async()=>{
+  await say("마지막으로, 혹시 지금 <b>이런 증상</b>도 있나요?<br><small>하나라도 있으면 눌러 주세요.</small>");
+  ask([...FLAG.map((w,j)=>[w,"f"+j,"r w"]),["아니요, 없어요","ok","go w"]])})}
+function danger(w){S.em=1;run(async()=>{
+  await say(`<strong>⚠️ 위험할 수 있는 증상이에요</strong>${esc(w||"빨리 진료가 필요할 수 있는 위험 신호예요.")} 참지 말고 바로 <b>119</b>에 전화하거나 가까운 응급실로 가세요.<div class="emg">${emgHtml()}</div>`,"red");
+  ask([["↩ 처음부터 다시","restart","s"],["✕ 닫기","close","s"]])})}
+function result(){me("아니요, 없어요");const f=S.f,h=f.hit;run(async()=>{
+  const d=h?h.d:"가정의학과",also=h?h.a:["내과"],why=h?h.w:"어디로 갈지 모를 때 먼저 가기 좋은 과예요. 동네 내과도 괜찮아요.";
+  await say(`말씀하신 걸로 보면 먼저 가 볼 곳은<span class="dp">${esc(d)}</span>${also.length?`함께 볼 수 있는 과: <b>${also.map(esc).join(", ")}</b><br>`:""}<small>${esc(why)}</small>`);
+  let tip="병원에 갈 때 <b>언제부터, 어떻게</b> 아팠는지 메모해 가면 진료가 빨라요.";
+  if(S.h===2)tip="많이 힘드시면 미루지 말고 <b>오늘</b> 진료를 받아 보세요. 밤·주말이면 응급실이나 문 연 병원을 찾으세요."+(S.w===0?" 갑자기 생겨서 점점 심해지면 망설이지 말고 <b>119</b>에 전화하세요.":"");
+  else if(S.w===3)tip="오래된 증상이에요. 언제부터 어떻게 아팠는지, <b>먹는 약</b>을 메모해 가면 좋아요. 동네 병원에서 큰 병원 진료가 필요하다고 하면 <b>진료의뢰서</b>를 받아 가세요.";
+  await say(tip+"<small>이 안내는 참고용이에요. 정확한 진단은 의사에게 받으세요.</small>");
+  S.d=d;const dn=d.replace(/\(.*\)/,"");
+  ask([[`📍 가까운 ${dn} 병원 보기`,"near","go w"],["다른 증상 물어보기","restart","s"],["✕ 닫기","close","s"]])})}
+function open(){cb.classList.add("on");document.body.style.overflow="hidden";try{history.pushState({cb:1},"")}catch(x){}start()}
+function shut(viaBack){if(!cb.classList.contains("on"))return;tok++;cb.classList.remove("on");document.body.style.overflow="";if(!viaBack&&history.state&&history.state.cb)try{history.back()}catch(x){}}
+addEventListener("popstate",()=>shut(true));
+addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
+$("#cbx").addEventListener("click",()=>shut());
+document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
+  if(b.classList.contains("cbopen")){open();return}
+  const c=b.dataset.c;if(!c||!cb.contains(b))return;
+  if(c==="restart")return start();
+  if(c==="close")return shut();
+  if(c==="type"){me("직접 쓸게요");return typeBox()}
+  if(c==="ok")return result();
+  if(c==="near"){const q=S.q;shut();show(q);if(!pos)locate();setTimeout(()=>$("#gps").closest("section").scrollIntoView({behavior:"smooth",block:"start"}),450);return}
+  if(c[0]==="p")return part(+c.slice(1));
+  if(c[0]==="s"){const [i,j]=c.slice(1).split("_").map(Number),s=BP[i][1][j];me(s[0]);return got(s[0],s[1])}
+  if(c[0]==="w")return when(+c.slice(1));
+  if(c[0]==="h")return how(+c.slice(1));
+  if(c[0]==="f"){me(FLAG[+c.slice(1)]);return danger()}
+});
+}
 $("#dest").addEventListener("change",aff);
 }
 </script>
