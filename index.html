@@ -121,6 +121,7 @@ header .hero{position:relative;z-index:1}
 main{position:relative;z-index:1;margin-top:-60px}
 .box{border-radius:22px;border-color:light-dark(#d9ebf2,#27404a);box-shadow:0 10px 30px rgb(11 92 120/.10)}
 .step{display:inline-block;background:var(--ic,var(--main));color:#fff;padding:2px 12px;border-radius:20px;font-size:14px}
+.erd{margin-top:12px;border-top:1px dashed var(--line);padding-top:4px}.erd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:16px;color:var(--mute);list-style:none}.erd summary::-webkit-details-marker{display:none}.erd summary::after{content:"▾";margin-left:auto}.erd[open] summary::after{content:"▴"}
 </style>
 </head>
 <body>
@@ -166,11 +167,12 @@ main{position:relative;z-index:1;margin-top:-60px}
 <main>
   <section class="box" data-ico="sos" style="border-color:var(--warn)">
     <h2 style="color:var(--warn)">급하면 바로 119</h2>
-    <p class="hint" style="margin-top:0">가슴 통증, 숨참, 마비, 의식 저하, 심한 출혈이면 망설이지 말고 119에 전화하세요. 응급이 아니어도 119에서 의료 상담과 가까운 병원 안내를 받을 수 있어요.</p>
+    <p class="hint" style="margin-top:0">가슴 통증, 숨참, 마비, 의식 저하, 심한 출혈이면 바로 119에 전화하세요.</p>
     <div class="emg" id="emg"></div>
-    <h2 style="margin:20px 0 4px;font-size:19px">내 주변 응급실 빈 병상</h2>
+    <details class="erd"><summary>🛏️ 내 주변 응급실 빈 병상 보기</summary>
     <div id="erbox"><p class="hint">내 위치를 확인하면 가까운 응급실 5곳의 빈 병상 수를 보여드려요.</p></div>
-    <p class="hint">병원이 직접 입력한 숫자라 실제와 다를 수 있어요. 가기 전에 꼭 전화로 확인하고, 위급하면 먼저 119에 전화하세요. 출처: 국립중앙의료원 전국 응급의료기관 정보 조회 서비스(공공데이터포털)</p>
+    <p class="hint" style="font-size:13px">병원이 직접 입력한 숫자라 실제와 다를 수 있어요. 가기 전에 꼭 전화로 확인하고, 위급하면 먼저 119에 전화하세요. 출처: 국립중앙의료원 전국 응급의료기관 정보 조회 서비스(공공데이터포털)</p>
+    </details>
   </section>
 
   <section class="box" data-ico="search">
