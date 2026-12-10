@@ -121,7 +121,7 @@ header .hero{position:relative;z-index:1}
 main{position:relative;z-index:1;margin-top:-60px}
 .box{border-radius:22px;border-color:light-dark(#d9ebf2,#27404a);box-shadow:0 10px 30px rgb(11 92 120/.10)}
 .step{display:inline-block;background:var(--ic,var(--main));color:#fff;padding:2px 12px;border-radius:20px;font-size:14px}
-.erd{margin-top:10px}.erd summary{cursor:pointer;min-height:56px;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:14px;background:var(--warnbg);border:2px solid var(--warn);color:var(--warn);font-weight:700;font-size:17px;list-style:none}.erd summary::-webkit-details-marker{display:none}.erd summary .bi{flex:none;width:34px;height:34px;border-radius:50%;background:var(--warn);color:#fff;display:grid;place-items:center;font-size:18px}.erd summary .op{margin-left:auto;font-size:14px;font-weight:700;background:var(--warn);color:#fff;padding:4px 10px;border-radius:20px;white-space:nowrap}.erd summary .op::after{content:" ▾"}.erd[open] summary .op::after{content:" ▴"}.erd[open] summary .op b{display:none}.erd[open] summary .op::before{content:"접기"}
+.ermini{margin-top:12px;border:2px solid var(--warn);border-radius:16px;background:var(--warnbg);padding:12px 14px}.ermini .mh{display:flex;white-space:nowrap;align-items:center;gap:8px;color:var(--warn);font-size:17px}.ermini .mh small{margin-left:auto;font-size:12px;color:var(--mute);font-weight:400}.ermini .bi{flex:none;width:32px;height:32px;border-radius:50%;background:var(--warn);display:grid;place-items:center;font-size:17px}.erbtn{width:100%;background:var(--warn);color:#fff;min-height:48px}.ers{display:grid;gap:6px;margin-top:8px}.ers a{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:12px;padding:8px 10px;text-decoration:none;color:var(--ink)}.ers .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:16px}.ers .nm small{display:block;font-weight:400;font-size:13px;color:var(--mute)}.ers .cnt{flex:none;text-align:center;min-width:64px;border-radius:10px;padding:2px 6px;font-size:12px;font-weight:700;background:#e3f6e8;color:#11733a}.ers .cnt b{display:block;font-size:20px;line-height:1.2}.ers .cnt.full{background:#fdecec;color:#d93a3a}.ers .cnt.na{background:light-dark(#eee,#333);color:var(--mute)}.erd{margin-top:8px}.erd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:var(--warn);list-style:none}.erd summary::-webkit-details-marker{display:none}.erd summary::after{content:" ▾";margin-left:4px}.erd[open] summary::after{content:" ▴"}
 </style>
 </head>
 <body>
@@ -169,10 +169,14 @@ main{position:relative;z-index:1;margin-top:-60px}
     <h2 style="color:var(--warn)">급하면 바로 119</h2>
     <p class="hint" style="margin-top:0">가슴 통증, 숨참, 마비, 의식 저하, 심한 출혈이면 바로 119에 전화하세요.</p>
     <div class="emg" id="emg"></div>
-    <details class="erd"><summary><span class="bi" aria-hidden="true">🛏️</span>내 주변 응급실 빈 병상<span class="op"><b>보기</b></span></summary>
+    <div class="ermini">
+      <div class="mh"><span class="bi" aria-hidden="true">🛏️</span><b>가까운 응급실 빈 병상</b><small id="erupd"></small></div>
+      <div id="ersum"><p class="hint" style="margin:6px 0 8px">내 위치를 켜면 가까운 응급실 2곳의 빈 자리가 바로 보여요.</p><button type="button" id="erloc" class="erbtn">📍 내 위치로 보기</button></div>
+      <details class="erd"><summary>가까운 5곳 자세히 보기</summary>
     <div id="erbox"><p class="hint">내 위치를 확인하면 가까운 응급실 5곳의 빈 병상 수를 보여드려요.</p></div>
     <p class="hint" style="font-size:13px">병원이 직접 입력한 숫자라 실제와 다를 수 있어요. 가기 전에 꼭 전화로 확인하고, 위급하면 먼저 119에 전화하세요. 출처: 국립중앙의료원 전국 응급의료기관 정보 조회 서비스(공공데이터포털)</p>
-    </details>
+      </details>
+    </div>
   </section>
 
   <section class="box" data-ico="search">
@@ -399,6 +403,10 @@ async function erLoad(){
     if(!ER){const r=await fetch("data/er.json",{cache:"no-store"});if(!r.ok)throw 0;ER=await r.json()}
     const la=+pos[0],lo=+pos[1];
     const list=ER.items.map(x=>({...x,km:km(la,lo,x.lat,x.lon)})).sort((a,b)=>a.km-b.km).slice(0,5);
+    const shortN=n=>n.replace(/(의과대학|의과대학교|대학교의과대학|학교법인|의료법인|재단법인|사회복지법인)/g,"").replace(/부속/g,"");
+    const cnt=v=>v==null?`<span class="cnt na"><b>-</b>정보 없음</span>`:(v<=0?`<span class="cnt full"><b>0</b>가득 참</span>`:`<span class="cnt"><b>${v}</b>빈 자리</span>`);
+    $("#erupd").textContent=String(ER.updated).slice(-5)+" 기준";
+    $("#ersum").innerHTML=`<div class="ers">`+list.slice(0,2).map(x=>`<a href="${x.tel?"tel:"+esc(x.tel.replace(/[^0-9]/g,"")):"#erbox"}" target="_blank" rel="noopener"><span class="nm">${esc(shortN(x.name))}<small>${x.km.toFixed(1)}km${x.tel?" · 눌러서 전화":""}</small></span>${cnt(x.er)}</a>`).join("")+`</div>`;
     box.innerHTML=`<p class="hint" style="margin-top:0">자료 갱신: ${esc(ER.updated)} (약 20분마다)</p><div class="erl">`+list.map(x=>`<div class="er"><h3>${esc(x.name)}</h3><div class="d">${x.km.toFixed(1)}km · 병원 입력 ${esc(ftime(x.t))}</div><div class="bd">${bed(x.er,"응급실")}${bed(x.ward,"입원실")}${bed(x.icu,"중환자실")}</div>${x.tel?`<a href="tel:${esc(x.tel.replace(/[^0-9]/g,""))}" target="_blank" rel="noopener">📞 응급실 전화 ${esc(x.tel)}</a>`:""}</div>`).join("")+`</div>`;
   }catch(x){box.innerHTML=`<p class="hint">빈 병상 자료를 아직 불러올 수 없어요. 자료 준비 중이거나, Claude 화면 안이라 막혔을 수 있어요. 위 '가까운 응급실' 버튼을 이용해 주세요.</p>`}
 }
@@ -492,6 +500,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b
   if(b.dataset.q){show(b.dataset.q)}
   if(b.dataset.d){cur=b.dataset.d;hAll=false;maps();if(pos&&!norm($("#area").value)){$("#hlist").scrollIntoView({behavior:"smooth",block:"start"})}else{$("#area").focus()}}
   if(b.id==="hmore"){hN+=10;hosp()}
+  if(b.id==="erloc"){locate()}
   if(b.dataset.hf){HF[b.dataset.hf]^=1;hN=10;hosp()}
   if(b.id==="hall"){hAll=true;hosp()}
   if(b.id==="hdept"){hAll=false;hosp()}
