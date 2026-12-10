@@ -19,9 +19,9 @@ def call(params, url=URL):
     q = dict(params, ServiceKey=KEY)
     url = url + "?" + urllib.parse.urlencode(q)
     err = None
-    for attempt in range(4):
+    for attempt in range(8):
         try:
-            with urllib.request.urlopen(url, timeout=60) as r:
+            with urllib.request.urlopen(url, timeout=90) as r:
                 body = r.read()
             root = ET.fromstring(body)
             code = root.findtext(".//resultCode") or root.findtext(".//returnReasonCode")
@@ -32,12 +32,13 @@ def call(params, url=URL):
             return total, items
         except Exception as e:
             err = e
-            time.sleep(3 + attempt * 3)
+            print(f"  다시 시도 {attempt + 1}: {str(e)[:120]}", flush=True)
+            time.sleep(min(10 * (attempt + 1), 60))
     raise err
 
 
 def fetch_dept(code):
-    size = 1000
+    size = 300  # 한 번에 너무 많이 달라면 심평원 서버가 오류(99)를 냄
     total, items = call({"dgsbjtCd": code, "pageNo": 1, "numOfRows": size})
     if total and len(items) < min(size, total):  # 서버가 한 번에 주는 수를 줄였으면 맞춰서 받기
         size = max(len(items), 1)
@@ -49,8 +50,10 @@ def fetch_dept(code):
         if not items:
             break
         allit.extend(items)
-        time.sleep(0.2)
-    print(f"진료과 {code}: {len(allit)} / {total}")
+        if page % 10 == 0:
+            print(f"  진료과 {code}: {len(allit)} / {total}", flush=True)
+        time.sleep(0.3)
+    print(f"진료과 {code}: {len(allit)} / {total}", flush=True)
     return allit
 
 
@@ -64,7 +67,7 @@ def fetch_hours():
     out = {}
     for op in ("getHsptlMdcncFullDown", "getHsptlMdcncListInfoInqire"):
         try:
-            size, page, n = 1000, 0, 0
+            size, page, n = 500, 0, 0
             while True:
                 page += 1
                 total, items = call({"pageNo": page, "numOfRows": size}, NMC + op)
@@ -128,7 +131,12 @@ def main():
         sys.exit("DATA_GO_KR_KEY 가 없습니다. 저장소 Settings > Secrets 에 넣어 주세요.")
     hosp = {}
     for code in DEPTS:
-        for it in fetch_dept(code):
+        try:
+            got = fetch_dept(code)
+        except Exception as e:
+            print(f"진료과 {code} 받기 실패(건너뜀): {e}", flush=True)
+            continue
+        for it in got:
             key = it.get("ykiho") or (it.get("yadmNm", "") + it.get("addr", ""))
             h = hosp.get(key)
             if not h:
