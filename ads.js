@@ -32,6 +32,7 @@ window.ADS = {
   naver: {
     mid: [],
     bottom: [
+      { name: "건강식품", text: "", link: "https://naver.me/FEgLsWnI" }
       // { name: "상품 이름", text: "", link: "https://naver.me/..." }  ← 쇼핑커넥트에서 받은 제휴 링크
     ]
   },
