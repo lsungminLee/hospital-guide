@@ -141,6 +141,11 @@ body.sub header{display:none}body.sub #topbar{display:flex}body.sub main{margin-
 .tile:active{transform:scale(.98)}
 .hometitle{margin:0 0 12px;font-size:20px}
 .pg[data-pg=find]:has(#result .alert) .adslot{display:none}
+/* 머리 글씨가 그림·하늘색에 묻히지 않게: 진한 반투명 판 + 그림자 */
+header .hero .txt{background:rgb(6 52 70/.78);border-radius:18px;padding:14px 16px;box-shadow:0 6px 18px rgb(0 0 0/.18)}
+header h1,header .hero p{color:#fff;text-shadow:0 2px 6px rgb(0 0 0/.45)}header .hero p{opacity:1}
+header #adtop{background:rgb(6 52 70/.78)}
+header h1,header .hero p,header .hero button{word-break:keep-all}@media(max-width:480px){header .hero{gap:6px}header .hero .txt{padding:12px}header .guide{width:92px}header h1{font-size:29px}header .hero button{font-size:16px;padding:0 10px}}
 /* 상담 도우미(규칙 기반 대화, 진짜 AI 아님) */
 :root{--face:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 30 80 80'%3E%3Ccircle cx='80' cy='78' r='34' fill='%23f8d3b0'/%3E%3Cpath d='M46 76c0-24 16-38 34-38s34 14 34 38c-6-12-18-18-34-18s-28 6-34 18z' fill='%233b2a20'/%3E%3Cpath d='M54 50h52v-8a26 12 0 0 0-52 0z' fill='%23fff'/%3E%3Cpath d='M76 43h8M80 39v8' stroke='%23d93a3a' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='80' r='4' fill='%232a1d15'/%3E%3Ccircle cx='92' cy='80' r='4' fill='%232a1d15'/%3E%3Ccircle cx='60' cy='90' r='5' fill='%23f2a08a' opacity='.6'/%3E%3Ccircle cx='100' cy='90' r='5' fill='%23f2a08a' opacity='.6'/%3E%3Cpath d='M70 94q10 9 20 0' stroke='%232a1d15' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
 .cbopen{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;min-height:72px;padding:10px 16px;border-radius:16px;background:linear-gradient(135deg,#0b8fb0,#0b5c78);color:#fff;text-align:left;box-shadow:0 6px 16px rgb(11 92 120/.25)}
@@ -403,6 +408,27 @@ const R=[
  {k:["치질","치핵","항문","탈장","맹장","충수","혹","지방종"],d:"외과",a:["대장항문외과"],w:"항문·탈장·몸의 혹 같은 수술이 필요할 수 있는 문제를 봐요."},
  {k:["건강검진","피로","예방","만성"],d:"가정의학과",a:["내과"],w:"어디로 갈지 모를 때 먼저 가기 좋은 과예요."}
 ];
+// 일상 말투(어지러워요, 머리가 아파요, 가려워요 …)도 잡히도록 말 뿌리를 더해요
+const EXTRA={
+ "내과":["열나","열이나","오한","으슬","몸살기","기침나","기침이","목감기","몸이쑤","으실"],
+ "이비인후과":["어지러","어지럽","어질","빙빙","핑돌","목이따가","목따가","목이부","침삼키","코가막","코막혀","재채기","귀가아","귀아파","귀에서소리","삐소리","목소리가","쉰목"],
+ "소화기내과":["배아","배가아","배탈","속이안좋","속이쓰","속쓰려","체했","체한","체해","더부룩","소화가안","토할","토했","토해","울렁","구역","쓰림","가스가","방귀","혈변"],
+ "내분비내과":["살이쪄","살이빠","목이말라","갈증"],
+ "심장내과(순환기내과)":["두근거","가슴이두근","맥이빨","맥박","가슴이뛰"],
+ "호흡기내과":["숨쉬기힘","숨이가빠","쌕쌕","가래가","기침이오래"],
+ "정형외과":["삐끗","접질","결려","결림","뻐근","쑤셔","쑤시","허리아","허리가","무릎아","무릎이","어깨아","어깨가","발목아","손목아","팔꿈치","손가락","발가락","뼈가","넘어졌","다쳤","저려"],
+ "신경과":["머리아","머리가아","머리가지끈","지끈","띵해","골치","손이저","발이저","저리","떨려","깜빡"],
+ "피부과":["가렵","가려워","가려","간지럽","간지러워","뾰루지","발진","물집","두드러","피부가","트러블","각질","머리카락빠","머리빠"],
+ "안과":["눈이","눈아","침침","흐릿","흐려","눈곱","눈부","눈이뻑","눈이시"],
+ "치과":["이가아","이빨","치통","이가시","이시려","잇몸이","입냄새","이가흔들"],
+ "비뇨의학과":["오줌","소변이","소변볼","화장실자주","잔뇨","찔끔"],
+ "산부인과":["생리통","생리가","냉이","분비물","아랫배가"],
+ "소아청소년과":["우리애","애가","아이가","아기가"],
+ "정신건강의학과":["우울해","우울하","불안해","불안하","잠을못","잠못","잠이안와","기분이","무기력"],
+ "외과":["항문이","치질이","멍울","혹이"],
+ "가정의학과":["피곤","기운이없","힘이없","지쳐","검진"]
+};
+for(const r of R){if(EXTRA[r.d])r.k=r.k.concat(EXTRA[r.d])}
 const CH=["감기·몸살","허리 통증","배 아픔","두통","눈 충혈","피부 가려움","무릎 통증","당뇨","잇몸","불면"];
 const $=s=>document.querySelector(s);
 // 진동 알림(안드로이드만, 아이폰은 조용히 넘어감)
