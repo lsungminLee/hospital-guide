@@ -1,7 +1,9 @@
 name: 병원 목록 자료 갱신
+# 심평원 서버가 느려서 한 번에 다 못 받음 → 받은 만큼 캐시에 저장하고 6시간마다 이어 받기.
+# 다 받은 뒤엔 7일 지난 과만 새로 받으므로 대부분의 실행은 금방 끝남.
 on:
   schedule:
-    - cron: "0 18 * * 0"   # 매주 월요일 새벽 3시(한국 시간)
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,20 +13,34 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: 이어 받을 자료 불러오기
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/hosp
+          key: hosp-raw-${{ github.run_id }}
+          restore-keys: hosp-raw-
       - name: 자료 받기
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          HOSP_BUDGET_MIN: "140"
         run: python scripts/fetch_hosp.py
+      - name: 받은 만큼 저장
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/hosp
+          key: hosp-raw-${{ github.run_id }}
       - name: 바뀐 자료 올리기
         run: |
           git config user.name "hosp-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d data/hosp ] || exit 0
           git add -A data/hosp
           git diff --cached --quiet && exit 0
           git commit -m "병원 목록 자료 갱신"

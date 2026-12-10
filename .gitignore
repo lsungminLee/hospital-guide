@@ -2,3 +2,4 @@
 *.jks
 android/app/build/
 android/.gradle/
+.cache/
