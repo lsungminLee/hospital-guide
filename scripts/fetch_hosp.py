@@ -18,8 +18,11 @@ PHARM = "https://apis.data.go.kr/B552657/ErmctInsttInfoInqireService/"  # 국립
 PHARM_OUT = "data/pharm"
 KEY = os.environ.get("DATA_GO_KR_KEY", "").strip()
 # 앱에서 쓰는 진료과(심평원 진료과목코드)
+# 치과는 진료과목 49로 거르면 치과의원이 거의 안 나와서 종별코드(clCd)로 받음: 51 치과의원, 41 치과병원
+QUERY = {"c51": {"clCd": "51"}, "c41": {"clCd": "41"}}
+AS_DEPT = {"c51": "49", "c41": "49"}
 DEPTS = ["01", "02", "03", "04", "05", "06", "08", "09", "10", "11", "12", "13",
-         "14", "15", "21", "23", "49"]
+         "14", "15", "21", "23", "49", "c51", "c41"]
 OUT = "data/hosp"
 CACHE = ".cache/hosp"
 REFRESH_DAYS = 7
@@ -105,7 +108,8 @@ def fetch_depts(master, depts):
         part = st.setdefault("part", {"page": 1, "size": 300, "ids": []})
         try:
             while True:
-                total, items = call({"dgsbjtCd": code, "pageNo": part["page"], "numOfRows": part["size"]})
+                q = QUERY.get(code, {"dgsbjtCd": code})
+                total, items = call(dict(q, pageNo=part["page"], numOfRows=part["size"]))
                 if part["page"] == 1 and total and len(items) < min(part["size"], total):
                     part["size"] = max(len(items), 1)
                 for it in items:
@@ -331,7 +335,7 @@ def build(master, depts, hours):
     for code in DEPTS:
         for yk in depts[code]["ids"]:
             if yk in master:
-                hosp.setdefault(yk, set()).add(code)
+                hosp.setdefault(yk, set()).add(AS_DEPT.get(code, code))
     if len(hosp) < 20000:
         print(f"병원이 {len(hosp)}곳뿐이라 저장하지 않습니다.")
         return
