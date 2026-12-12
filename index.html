@@ -3,15 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>병원가이드</title>
+<title>골목병원 · 지금 문 연 병원·약국 찾기</title>
+<meta name="description" content="골목병원은 병원 안내 서비스예요. 증상으로 진료과를 알려 주고, 지금 문 연 근처 병원·약국과 응급실, 택시·119까지 연결해요. (옛 이름 병원가이드)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="골목병원">
+<meta property="og:title" content="골목병원 · 지금 문 연 병원·약국 찾기">
+<meta property="og:description" content="증상으로 진료과를 알려 주고, 지금 문 연 근처 병원·약국과 응급실을 찾아 주는 무료 병원 안내 서비스예요.">
+<meta property="og:url" content="https://lsungminlee.github.io/hospital-guide/">
+<meta property="og:image" content="https://lsungminlee.github.io/hospital-guide/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="가까운 응급실의 빈 병상 수(응급실·입원실·중환자실)를 공공데이터로 보여줍니다. 네이버 예약 버튼이 있는 병원을 찾아 예약하러 가는 버튼도 있습니다. 안내원 그림과 병원 이용 순서 그림(접수·대기·진료·수납)이 들어 있습니다. 증상이나 병명을 입력하면 가 볼 만한 진료과를 안내하고, 내 위치나 동네를 기준으로 지도 앱에서 별점·후기 좋은 근처 병원을 고르고, 119 전화와 가까운 응급실 찾기 버튼도 있고, 공유 버튼으로 가족에게 보낼 수도 있고, 택시나 교통약자 콜택시로 병원까지 가는 길도 안내하는 해 주는 모바일용 웹앱입니다. 자주 찾는 증상 버튼, 응급 신호 경고, 최근 검색 기록이 있습니다. 병원 찾기 앱, 진료과 안내, 증상 검색 도구와 비슷합니다.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b5c78">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="병원가이드">
+<meta name="apple-mobile-web-app-title" content="골목병원">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -206,6 +216,9 @@ header h1,header .hero p,header .hero button{word-break:keep-all}@media(max-widt
 .cer .bt{display:flex;gap:6px;margin-top:8px}.cer .bt a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid var(--warn);color:var(--warn);background:var(--card)}.cer .bt a.tel{background:var(--warn);color:#fff}
 .cbm .bb .cerloc{width:100%;margin-top:10px;background:var(--warn);color:#fff;min-height:54px;font-size:18px}
 @media(prefers-reduced-motion:no-preference){.cbm{animation:up .25s ease-out}}
+header .brand{display:flex;align-items:center;gap:10px}header .brand img{flex:none;border-radius:12px;box-shadow:0 2px 6px rgb(0 0 0/.25)}header .brand h1{font-size:30px;line-height:1.1}header .brand .sub{display:block;font-size:15px;font-weight:600;margin-top:2px;text-shadow:0 2px 6px rgb(0 0 0/.45)}
+header .hero p.svc{font-size:13px;margin:8px 0 0;background:rgb(255 255 255/.16);border-radius:8px;padding:4px 8px;display:inline-block}header .hero p.svc small{font-size:12px;opacity:.85}
+header .hero p.ask{font-size:clamp(24px,5vw,34px);font-weight:700;margin:10px 0 0;line-height:1.15}
 </style>
 </head>
 <body>
@@ -213,7 +226,9 @@ header h1,header .hero p,header .hero button{word-break:keep-all}@media(max-widt
 <header>
  <div id="adtop"></div>
  <div class="hero"><div class="txt">
-  <h1>어디가 아프세요?</h1>
+  <div class="brand"><img src="icons/logo-mark.png" alt="골목병원 로고" width="52" height="52"><div><h1>골목병원</h1><span class="sub">지금 문 연 <span style="white-space:nowrap">병원·약국</span> 찾기</span></div></div>
+  <p class="svc">ℹ️ 진료하는 병원이 아닌 <b>병원 안내 서비스</b>예요<br><small>옛 이름: 병원가이드</small></p>
+  <p class="ask">어디가 아프세요?</p>
   <p>증상이나 병명을 쓰면 가 볼 진료과와 동네 병원을 알려드려요.</p>
   <button type="button" id="share" style="margin-top:14px;background:light-dark(#fff,#0f1416);color:var(--main)">📤 이 앱 공유하기 (카톡·문자)</button>
   <button type="button" id="install" style="margin-top:8px;display:none;background:#ffe27a;color:#14202a">📲 휴대폰에 앱으로 설치하기</button>
@@ -504,7 +519,7 @@ if(!standalone&&!inFrame){
   window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
   $("#install").addEventListener("click",async()=>{if(!deferred){$("#installmsg").textContent=how;return}
     deferred.prompt();const r=await deferred.userChoice;deferred=null;$("#install").style.display="none";
-    $("#installmsg").textContent=r.outcome==="accepted"?"설치했어요. 홈 화면의 '병원가이드' 아이콘으로 여세요.":"나중에 다시 눌러 설치할 수 있어요."});
+    $("#installmsg").textContent=r.outcome==="accepted"?"설치했어요. 홈 화면의 '골목병원' 아이콘으로 여세요.":"나중에 다시 눌러 설치할 수 있어요."});
   window.addEventListener("appinstalled",()=>{$("#install").style.display="none"});
   if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 }
@@ -574,7 +589,7 @@ function ads(){
   const C=A.contact||{},ct=[];
   if(/[0-9]/.test(C.tel||""))ct.push(`<a href="tel:${esc(C.tel.replace(/[^0-9]/g,""))}">📞 ${esc(C.tel)}</a>`);
   const em=Array.isArray(C.email)?C.email.join("\u0040"):(C.email||"");
-  if(/^[^@\s]+@[^@\s]+$/.test(em))ct.push(`<a href="mailto:${esc(em)}?subject=${encodeURIComponent("병원가이드 광고 문의")}&body=${encodeURIComponent("병원 이름:\n연락처:\n원하는 광고 자리(위/아래):\n광고 기간:\n문의 내용:\n")}">✉️ ${esc(em)}</a>`);
+  if(/^[^@\s]+@[^@\s]+$/.test(em))ct.push(`<a href="mailto:${esc(em)}?subject=${encodeURIComponent("골목병원 광고 문의")}&body=${encodeURIComponent("병원 이름:\n연락처:\n원하는 광고 자리(위/아래):\n광고 기간:\n문의 내용:\n")}">✉️ ${esc(em)}</a>`);
   if(/^https:\/\//.test(C.kakao||""))ct.push(`<a href="${esc(C.kakao)}" target="_blank" rel="noopener">카카오톡</a>`);
   if(ct.length){$("#adask").innerHTML=`<b>🏥 병원 광고 문의 환영합니다</b><small>이 앱에 우리 병원을 알리고 싶으시면 편하게 연락 주세요.<br>월 정액 광고만 받아요.</small><div class="awl">${ct.join("")}</div>`;$("#adask").style.display="block";$("#adtop").innerHTML=`<span>🏥 병원 광고 문의 환영합니다</span>${ct.join("")}`;$("#adtop").style.display="flex"}
   const load=src=>{const t=document.createElement("script");t.async=true;t.src=src;t.charset="utf-8";if(src.includes("googlesyndication"))t.crossOrigin="anonymous";document.body.appendChild(t);return t};
@@ -762,7 +777,7 @@ function locate(quiet){
     if(quiet===true){m.textContent="📍 버튼을 누르거나 동네 이름을 넣고 확인을 눌러 주세요.";return}
     buzz(BZ.no);
     m.innerHTML=e&&e.code===1
-      ?"<b>위치 사용이 꺼져 있어요.</b> 휴대폰 설정 → 애플리케이션 → 병원가이드(또는 Chrome) → 권한 → 위치를 ‘앱 사용 중에만 허용’으로 바꾼 뒤 다시 눌러 주세요. 지금은 아래에 동네 이름을 넣고 <b>확인</b>을 눌러도 돼요."
+      ?"<b>위치 사용이 꺼져 있어요.</b> 휴대폰 설정 → 애플리케이션 → 골목병원(또는 Chrome) → 권한 → 위치를 ‘앱 사용 중에만 허용’으로 바꾼 뒤 다시 눌러 주세요. 지금은 아래에 동네 이름을 넣고 <b>확인</b>을 눌러도 돼요."
       :"<b>위치를 못 찾았어요.</b> 휴대폰 위치(GPS)가 켜져 있는지 확인해 주세요. 아래에 동네 이름을 넣고 <b>확인</b>을 눌러도 돼요.";
     go("near");const a=$("#area");a.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>a.focus(),400);
   };
@@ -794,7 +809,7 @@ $("#areago").addEventListener("click",()=>areaGo());
 $("#gps").addEventListener("click",locate);
 const APP="https://lsungminlee.github.io/hospital-guide/";
 $("#share").addEventListener("click",async()=>{const m=$("#sharemsg");
-  if(navigator.share){try{await navigator.share({title:"병원가이드",text:"아플 때 어느 과로 갈지 알려주고, 병원·택시·119까지 연결해 주는 앱이에요.",url:APP});return}catch(x){if(x&&x.name==="AbortError")return}}
+  if(navigator.share){try{await navigator.share({title:"골목병원",text:"골목병원(옛 병원가이드) - 아플 때 어느 과로 갈지 알려주고, 지금 문 연 병원·약국과 택시·119까지 연결해 주는 병원 안내 앱이에요.",url:APP});return}catch(x){if(x&&x.name==="AbortError")return}}
   try{await navigator.clipboard.writeText(APP);m.textContent="주소를 복사했어요. 카톡에 붙여 넣어 보내세요."}catch(x){m.textContent="주소: "+APP}});
 
 $("#copy").addEventListener("click",async()=>{const v=norm($("#dest").value),m=$("#copymsg");if(!v){m.textContent="먼저 병원 이름을 적어 주세요.";$("#dest").focus();return}
