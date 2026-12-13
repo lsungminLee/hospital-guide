@@ -275,13 +275,20 @@ form button[type=submit]:active{box-shadow:inset 0 2px 5px rgb(0 0 0/.25),0 1px 
 .erl .er,.hc{box-shadow:0 3px 0 var(--ledge)}
 .ermini .mh{flex-wrap:wrap;white-space:normal}.ermini .mh small{margin-left:auto}
 /* 아래 메뉴(홈·주변·증상 찾기) — 119 버튼은 그 위에 따로 크게 */
-.bnav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:light-dark(#fbf4e4,#141d17);border-top:1px solid var(--line);box-shadow:0 -6px 18px var(--sh)}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:light-dark(#fbf4e4,#141d17);border-top:1px solid var(--line);box-shadow:0 -6px 18px var(--sh)}
 .bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;padding:4px;border-radius:16px;background:transparent;color:light-dark(#7a6a52,#a9b8ad);font-size:15px;font-weight:700;box-shadow:none}
 .bnav button svg{width:28px;height:28px;fill:currentColor}
 .bnav button.on{color:var(--main);background:linear-gradient(180deg,light-dark(#fffaf0,#22352a),light-dark(#f1e5c8,#1a2a20));box-shadow:inset 0 2px 0 rgb(255 255 255/.85),0 3px 0 var(--ledge)}
 .bnav button:active{transform:translateY(2px);box-shadow:inset 0 2px 5px rgb(70 50 10/.2)}
 .sos{bottom:calc(84px + env(safe-area-inset-bottom))}
 main{padding-bottom:170px}
+.hc .bt .fav{display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:52px;min-height:0;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;font-size:20px;line-height:1;box-shadow:0 3px 0 var(--ledge)}
+.hc .bt .fav small{font-size:11px;font-weight:700;margin-top:3px}.hc .bt .fav.on{background:light-dark(#fff4d6,#3a2f10);border-color:#e0a800}
+.bnav button{font-size:14px}
+/* 병원 목록: 이름은 한 줄 넓게, 버튼(전화·지도·저장)은 아래 한 줄로 크게 */
+.hc{flex-wrap:wrap;padding:10px 12px}.hc .hm{flex:1 1 100%}.hc .bt{flex:1 1 100%;gap:8px}
+.hc .bt a,.hc .bt .fav{flex:1;width:auto;height:48px;flex-direction:row;gap:6px;font-size:18px}
+.hc .bt a small,.hc .bt .fav small{font-size:15px;margin:0;white-space:nowrap}.hc .bt a,.hc .bt .fav{padding:0 6px;min-width:0;gap:4px;font-size:16px}
 /* 12-13 첫 화면 다듬기: 위 블록 작게, 홈에서 바로 증상 입력, 119+메뉴는 아래 한 덩어리 */
 header .guide{display:none}
 header{padding-bottom:64px}header .hero .txt{padding:12px 14px}
@@ -349,6 +356,7 @@ main{padding-bottom:150px}
  <button type="button" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</button>
  <button type="button" data-go="near" data-nav="near"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.6" fill="#fffaf0"/></svg>주변</button>
  <button type="button" data-go="find" data-nav="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>증상 찾기</button>
+ <button type="button" data-go="fav" data-nav="fav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8z"/></svg>즐겨찾기</button>
 </nav>
 <main>
  <div class="pg" data-pg="home">
@@ -447,6 +455,14 @@ main{padding-bottom:150px}
 
   <div class="adslot"><div class="ad" id="ad-mid" aria-label="광고"><p class="lab">광고</p></div><div class="ad" id="ad-bottom" aria-label="광고"><p class="lab">광고</p></div></div>
  </div>
+ <div class="pg" data-pg="fav">
+  <section class="box">
+    <h2 style="margin-top:0">⭐ 저장한 병원·약국</h2>
+    <p class="hint" style="margin-top:0">병원 목록에서 <b>☆ 저장</b>을 누르면 여기 모여요. 이 휴대폰 안에만 저장되고, 서버로 보내지 않아요.</p>
+    <div id="favlist"></div>
+  </section>
+  <div class="adslot"></div>
+ </div>
  <div class="pg" data-pg="flow">
 <section class="box" data-ico="flow">
     <h2>병원에 가면 이렇게 해요</h2>
@@ -497,12 +513,13 @@ main{padding-bottom:150px}
 <script>
 // 처음 화면 ↔ 기능 화면 나누기 (주소 끝 #find 처럼 바뀌어서 휴대폰 뒤로가기도 돼요)
 {
-const T={home:"",find:"🔍 증상으로 진료과 찾기",near:"📍 내 주변 병원",list:"📋 가까운 병원",open:"🌙 지금 문 연 병원·약국",taxi:"🚕 병원까지 택시",flow:"📋 병원 이용 순서"};
+const T={home:"",find:"🔍 증상으로 진료과 찾기",near:"📍 내 주변 병원",list:"📋 가까운 병원",open:"🌙 지금 문 연 병원·약국",taxi:"🚕 병원까지 택시",flow:"📋 병원 이용 순서",fav:"⭐ 저장한 병원"};
 let now=null;
 const page=()=>{const h=location.hash.slice(1);return h==="openbox"?"open":(h in T?h:"home")};
 function route(){const p=page();if(p===now)return;now=p;
   document.querySelectorAll(".pg").forEach(e=>e.classList.toggle("on",e.dataset.pg===p));
   document.body.classList.toggle("sub",p!=="home");
+  if(p==="fav"&&window.renderFav)renderFav();
   document.querySelectorAll(".bnav [data-nav]").forEach(b=>{const on=b.dataset.nav===p||(p==="list"&&b.dataset.nav==="near");b.classList.toggle("on",on);on?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});
   document.getElementById("tbt").textContent=T[p];
   const slot=document.querySelector(`.pg[data-pg="${p}"] .adslot`);
@@ -570,6 +587,18 @@ const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(x){}};
 const BZ={tap:30,ok:[60,80,60],no:[180]};
 document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b&&!b.classList.contains("alarm"))buzz(BZ.tap)},true);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// 즐겨찾기: 이 휴대폰 안(localStorage)에만 저장, 서버로 보내지 않음
+const FAV={get(){try{return JSON.parse(localStorage.getItem("jg_fav")||"[]")}catch(e){return[]}},set(v){try{localStorage.setItem("jg_fav",JSON.stringify(v.slice(0,50)))}catch(e){}},key:(n,a)=>n+"|"+a,has(n,a){return FAV.get().some(f=>FAV.key(f.n,f.a)===FAV.key(n,a))}};
+function favBtn(n,a,t,k){const on=FAV.has(n,a||"");return `<button type="button" class="fav${on?" on":""}" data-fn="${esc(n)}" data-fa="${esc(a||"")}" data-ft="${esc(t||"")}" data-fk="${esc(k||"")}" aria-pressed="${on}" aria-label="${esc(n)} 저장">${on?"⭐":"☆"}<small>${on?"저장됨":"저장"}</small></button>`}
+function renderFav(){const box=document.getElementById("favlist");if(!box)return;const L=FAV.get();
+  if(!L.length){box.innerHTML=`<p class="hint">아직 저장한 곳이 없어요. <b>주변</b>이나 <b>지금 문 연 병원·약국</b> 목록에서 ☆ 저장을 눌러 보세요.</p><button type="button" data-go="near" style="width:auto;padding:0 16px">📍 주변 병원 보러 가기</button>`;return}
+  box.innerHTML=`<div class="hl">`+L.map(f=>{const tel=(f.t||"").replace(/[^0-9]/g,""),q=encodeURIComponent(f.n+" "+(f.a||"").split(" ").slice(0,2).join(" "));
+    return `<div class="hc"><div class="hm"><h3>${esc(f.n)}</h3><div class="d">${esc(f.k||"")}${f.a?"<br>"+esc(f.a):""}</div></div><div class="bt">${tel?`<a class="tel" href="tel:${tel}" target="_blank" rel="noopener" aria-label="${esc(f.n)} 전화">📞<small>전화</small></a>`:""}<a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener" aria-label="${esc(f.n)} 지도">🗺️<small>지도</small></a><button type="button" class="fav on" data-fn="${esc(f.n)}" data-fa="${esc(f.a||"")}" aria-label="${esc(f.n)} 저장 지우기">🗑️<small>지우기</small></button></div></div>`}).join("")+`</div><p class="hint">진료시간은 바뀔 수 있으니 가기 전에 전화로 확인하세요.</p>`}
+document.addEventListener("click",ev=>{const b=ev.target.closest(".fav");if(!b)return;const n=b.dataset.fn,a=b.dataset.fa||"";let L=FAV.get();const k=FAV.key(n,a);
+  if(L.some(f=>FAV.key(f.n,f.a)===k))L=L.filter(f=>FAV.key(f.n,f.a)!==k);else L.unshift({n,a,t:b.dataset.ft||"",k:b.dataset.fk||""});
+  FAV.set(L);const on=L.some(f=>FAV.key(f.n,f.a)===k);
+  document.querySelectorAll(".hl .fav").forEach(x=>{if(x.closest("#favlist"))return;if(FAV.key(x.dataset.fn,x.dataset.fa||"")===k){x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);x.innerHTML=(on?"⭐":"☆")+`<small>${on?"저장됨":"저장"}</small>`}});
+  if(b.closest("#favlist"))renderFav()});
 let cur="";
 const store={get(){try{return JSON.parse(localStorage.getItem("jg_recent")||"[]")}catch(e){return[]}},set(v){try{localStorage.setItem("jg_recent",JSON.stringify(v))}catch(e){}}};
 const norm=t=>t.replace(/\s+/g," ").trim();
@@ -825,7 +854,7 @@ async function openList(){
   box.innerHTML=`<div class="hl">`+list.slice(0,oN).map((x,i)=>{
     const tel=(x.t||"").replace(/[^0-9]/g,""),q=encodeURIComponent(x.n+" "+x.a.split(" ").slice(0,2).join(" "));
     const end=x.s.txt.slice(-5),sub=ph?"약국":(x.d&&x.d.length?esc(x.d.slice(0,2).join("·"))+(x.d.length>2?" 외":""):esc(x.k));
-    return `<div class="hc"><div class="hm"><h3>${i+1}. ${esc(x.n)}</h3><div class="d"><b>${dist(x.km)}</b> · ${sub}<br><span class="st ${x.s.c}" style="white-space:nowrap">${ph?x.s.l.replace("진료","영업"):x.s.l} · ${esc(end)}까지</span></div></div><div class="bt">${tel?`<a class="tel" href="tel:${tel}" target="_blank" rel="noopener" aria-label="${esc(x.n)} 전화">📞<small>전화</small></a>`:""}<a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener" aria-label="${esc(x.n)} 지도">🗺️<small>지도</small></a></div></div>`}).join("")+`</div>`+
+    return `<div class="hc"><div class="hm"><h3>${i+1}. ${esc(x.n)}</h3><div class="d"><b>${dist(x.km)}</b> · ${sub}<br><span class="st ${x.s.c}" style="white-space:nowrap">${ph?x.s.l.replace("진료","영업"):x.s.l} · ${esc(end)}까지</span></div></div><div class="bt">${tel?`<a class="tel" href="tel:${tel}" target="_blank" rel="noopener" aria-label="${esc(x.n)} 전화">📞<small>전화</small></a>`:""}<a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener" aria-label="${esc(x.n)} 지도">🗺️<small>지도</small></a>${favBtn(x.n,x.a,x.t,ph?"약국":x.k)}</div></div>`}).join("")+`</div>`+
     (list.length>oN&&oN<30?`<button type="button" class="more" id="omore">더 보기</button>`:"")+
     `<p class="hint">신고된 운영시간 기준이라 공휴일·임시 휴무는 다를 수 있어요. 가기 전에 전화로 확인하세요.</p>`;
 }
@@ -857,7 +886,7 @@ async function hosp(){
     const q=encodeURIComponent(x.n+" "+x.a.split(" ").slice(0,2).join(" "));
     const st=x.s?`<span class="st ${x.s.c}" style="white-space:nowrap">${x.s.l}${x.s.o&&x.s.txt?" ~"+esc(x.s.txt.slice(-5)):""}</span>`:"";
     const sub=x.d.length?esc(x.d.slice(0,2).join("·"))+(x.d.length>2?" 외":""):esc(x.k);
-    return `<div class="hc"><div class="hm"><h3>${i+1}. ${esc(x.n)}</h3><div class="d"><b>${dist(x.km)}</b> · ${sub}${st?"<br>"+st:""}</div></div><div class="bt">${tel?`<a class="tel" href="tel:${tel}" target="_blank" rel="noopener" aria-label="${esc(x.n)} 전화">📞<small>전화</small></a>`:""}<a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener" aria-label="${esc(x.n)} 지도">🗺️<small>지도</small></a></div></div>`}).join("")+`</div>`+
+    return `<div class="hc"><div class="hm"><h3>${i+1}. ${esc(x.n)}</h3><div class="d"><b>${dist(x.km)}</b> · ${sub}${st?"<br>"+st:""}</div></div><div class="bt">${tel?`<a class="tel" href="tel:${tel}" target="_blank" rel="noopener" aria-label="${esc(x.n)} 전화">📞<small>전화</small></a>`:""}<a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener" aria-label="${esc(x.n)} 지도">🗺️<small>지도</small></a>${favBtn(x.n,x.a,x.t,x.k)}</div></div>`}).join("")+`</div>`+
     (list.length>hN&&hN<50?`<button type="button" class="more" id="hmore">더 보기</button>`:"")+
     `<p class="hint">거리순이며 추천·광고가 아니에요. 진료시간은 바뀔 수 있으니 가기 전에 전화로 확인하세요. 자료: 건강보험심사평가원 ${esc(HINFO.updated||"")}</p>`;
 }
