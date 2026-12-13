@@ -297,7 +297,7 @@ header .brand h1{font-size:28px;line-height:1.1}
 header .hero p.sub1{margin:2px 0 0;font-size:16px;font-weight:700;color:#0a4d30}
 header .hero p.svc{display:block;margin:8px 0 0;font-size:13px;padding:4px 8px}
 .hsearch{margin-top:10px}.hsearch input{font-size:17px;background:#fff;border-color:#e2d5b6;color:#14202a}
-.homeshare button{width:100%;margin-top:8px}.homeshare #share{margin-top:0}
+.homeshare button{width:100%;margin-top:8px}.homeshare #share{border:2.5px solid var(--main)!important}.homeshare #share{margin-top:0}
 .locnote{font-size:14px;line-height:1.55;color:var(--mute);background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0 0}.locnote a,.notice a{color:var(--main);font-weight:700}
 .bnav{padding-top:66px}.bnav button{min-height:54px}
 .sos{left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));justify-content:center;min-height:52px;border:0;border-radius:14px;box-shadow:none;font-size:20px}
@@ -308,13 +308,12 @@ body{background:light-dark(#fbf4e4,#10160f)}
 #howbox .hb2{background:var(--card);color:var(--ink);border-radius:20px;padding:20px;max-width:420px;width:100%;box-shadow:0 12px 30px rgb(0 0 0/.3)}
 #howbox .ht{display:block;font-size:22px;color:var(--main);margin-bottom:6px}#howbox ol{margin:8px 0;padding-left:24px;font-size:19px;line-height:1.6}#howbox li{margin:6px 0}
 #howbox .hn{font-size:15px;color:var(--mute);margin:8px 0 12px}#howbox button{width:100%;min-height:54px;font-size:19px}
-.promo video{display:block;width:min(100%,300px);height:auto;aspect-ratio:9/16;margin:8px auto 0;border-radius:16px;background:#000;box-shadow:0 4px 0 var(--ledge),0 10px 20px var(--sh)}
+.promo video{display:block;width:min(100%,220px);height:auto;aspect-ratio:1/2;margin:8px auto 0;border-radius:16px;background:#000;box-shadow:0 4px 0 var(--ledge),0 10px 20px var(--sh)}
 </style>
 </head>
 <body>
 <div id="frame" style="display:none;background:#fff4d6;color:#4a3500;padding:12px max(5vw,16px);font-size:15px">지금은 Claude 화면 안이라서 <b>전화·내 위치·앱 열기</b>가 막힐 수 있어요. 휴대폰 인터넷(크롬·삼성인터넷)에서 이 앱 주소로 열면 모두 작동해요.</div>
 <header>
- <div id="adtop"></div>
  <div class="hero"><div class="txt">
   <div class="brand"><span class="pin"><img src="icons/logo-mark.png" alt="골목병원 로고" width="40" height="40"></span><h1>골목병원</h1></div>
   <p class="sub1">지금 문 연 병원·약국 찾기</p>
@@ -393,14 +392,14 @@ body{background:light-dark(#fbf4e4,#10160f)}
   <section class="box promo">
     <h2 style="margin-top:0">🎬 골목병원 소개 영상</h2>
     <p class="hint" style="margin-top:0">15초 · 누르면 재생돼요 (자동 재생 안 해요)</p>
-    <video controls playsinline preload="none" poster="media/promo-poster.jpg" width="540" height="960"><source src="media/promo.mp4" type="video/mp4">이 휴대폰에서는 영상을 볼 수 없어요.</video>
+    <video controls playsinline preload="none" poster="media/promo-poster.jpg" width="540" height="1080"><source src="media/promo.mp4" type="video/mp4">이 휴대폰에서는 영상을 볼 수 없어요.</video>
   </section>
   <section class="box homeshare">
     <button type="button" id="share" style="background:light-dark(#fff,#0f1416);color:var(--main)">📤 이 앱 공유하기 (카톡·문자)</button>
     <button type="button" id="install" style="margin-top:8px;display:none;background:#ffe27a;color:#14202a">📲 휴대폰에 앱으로 설치하기</button>
     <p id="installmsg" style="font-size:14px;margin:6px 0 0"></p>
     <p id="sharemsg" style="font-size:14px;margin:6px 0 0"></p>
-    <p class="locnote">🔒 내 위치는 허용하실 때만, 가까운 병원·약국·응급실을 찾는 데 써요. 위치는 휴대폰 안에서만 계산하고 서버에 보내거나 저장하지 않아요. 회원가입도 없어요. 단, 구글·네이버 지도 버튼을 누르면 그 지도 서비스에 내 위치가 전달되고, 동네 이름으로 찾으면 그 이름이 오픈스트리트맵 검색으로 보내져요. 카카오T 택시 버튼은 앱만 열고 위치는 보내지 않아요. <a href="privacy.html">개인정보처리방침 보기</a></p>
+    <p class="locnote">🔒 내 위치는 허용하실 때만, 가까운 병원·약국·응급실을 찾는 데 써요. 위치는 휴대폰 안에서만 계산하고 서버에 보내거나 저장하지 않아요. 회원가입도 없어요. 단, 구글·네이버 지도 버튼을 누르면 그 지도 서비스에 내 위치가 전달되고, 동네 이름으로 찾을 때 앱 안 동네 목록에 없는 이름이면 그 이름이 오픈스트리트맵 검색으로 보내져요. 카카오T 택시 버튼은 앱만 열고 위치는 보내지 않아요. <a href="privacy.html">개인정보처리방침 보기</a></p>
   </section>
   <div class="adslot"></div>
  </div>
@@ -429,7 +428,7 @@ body{background:light-dark(#fbf4e4,#10160f)}
       <button type="button" id="gps">📍 내 위치로 찾기</button>
     </div>
     <p class="hint" id="gpsmsg">내 위치나 동네 이름으로 가까운 병원을 찾아요.</p>
-    <p class="locnote">🔒 내 위치는 허용하실 때만, 가까운 병원·약국·응급실을 찾는 데 써요. 위치는 휴대폰 안에서만 계산하고 서버에 보내거나 저장하지 않아요. 회원가입도 없어요. 단, 구글·네이버 지도 버튼을 누르면 그 지도 서비스에 내 위치가 전달되고, 동네 이름으로 찾으면 그 이름이 오픈스트리트맵 검색으로 보내져요. 카카오T 택시 버튼은 앱만 열고 위치는 보내지 않아요. <a href="privacy.html">개인정보처리방침 보기</a></p>
+    <p class="locnote">🔒 내 위치는 허용하실 때만, 가까운 병원·약국·응급실을 찾는 데 써요. 위치는 휴대폰 안에서만 계산하고 서버에 보내거나 저장하지 않아요. 회원가입도 없어요. 단, 구글·네이버 지도 버튼을 누르면 그 지도 서비스에 내 위치가 전달되고, 동네 이름으로 찾을 때 앱 안 동네 목록에 없는 이름이면 그 이름이 오픈스트리트맵 검색으로 보내져요. 카카오T 택시 버튼은 앱만 열고 위치는 보내지 않아요. <a href="privacy.html">개인정보처리방침 보기</a></p>
     <div class="row" style="margin-top:10px">
       <input id="area" type="search" enterkeyhint="search" placeholder="또는 동네 이름 예) 수원 영통동" autocomplete="off" aria-label="동네 이름">
       <button type="button" id="areago" style="width:auto;flex:none;padding:0 20px">확인</button>
@@ -728,7 +727,7 @@ function ads(){
   const em=Array.isArray(C.email)?C.email.join("\u0040"):(C.email||"");
   if(/^[^@\s]+@[^@\s]+$/.test(em))ct.push(`<a href="mailto:${esc(em)}?subject=${encodeURIComponent("골목병원 광고 문의")}&body=${encodeURIComponent("병원 이름:\n연락처:\n원하는 광고 자리(위/아래):\n광고 기간:\n문의 내용:\n")}">✉️ ${esc(em)}</a>`);
   if(/^https:\/\//.test(C.kakao||""))ct.push(`<a href="${esc(C.kakao)}" target="_blank" rel="noopener">카카오톡</a>`);
-  if(ct.length){$("#adask").innerHTML=`<b>🏥 병원 광고 문의 환영합니다</b><small>이 앱에 우리 병원을 알리고 싶으시면 편하게 연락 주세요.<br>월 정액 광고만 받아요.</small><div class="awl">${ct.join("")}</div>`;$("#adask").style.display="block";$("#adtop").innerHTML=`<span>🏥 병원 광고 문의 환영합니다</span>${ct.join("")}`;$("#adtop").style.display="flex"}
+  if(ct.length){$("#adask").innerHTML=`<b>🏥 병원 광고 문의 환영합니다</b><small>이 앱에 우리 병원을 알리고 싶으시면 편하게 연락 주세요.<br>월 정액 광고만 받아요.</small><div class="awl">${ct.join("")}</div>`;$("#adask").style.display="block"}
   const load=src=>{const t=document.createElement("script");t.async=true;t.src=src;t.charset="utf-8";if(src.includes("googlesyndication"))t.crossOrigin="anonymous";document.body.appendChild(t);return t};
   if(kakao)load("https://t1.kakaocdn.net/kas/static/ba.min.js");
   if(google){load("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+A.adsense.client);
