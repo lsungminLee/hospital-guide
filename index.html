@@ -297,7 +297,7 @@ header .brand h1{font-size:28px;line-height:1.1}
 header .hero p.sub1{margin:2px 0 0;font-size:16px;font-weight:700;color:#0a4d30}
 header .hero p.svc{display:block;margin:8px 0 0;font-size:13px;padding:4px 8px}
 .hsearch{margin-top:10px}.hsearch input{font-size:17px;background:#fff;border-color:#e2d5b6;color:#14202a}
-.homeshare button{width:100%;margin-top:8px}.homeshare #share{border:2.5px solid var(--main)!important}.homeshare #share{margin-top:0}
+.homeshare button{width:100%;margin-top:8px}.homeshare #share{border:2.5px solid var(--main)!important;box-shadow:none!important}.homeshare #share{margin-top:0}
 .locnote{font-size:14px;line-height:1.55;color:var(--mute);background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0 0}.locnote a,.notice a{color:var(--main);font-weight:700}
 .bnav{padding-top:66px}.bnav button{min-height:54px}
 .sos{left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));justify-content:center;min-height:52px;border:0;border-radius:14px;box-shadow:none;font-size:20px}
@@ -308,7 +308,9 @@ body{background:light-dark(#fbf4e4,#10160f)}
 #howbox .hb2{background:var(--card);color:var(--ink);border-radius:20px;padding:20px;max-width:420px;width:100%;box-shadow:0 12px 30px rgb(0 0 0/.3)}
 #howbox .ht{display:block;font-size:22px;color:var(--main);margin-bottom:6px}#howbox ol{margin:8px 0;padding-left:24px;font-size:19px;line-height:1.6}#howbox li{margin:6px 0}
 #howbox .hn{font-size:15px;color:var(--mute);margin:8px 0 12px}#howbox button{width:100%;min-height:54px;font-size:19px}
-.promo video{display:block;width:min(100%,220px);height:auto;aspect-ratio:1/2;margin:8px auto 0;border-radius:16px;background:#000;box-shadow:0 4px 0 var(--ledge),0 10px 20px var(--sh)}
+.promo{display:flex;align-items:center;gap:14px}.vthumb{position:relative;flex:none;width:96px;min-height:0;padding:0;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 3px 0 var(--ledge)}.vthumb img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}.vplay{position:absolute;inset:0;margin:auto;width:42px;height:42px;border-radius:50%;background:rgb(0 0 0/.55);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;padding-left:3px}
+#vbox{position:fixed;inset:0;z-index:2147483000;background:rgb(0 0 0/.88);display:flex;align-items:center;justify-content:center;padding:16px 16px 80px}#vbox[hidden]{display:none!important}.vwrap{position:relative;width:min(100%,380px,calc((100vh - 130px)*9/16))}#vid{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:16px;background:#000}#vclose{position:absolute;left:50%;transform:translateX(-50%);bottom:-62px;width:auto;min-height:48px;padding:0 22px;background:#fff;color:#14202a;border-radius:24px;box-shadow:none}
+.locnote a[href="privacy.html"],.notice a[href="privacy.html"]{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -390,9 +392,8 @@ body{background:light-dark(#fbf4e4,#10160f)}
     </div>
   </section>
   <section class="box promo">
-    <h2 style="margin-top:0">🎬 골목병원 소개 영상</h2>
-    <p class="hint" style="margin-top:0">15초 · 누르면 재생돼요 (자동 재생 안 해요)</p>
-    <video controls playsinline preload="none" poster="media/promo-poster.jpg" width="540" height="1080"><source src="media/promo.mp4" type="video/mp4">이 휴대폰에서는 영상을 볼 수 없어요.</video>
+    <button type="button" id="vopen" class="vthumb" aria-label="골목병원 소개 영상 보기"><img src="media/promo-poster.jpg" alt="" width="540" height="960" loading="lazy"><span class="vplay">▶</span></button>
+    <div><h2 style="margin:0 0 4px">🎬 골목병원 소개 영상</h2><p class="hint" style="margin:0">15초 · 누르면 크게 재생돼요<br>(자동 재생 안 해요)</p></div>
   </section>
   <section class="box homeshare">
     <button type="button" id="share" style="background:light-dark(#fff,#0f1416);color:var(--main)">📤 이 앱 공유하기 (카톡·문자)</button>
@@ -545,6 +546,7 @@ document.querySelector('.bnav [data-nav="home"]').addEventListener("click",()=>{
 route();
 }
 </script>
+<div id="vbox" hidden><div class="vwrap"><video id="vid" playsinline preload="none" poster="media/promo-poster.jpg" width="540" height="960"><source src="media/promo.mp4" type="video/mp4">이 휴대폰에서는 영상을 볼 수 없어요.</video><button type="button" id="vclose" aria-label="영상 닫기">✕ 닫기</button></div></div>
 <script src="partners.js"></script>
 <script src="ads.js"></script>
 <script>
@@ -1075,6 +1077,13 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b
 }
 $("#dest").addEventListener("change",aff);
 }
+(()=>{const box=document.querySelector("#vbox"),v=document.querySelector("#vid");if(!box)return;
+const close=()=>{v.pause();try{v.currentTime=0}catch(e){}box.hidden=true;document.body.style.overflow=""};
+document.querySelector("#vopen").addEventListener("click",()=>{box.hidden=false;document.body.style.overflow="hidden";v.play().catch(()=>{})});
+v.addEventListener("click",()=>{v.paused?v.play().catch(()=>{}):v.pause()});
+document.querySelector("#vclose").addEventListener("click",close);box.addEventListener("click",e=>{if(e.target===box)close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden)close()});
+window.addEventListener("hashchange",()=>{if(!box.hidden)close()})})();
 </script>
 <!-- 방문자 수 세기(GoatCounter, 무료·쿠키 없음). 코드 이름을 바꾸려면 아래 hospitalguide 부분만 고치면 됨 -->
 <script data-goatcounter="https://hospitalguide.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
