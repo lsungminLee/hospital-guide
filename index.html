@@ -3,15 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>병원가이드</title>
+<title>골목병원 · 지금 문 연 병원·약국 찾기</title>
+<meta name="description" content="골목병원은 병원 안내 서비스예요. 증상으로 진료과를 알려 주고, 지금 문 연 근처 병원·약국과 응급실, 택시·119까지 연결해요. (옛 이름 병원가이드)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="골목병원">
+<meta property="og:title" content="골목병원 · 지금 문 연 병원·약국 찾기">
+<meta property="og:description" content="증상으로 진료과를 알려 주고, 지금 문 연 근처 병원·약국과 응급실을 찾아 주는 무료 병원 안내 서비스예요.">
+<meta property="og:url" content="https://lsungminlee.github.io/hospital-guide/">
+<meta property="og:image" content="https://lsungminlee.github.io/hospital-guide/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="가까운 응급실의 빈 병상 수(응급실·입원실·중환자실)를 공공데이터로 보여줍니다. 네이버 예약 버튼이 있는 병원을 찾아 예약하러 가는 버튼도 있습니다. 안내원 그림과 병원 이용 순서 그림(접수·대기·진료·수납)이 들어 있습니다. 증상이나 병명을 입력하면 가 볼 만한 진료과를 안내하고, 내 위치나 동네를 기준으로 지도 앱에서 별점·후기 좋은 근처 병원을 고르고, 119 전화와 가까운 응급실 찾기 버튼도 있고, 공유 버튼으로 가족에게 보낼 수도 있고, 택시나 교통약자 콜택시로 병원까지 가는 길도 안내하는 해 주는 모바일용 웹앱입니다. 자주 찾는 증상 버튼, 응급 신호 경고, 최근 검색 기록이 있습니다. 병원 찾기 앱, 진료과 안내, 증상 검색 도구와 비슷합니다.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b5c78">
-<link rel="icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#0a6b43">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="병원가이드">
+<meta name="apple-mobile-web-app-title" content="골목병원">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -206,6 +216,72 @@ header h1,header .hero p,header .hero button{word-break:keep-all}@media(max-widt
 .cer .bt{display:flex;gap:6px;margin-top:8px}.cer .bt a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid var(--warn);color:var(--warn);background:var(--card)}.cer .bt a.tel{background:var(--warn);color:#fff}
 .cbm .bb .cerloc{width:100%;margin-top:10px;background:var(--warn);color:#fff;min-height:54px;font-size:18px}
 @media(prefers-reduced-motion:no-preference){.cbm{animation:up .25s ease-out}}
+header .brand{display:flex;align-items:center;gap:10px}header .brand img{flex:none;border-radius:12px;box-shadow:0 2px 6px rgb(0 0 0/.25)}header .brand h1{font-size:30px;line-height:1.1}header .brand .sub{display:block;font-size:15px;font-weight:600;margin-top:2px;text-shadow:0 2px 6px rgb(0 0 0/.45)}
+header .hero p.svc{font-size:13px;margin:8px 0 0;background:rgb(255 255 255/.16);border-radius:8px;padding:4px 8px;display:inline-block}header .hero p.svc small{font-size:12px;opacity:.85}
+header .hero p.ask{font-size:clamp(24px,5vw,34px);font-weight:700;margin:10px 0 0;line-height:1.15}
+</style>
+<style id="soft3d">
+/* 골목병원 부드러운 입체감(soft 3D): CSS만 사용, 화면이 기울거나 움직이는 효과 없음 */
+:root{--main:light-dark(#0a6b43,#6fd3a0);--soft:light-dark(#f4ecd8,#1b2a20);--line:light-dark(#e6dcc4,#2c3d31);--bg:light-dark(#fffdf7,#10160f);--card:light-dark(#ffffff,#16201a);--coral:#e8795a;--ledge:light-dark(#e2d5b6,#070d09);--sh:rgb(70 50 10/.12)}
+body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M18 12v12M12 18h12M54 48v12M48 54h12' stroke='%230a6b43' stroke-width='3' stroke-linecap='round' opacity='.07'/%3E%3C/svg%3E"),light-dark(#fbf4e4,#10160f)}
+/* 머리: 크림색 골목 겹겹이 + 떠 있는 로고 핀 (높이는 줄임, 시안 기준) */
+header{color:#0a4d30;background:linear-gradient(180deg,#f7eedb 0%,#f1e4c6 100%);padding-bottom:78px}
+main{margin-top:-44px}
+header .guide{width:clamp(72px,18vw,120px)}
+header #adtop a{color:#0a6b43;background:#fff;box-shadow:0 2px 0 #e2d5b6}
+header .hero .txt{padding:12px 14px}header .brand .sub{white-space:nowrap;font-size:15.5px}
+header .hero p.ask{font-size:26px;margin-top:8px}header .hero p.ask+p{font-size:15.5px;margin-top:4px;line-height:1.5}
+header .hero .txt{background:rgb(255 251 240/.72);box-shadow:none;backdrop-filter:blur(2px)}
+header h1,header .hero p,header .brand .sub{color:#0a4d30;text-shadow:0 1px 0 rgb(255 255 255/.8)}
+header .brand h1{font-size:34px;color:#0a6b43;text-shadow:0 2px 0 #fff,0 5px 8px rgb(70 50 10/.2)}
+header #adtop{background:rgb(255 251 240/.85);color:#0a4d30}
+header .brand .pin{position:relative;flex:none;display:block;padding-bottom:10px}
+header .brand .pin img{display:block;border-radius:14px;transform:translateY(-4px);box-shadow:0 10px 14px rgb(70 50 10/.28)}
+header .brand .pin::after{content:'';position:absolute;left:10px;right:10px;bottom:0;height:7px;border-radius:50%;background:rgb(70 50 10/.35);filter:blur(3px)}
+header .hero p.svc{background:rgb(10 107 67/.1);color:#0a4d30}
+header .hero button{box-shadow:inset 0 2px 0 rgb(255 255 255/.8),0 4px 0 #e2d5b6,0 8px 14px rgb(70 50 10/.14)}
+header .hero button{line-height:1.3;padding:8px 10px}
+/* 카드: 그림자와 층으로 도톰하게 */
+.box{border:1px solid var(--line);border-radius:22px;box-shadow:inset 0 1px 0 rgb(255 255 255/.8),0 6px 0 var(--ledge),0 16px 28px var(--sh)}
+.tile{border:1px solid var(--line);background:linear-gradient(180deg,var(--card),light-dark(#fdf7ea,#141d17));box-shadow:inset 0 1px 0 rgb(255 255 255/.9),0 6px 0 var(--ledge),0 14px 24px var(--sh);transition:transform .08s,box-shadow .08s}
+.tile:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgb(255 255 255/.9),0 2px 0 var(--ledge),0 4px 10px var(--sh)}
+.tile::before,.box[data-ico]::before{box-shadow:inset 0 -4px 0 rgb(0 0 0/.16),inset 0 3px 0 rgb(255 255 255/.28),0 6px 12px color-mix(in srgb,var(--ic) 35%,transparent)}
+.box[data-ico=search],.tile[data-ico=search]{--ic:#0a8a55}.tile[data-ico=open]{--ic:#e8795a}.box[data-ico=flow],.tile[data-ico=flow]{--ic:#b9814a}
+/* 큰 버튼: 눌렀을 때 쏙 들어가는 느낌 */
+button{box-shadow:inset 0 2px 0 rgb(255 255 255/.18),0 4px 0 light-dark(#064a2e,#0a120c);transition:transform .06s,box-shadow .06s}
+button:active{transform:translateY(3px);box-shadow:inset 0 2px 5px rgb(0 0 0/.25),0 1px 0 light-dark(#064a2e,#0a120c)}
+form button[type=submit]{background:linear-gradient(180deg,#f08a6c,#e0684a);color:#fff;box-shadow:inset 0 2px 0 rgb(255 255 255/.3),0 4px 0 #b9503a}
+form button[type=submit]:active{box-shadow:inset 0 2px 5px rgb(0 0 0/.25),0 1px 0 #b9503a}
+/* 증상 버튼: 둥글고 도톰하게 */
+.chips button{border-radius:999px;min-height:50px;padding:0 18px;font-size:17px;color:var(--ink);border:1px solid var(--line);background:linear-gradient(180deg,light-dark(#fffaf0,#22352a),light-dark(#f1e5c8,#1a2a20));box-shadow:inset 0 2px 0 rgb(255 255 255/.85),0 4px 0 var(--ledge),0 7px 12px var(--sh)}
+.chips button:active{transform:translateY(3px);box-shadow:inset 0 3px 6px rgb(70 50 10/.28),0 1px 0 var(--ledge)}
+.hf button{box-shadow:0 3px 0 var(--ledge)}.hf button:active{box-shadow:0 1px 0 var(--ledge)}
+/* 응급·119 버튼은 입체 효과 없이 선명하게 */
+.erbtn,.cerloc,.cbm .bb .alarm,.cbg button.r{box-shadow:none}.erbtn:active,.cerloc:active{transform:none;box-shadow:none}
+.sos{font-size:21px;min-height:62px;padding:0 24px;border:3px solid #fff;box-shadow:0 0 0 2px var(--warn)}
+/* 초록 머리띠(기능 화면·상담 도우미) */
+#topbar,.cbh{background:linear-gradient(180deg,#07502f,#0a6b43)}
+#cb{background:light-dark(#fbf4e4,#10160f)}
+.cbopen{background:linear-gradient(135deg,#12885a,#07502f);box-shadow:inset 0 2px 0 rgb(255 255 255/.18),0 5px 0 #053a22,0 12px 20px rgb(7 80 47/.25)}
+.cbopen:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgb(255 255 255/.18),0 1px 0 #053a22}
+.cbg button{border-color:var(--line);box-shadow:0 3px 0 var(--ledge)}.cbg button:active{box-shadow:0 1px 0 var(--ledge)}
+.hs{border-color:var(--line);box-shadow:0 6px 0 var(--ledge),0 14px 26px var(--sh)}.hs-tag{color:#0a6b43}
+/* 응급실 빈 병상: 입체 막대 게이지 */
+.gg{display:block;height:10px;border-radius:6px;margin-top:4px;background:light-dark(#efe4cc,#26332a);box-shadow:inset 0 2px 3px rgb(0 0 0/.2);overflow:hidden}
+.gg>i{display:block;height:100%;border-radius:6px;background:linear-gradient(180deg,#6fe0a6,#12905a);box-shadow:inset 0 2px 0 rgb(255 255 255/.5),inset 0 -2px 0 rgb(0 0 0/.15)}
+.gg.lo>i{background:linear-gradient(180deg,#ffb29a,#e8795a)}.gg.z>i{background:linear-gradient(180deg,#ff8f7a,#d93a3a)}
+.ers .cnt{min-width:76px}.ers a{box-shadow:0 3px 0 light-dark(#f0c9c2,#2a1513)}
+.bd div{box-shadow:inset 0 1px 0 rgb(255 255 255/.7),0 3px 0 var(--ledge)}
+.erl .er,.hc{box-shadow:0 3px 0 var(--ledge)}
+.ermini .mh{flex-wrap:wrap;white-space:normal}.ermini .mh small{margin-left:auto}
+/* 아래 메뉴(홈·주변·증상 찾기) — 119 버튼은 그 위에 따로 크게 */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:light-dark(#fbf4e4,#141d17);border-top:1px solid var(--line);box-shadow:0 -6px 18px var(--sh)}
+.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;padding:4px;border-radius:16px;background:transparent;color:light-dark(#7a6a52,#a9b8ad);font-size:15px;font-weight:700;box-shadow:none}
+.bnav button svg{width:28px;height:28px;fill:currentColor}
+.bnav button.on{color:var(--main);background:linear-gradient(180deg,light-dark(#fffaf0,#22352a),light-dark(#f1e5c8,#1a2a20));box-shadow:inset 0 2px 0 rgb(255 255 255/.85),0 3px 0 var(--ledge)}
+.bnav button:active{transform:translateY(2px);box-shadow:inset 0 2px 5px rgb(70 50 10/.2)}
+.sos{bottom:calc(84px + env(safe-area-inset-bottom))}
+main{padding-bottom:170px}
 </style>
 </head>
 <body>
@@ -213,7 +289,9 @@ header h1,header .hero p,header .hero button{word-break:keep-all}@media(max-widt
 <header>
  <div id="adtop"></div>
  <div class="hero"><div class="txt">
-  <h1>어디가 아프세요?</h1>
+  <div class="brand"><span class="pin"><img src="icons/logo-mark.png" alt="골목병원 로고" width="52" height="52"></span><div><h1>골목병원</h1><span class="sub">지금 문 연 <span style="white-space:nowrap">병원·약국</span> 찾기</span></div></div>
+  <p class="svc">ℹ️ 진료하는 병원이 아닌 <b>병원 안내 서비스</b>예요<br><small>옛 이름: 병원가이드</small></p>
+  <p class="ask">어디가 아프세요?</p>
   <p>증상이나 병명을 쓰면 가 볼 진료과와 동네 병원을 알려드려요.</p>
   <button type="button" id="share" style="margin-top:14px;background:light-dark(#fff,#0f1416);color:var(--main)">📤 이 앱 공유하기 (카톡·문자)</button>
   <button type="button" id="install" style="margin-top:8px;display:none;background:#ffe27a;color:#14202a">📲 휴대폰에 앱으로 설치하기</button>
@@ -238,14 +316,16 @@ header h1,header .hero p,header .hero button{word-break:keep-all}@media(max-widt
 </svg>
  </div>
 <svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<circle cx="330" cy="58" r="30" fill="#ffd66b" opacity=".9"/><circle cx="330" cy="58" r="46" fill="#ffd66b" opacity=".18"/>
-<g fill="#fff" opacity=".35"><ellipse cx="300" cy="130" rx="28" ry="10"/><ellipse cx="318" cy="122" rx="16" ry="11"/></g>
-<path d="M0 250q80-40 160-10t140-10 100 0V300H0z" fill="#3fa6c2" opacity=".55"/>
-<g transform="translate(36 176)"><rect width="76" height="84" rx="4" fill="#e8f6fb"/><rect x="24" y="-22" width="28" height="22" rx="3" fill="#e8f6fb"/><path d="M38 -17v12M32 -11h12" stroke="#d93a3a" stroke-width="5" stroke-linecap="round"/>
-<g fill="#7cc6dc"><rect x="10" y="12" width="14" height="12" rx="2"/><rect x="31" y="12" width="14" height="12" rx="2"/><rect x="52" y="12" width="14" height="12" rx="2"/><rect x="10" y="34" width="14" height="12" rx="2"/><rect x="31" y="34" width="14" height="12" rx="2"/><rect x="52" y="34" width="14" height="12" rx="2"/></g><rect x="28" y="58" width="20" height="26" rx="3" fill="#0b5c78"/></g>
-<g transform="translate(130 210)"><rect width="40" height="50" rx="3" fill="#bfe4ef"/><g fill="#7cc6dc"><rect x="8" y="10" width="9" height="9"/><rect x="23" y="10" width="9" height="9"/><rect x="8" y="26" width="9" height="9"/><rect x="23" y="26" width="9" height="9"/></g></g>
-<g fill="#2e9e6a"><circle cx="20" cy="236" r="16"/><circle cx="190" cy="232" r="14"/><circle cx="206" cy="240" r="11"/></g>
-<path d="M0 262q100-26 200-6t200-6V300H0z" style="fill:light-dark(#e4f3f9,#0f1a1e)"/>
+<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#6b5428" flood-opacity=".28"/></filter></defs>
+<path d="M0 120q60-40 120-10t130-20 150 10V300H0z" fill="#efe2c4"/>
+<path d="M0 160q70-46 150-14t140-12 110 4V300H0z" fill="#9fcb9a" opacity=".55" filter="url(#sh)"/>
+<path d="M0 196q90-30 190-6t210-10V300H0z" fill="#f3e7cc" filter="url(#sh)"/>
+<g filter="url(#sh)">
+<g transform="translate(8 204)"><path d="M-8 8l42-24 42 24z" fill="#8a6a4a"/><rect y="8" width="68" height="60" rx="4" fill="#f8eedb"/><rect x="10" y="20" width="16" height="14" rx="3" fill="#ffcf73"/><rect x="42" y="20" width="16" height="14" rx="3" fill="#ffcf73"/><rect x="26" y="42" width="16" height="26" rx="3" fill="#b9814a"/></g>
+<g transform="translate(300 208)"><path d="M-8 8l42-24 42 24z" fill="#e8795a"/><rect y="8" width="68" height="60" rx="4" fill="#f8eedb"/><rect x="10" y="20" width="16" height="14" rx="3" fill="#ffcf73"/><rect x="42" y="20" width="16" height="14" rx="3" fill="#ffcf73"/><rect x="26" y="42" width="16" height="26" rx="3" fill="#0a6b43"/></g>
+</g>
+<g fill="#5fa86f" filter="url(#sh)"><circle cx="92" cy="262" r="16"/><circle cx="112" cy="268" r="12"/><circle cx="282" cy="262" r="15"/><circle cx="388" cy="258" r="14"/></g>
+<path d="M0 272q100-20 200-6t200-6V300H0z" style="fill:light-dark(#fbf4e4,#10160f)"/>
 </svg>
 </header>
 <div id="cb" role="dialog" aria-modal="true" aria-labelledby="cbtitle">
@@ -256,6 +336,11 @@ header h1,header .hero p,header .hero button{word-break:keep-all}@media(max-widt
 </div>
 <div id="topbar"><button type="button" id="tbk" aria-label="처음 화면으로">← 처음</button><b id="tbt"></b></div>
 <a class="sos" href="tel:119" target="_blank" rel="noopener" aria-label="119에 전화하기">🚑 119 전화</a>
+<nav class="bnav" aria-label="아래 메뉴">
+ <button type="button" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</button>
+ <button type="button" data-go="near" data-nav="near"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.6" fill="#fffaf0"/></svg>주변</button>
+ <button type="button" data-go="find" data-nav="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>증상 찾기</button>
+</nav>
 <main>
  <div class="pg" data-pg="home">
   <section class="box">
@@ -401,6 +486,7 @@ const page=()=>{const h=location.hash.slice(1);return h==="openbox"?"open":(h in
 function route(){const p=page();if(p===now)return;now=p;
   document.querySelectorAll(".pg").forEach(e=>e.classList.toggle("on",e.dataset.pg===p));
   document.body.classList.toggle("sub",p!=="home");
+  document.querySelectorAll(".bnav [data-nav]").forEach(b=>{const on=b.dataset.nav===p||(p==="list"&&b.dataset.nav==="near");b.classList.toggle("on",on);on?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});
   document.getElementById("tbt").textContent=T[p];
   const slot=document.querySelector(`.pg[data-pg="${p}"] .adslot`);
   if(slot)slot.append(document.getElementById("ad-mid"),document.getElementById("ad-bottom"));
@@ -411,6 +497,7 @@ window.go=p=>{if(page()===p)return;
 addEventListener("hashchange",route);addEventListener("popstate",route);
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-go]");if(!b)return;ev.preventDefault();go(b.dataset.go)});
 document.getElementById("tbk").addEventListener("click",()=>go("home"));
+document.querySelector('.bnav [data-nav="home"]').addEventListener("click",()=>{if(page()==="home")return window.scrollTo(0,0);history.pushState(null,"",location.pathname+location.search);route()});
 route();
 }
 </script>
@@ -504,7 +591,7 @@ if(!standalone&&!inFrame){
   window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
   $("#install").addEventListener("click",async()=>{if(!deferred){$("#installmsg").textContent=how;return}
     deferred.prompt();const r=await deferred.userChoice;deferred=null;$("#install").style.display="none";
-    $("#installmsg").textContent=r.outcome==="accepted"?"설치했어요. 홈 화면의 '병원가이드' 아이콘으로 여세요.":"나중에 다시 눌러 설치할 수 있어요."});
+    $("#installmsg").textContent=r.outcome==="accepted"?"설치했어요. 홈 화면의 '골목병원' 아이콘으로 여세요.":"나중에 다시 눌러 설치할 수 있어요."});
   window.addEventListener("appinstalled",()=>{$("#install").style.display="none"});
   if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 }
@@ -574,7 +661,7 @@ function ads(){
   const C=A.contact||{},ct=[];
   if(/[0-9]/.test(C.tel||""))ct.push(`<a href="tel:${esc(C.tel.replace(/[^0-9]/g,""))}">📞 ${esc(C.tel)}</a>`);
   const em=Array.isArray(C.email)?C.email.join("\u0040"):(C.email||"");
-  if(/^[^@\s]+@[^@\s]+$/.test(em))ct.push(`<a href="mailto:${esc(em)}?subject=${encodeURIComponent("병원가이드 광고 문의")}&body=${encodeURIComponent("병원 이름:\n연락처:\n원하는 광고 자리(위/아래):\n광고 기간:\n문의 내용:\n")}">✉️ ${esc(em)}</a>`);
+  if(/^[^@\s]+@[^@\s]+$/.test(em))ct.push(`<a href="mailto:${esc(em)}?subject=${encodeURIComponent("골목병원 광고 문의")}&body=${encodeURIComponent("병원 이름:\n연락처:\n원하는 광고 자리(위/아래):\n광고 기간:\n문의 내용:\n")}">✉️ ${esc(em)}</a>`);
   if(/^https:\/\//.test(C.kakao||""))ct.push(`<a href="${esc(C.kakao)}" target="_blank" rel="noopener">카카오톡</a>`);
   if(ct.length){$("#adask").innerHTML=`<b>🏥 병원 광고 문의 환영합니다</b><small>이 앱에 우리 병원을 알리고 싶으시면 편하게 연락 주세요.<br>월 정액 광고만 받아요.</small><div class="awl">${ct.join("")}</div>`;$("#adask").style.display="block";$("#adtop").innerHTML=`<span>🏥 병원 광고 문의 환영합니다</span>${ct.join("")}`;$("#adtop").style.display="flex"}
   const load=src=>{const t=document.createElement("script");t.async=true;t.src=src;t.charset="utf-8";if(src.includes("googlesyndication"))t.crossOrigin="anonymous";document.body.appendChild(t);return t};
@@ -599,7 +686,9 @@ function aff(){
 }
 
 let ER=null;
-function bed(v,lab){const n=v==null?"-":(v<=0?"0":String(v));return `<div class="${v!=null&&v<=0?"no":""}"><b>${n}</b>${lab}</div>`}
+// 빈 병상 막대: 전체 병상 수 자료가 없어 '여유 정도'로만 보여 줌(0 / 1~2 / 3~5 / 6~9 / 10+)
+function gg(v){if(v==null)return "";const w=v<=0?6:v<=2?28:v<=5?58:v<=9?80:100;return `<i class="gg${v<=0?" z":v<=2?" lo":""}" aria-hidden="true"><i style="width:${w}%"></i></i>`}
+function bed(v,lab){const n=v==null?"-":(v<=0?"0":String(v));return `<div class="${v!=null&&v<=0?"no":""}"><b>${n}</b>${lab}${gg(v)}</div>`}
 function km(a,b,c,d){const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))}
 function ftime(t){return t&&t.length>=12?`${+t.slice(4,6)}/${+t.slice(6,8)} ${t.slice(8,10)}:${t.slice(10,12)}`:""}
 async function erLoad(){
@@ -610,7 +699,7 @@ async function erLoad(){
     const la=+pos[0],lo=+pos[1];
     const list=ER.items.map(x=>({...x,km:km(la,lo,x.lat,x.lon)})).sort((a,b)=>a.km-b.km).slice(0,5);
     const shortN=n=>n.replace(/(의과대학|의과대학교|대학교의과대학|학교법인|의료법인|재단법인|사회복지법인)/g,"").replace(/부속/g,"");
-    const cnt=v=>v==null?`<span class="cnt na"><b>-</b>정보 없음</span>`:(v<=0?`<span class="cnt full"><b>0</b>가득 참</span>`:`<span class="cnt"><b>${v}</b>빈 자리</span>`);
+    const cnt=v=>v==null?`<span class="cnt na"><b>-</b>정보 없음</span>`:(v<=0?`<span class="cnt full"><b>0</b>가득 참${gg(v)}</span>`:`<span class="cnt"><b>${v}</b>빈 자리${gg(v)}</span>`);
     $("#erupd").textContent=String(ER.updated).slice(-5)+" 기준";
     $("#ersum").innerHTML=`<div class="ers">`+list.slice(0,2).map(x=>`<a href="${x.tel?"tel:"+esc(x.tel.replace(/[^0-9]/g,"")):"#erbox"}" target="_blank" rel="noopener"><span class="nm">${esc(shortN(x.name))}<small>${x.km.toFixed(1)}km${x.tel?" · 눌러서 전화":""}</small></span>${cnt(x.er)}</a>`).join("")+`</div>`;
     box.innerHTML=`<p class="hint" style="margin-top:0">자료 갱신: ${esc(ER.updated)} (약 20분마다)</p><div class="erl">`+list.map(x=>`<div class="er"><h3>${esc(x.name)}</h3><div class="d">${x.km.toFixed(1)}km · 병원 입력 ${esc(ftime(x.t))}</div><div class="bd">${bed(x.er,"응급실")}${bed(x.ward,"입원실")}${bed(x.icu,"중환자실")}</div>${x.tel?`<a href="tel:${esc(x.tel.replace(/[^0-9]/g,""))}" target="_blank" rel="noopener">📞 응급실 전화 ${esc(x.tel)}</a>`:""}</div>`).join("")+`</div>`;
@@ -762,7 +851,7 @@ function locate(quiet){
     if(quiet===true){m.textContent="📍 버튼을 누르거나 동네 이름을 넣고 확인을 눌러 주세요.";return}
     buzz(BZ.no);
     m.innerHTML=e&&e.code===1
-      ?"<b>위치 사용이 꺼져 있어요.</b> 휴대폰 설정 → 애플리케이션 → 병원가이드(또는 Chrome) → 권한 → 위치를 ‘앱 사용 중에만 허용’으로 바꾼 뒤 다시 눌러 주세요. 지금은 아래에 동네 이름을 넣고 <b>확인</b>을 눌러도 돼요."
+      ?"<b>위치 사용이 꺼져 있어요.</b> 휴대폰 설정 → 애플리케이션 → 골목병원(또는 Chrome) → 권한 → 위치를 ‘앱 사용 중에만 허용’으로 바꾼 뒤 다시 눌러 주세요. 지금은 아래에 동네 이름을 넣고 <b>확인</b>을 눌러도 돼요."
       :"<b>위치를 못 찾았어요.</b> 휴대폰 위치(GPS)가 켜져 있는지 확인해 주세요. 아래에 동네 이름을 넣고 <b>확인</b>을 눌러도 돼요.";
     go("near");const a=$("#area");a.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>a.focus(),400);
   };
@@ -794,7 +883,7 @@ $("#areago").addEventListener("click",()=>areaGo());
 $("#gps").addEventListener("click",locate);
 const APP="https://lsungminlee.github.io/hospital-guide/";
 $("#share").addEventListener("click",async()=>{const m=$("#sharemsg");
-  if(navigator.share){try{await navigator.share({title:"병원가이드",text:"아플 때 어느 과로 갈지 알려주고, 병원·택시·119까지 연결해 주는 앱이에요.",url:APP});return}catch(x){if(x&&x.name==="AbortError")return}}
+  if(navigator.share){try{await navigator.share({title:"골목병원",text:"골목병원(옛 병원가이드) - 아플 때 어느 과로 갈지 알려주고, 지금 문 연 병원·약국과 택시·119까지 연결해 주는 병원 안내 앱이에요.",url:APP});return}catch(x){if(x&&x.name==="AbortError")return}}
   try{await navigator.clipboard.writeText(APP);m.textContent="주소를 복사했어요. 카톡에 붙여 넣어 보내세요."}catch(x){m.textContent="주소: "+APP}});
 
 $("#copy").addEventListener("click",async()=>{const v=norm($("#dest").value),m=$("#copymsg");if(!v){m.textContent="먼저 병원 이름을 적어 주세요.";$("#dest").focus();return}
