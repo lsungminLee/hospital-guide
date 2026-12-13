@@ -274,6 +274,14 @@ form button[type=submit]:active{box-shadow:inset 0 2px 5px rgb(0 0 0/.25),0 1px 
 .bd div{box-shadow:inset 0 1px 0 rgb(255 255 255/.7),0 3px 0 var(--ledge)}
 .erl .er,.hc{box-shadow:0 3px 0 var(--ledge)}
 .ermini .mh{flex-wrap:wrap;white-space:normal}.ermini .mh small{margin-left:auto}
+/* 아래 메뉴(홈·주변·증상 찾기) — 119 버튼은 그 위에 따로 크게 */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:light-dark(#fbf4e4,#141d17);border-top:1px solid var(--line);box-shadow:0 -6px 18px var(--sh)}
+.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;padding:4px;border-radius:16px;background:transparent;color:light-dark(#7a6a52,#a9b8ad);font-size:15px;font-weight:700;box-shadow:none}
+.bnav button svg{width:28px;height:28px;fill:currentColor}
+.bnav button.on{color:var(--main);background:linear-gradient(180deg,light-dark(#fffaf0,#22352a),light-dark(#f1e5c8,#1a2a20));box-shadow:inset 0 2px 0 rgb(255 255 255/.85),0 3px 0 var(--ledge)}
+.bnav button:active{transform:translateY(2px);box-shadow:inset 0 2px 5px rgb(70 50 10/.2)}
+.sos{bottom:calc(84px + env(safe-area-inset-bottom))}
+main{padding-bottom:170px}
 </style>
 </head>
 <body>
@@ -328,6 +336,11 @@ form button[type=submit]:active{box-shadow:inset 0 2px 5px rgb(0 0 0/.25),0 1px 
 </div>
 <div id="topbar"><button type="button" id="tbk" aria-label="처음 화면으로">← 처음</button><b id="tbt"></b></div>
 <a class="sos" href="tel:119" target="_blank" rel="noopener" aria-label="119에 전화하기">🚑 119 전화</a>
+<nav class="bnav" aria-label="아래 메뉴">
+ <button type="button" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</button>
+ <button type="button" data-go="near" data-nav="near"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.6" fill="#fffaf0"/></svg>주변</button>
+ <button type="button" data-go="find" data-nav="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>증상 찾기</button>
+</nav>
 <main>
  <div class="pg" data-pg="home">
   <section class="box">
@@ -473,6 +486,7 @@ const page=()=>{const h=location.hash.slice(1);return h==="openbox"?"open":(h in
 function route(){const p=page();if(p===now)return;now=p;
   document.querySelectorAll(".pg").forEach(e=>e.classList.toggle("on",e.dataset.pg===p));
   document.body.classList.toggle("sub",p!=="home");
+  document.querySelectorAll(".bnav [data-nav]").forEach(b=>{const on=b.dataset.nav===p||(p==="list"&&b.dataset.nav==="near");b.classList.toggle("on",on);on?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});
   document.getElementById("tbt").textContent=T[p];
   const slot=document.querySelector(`.pg[data-pg="${p}"] .adslot`);
   if(slot)slot.append(document.getElementById("ad-mid"),document.getElementById("ad-bottom"));
@@ -483,6 +497,7 @@ window.go=p=>{if(page()===p)return;
 addEventListener("hashchange",route);addEventListener("popstate",route);
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-go]");if(!b)return;ev.preventDefault();go(b.dataset.go)});
 document.getElementById("tbk").addEventListener("click",()=>go("home"));
+document.querySelector('.bnav [data-nav="home"]').addEventListener("click",()=>{if(page()==="home")return window.scrollTo(0,0);history.pushState(null,"",location.pathname+location.search);route()});
 route();
 }
 </script>
