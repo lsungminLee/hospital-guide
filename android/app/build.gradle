@@ -24,15 +24,15 @@ def twaManifest = [
     applicationId: 'io.github.lsungminlee.hospitalguide',
     hostName: 'lsungminlee.github.io', // The domain being opened in the TWA.
     launchUrl: '/hospital-guide/', // The start path for the TWA. Must be relative to the domain.
-    name: '병원가이드', // The application name.
-    launcherName: '병원가이드', // The name shown on the Android Launcher.
-    themeColor: '#0B5C78', // The color used for the status bar.
-    themeColorDark: '#0B5C78', // The color used for the dark status bar.
+    name: '골목병원', // The application name.
+    launcherName: '골목병원', // The name shown on the Android Launcher.
+    themeColor: '#0A6B43', // The color used for the status bar.
+    themeColorDark: '#0A6B43', // The color used for the dark status bar.
     navigationColor: '#FFFFFF', // The color used for the navigation bar.
     navigationColorDark: '#000000', // The color used for the dark navbar.
     navigationDividerColor: '#FFFFFF', // The navbar divider color.
     navigationDividerColorDark: '#000000', // The dark navbar divider color.
-    backgroundColor: '#FFFFFF', // The color used for the splash screen background.
+    backgroundColor: '#F7E6CD', // The color used for the splash screen background.
     enableNotifications: false, // Set to true to enable notification delegation.
     // Every shortcut must include the following fields:
     // - name: String that will show up in the shortcut.
@@ -57,8 +57,8 @@ android {
         applicationId "io.github.lsungminlee.hospitalguide"
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 1
-        versionName ""
+        versionCode 2
+        versionName "1.1"
 
         // The name for the application
         resValue "string", "appName", twaManifest.name
