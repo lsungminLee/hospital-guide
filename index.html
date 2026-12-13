@@ -308,7 +308,7 @@ body{background:light-dark(#fbf4e4,#10160f)}
 #howbox .hb2{background:var(--card);color:var(--ink);border-radius:20px;padding:20px;max-width:420px;width:100%;box-shadow:0 12px 30px rgb(0 0 0/.3)}
 #howbox .ht{display:block;font-size:22px;color:var(--main);margin-bottom:6px}#howbox ol{margin:8px 0;padding-left:24px;font-size:19px;line-height:1.6}#howbox li{margin:6px 0}
 #howbox .hn{font-size:15px;color:var(--mute);margin:8px 0 12px}#howbox button{width:100%;min-height:54px;font-size:19px}
-.promo{display:flex;align-items:center;gap:14px}.vthumb{position:relative;flex:none;width:96px;min-height:0;padding:0;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 3px 0 var(--ledge)}.vthumb img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}.vplay{position:absolute;inset:0;margin:auto;width:42px;height:42px;border-radius:50%;background:rgb(0 0 0/.55);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;padding-left:3px}
+.vcard{display:flex;align-items:center;gap:12px;width:100%;min-height:0;margin:0 0 14px;padding:8px 14px 8px 8px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-align:left;font-weight:400;box-shadow:0 3px 0 var(--ledge)}.vthumb{position:relative;flex:none;width:44px;border-radius:9px;overflow:hidden;background:#000}.vthumb img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}.vtx{flex:1;display:flex;flex-direction:column;gap:2px}.vtx b{font-size:17px}.vtx small{font-size:14px;color:var(--mute)}.vgo{font-size:26px;color:var(--main);font-weight:700}.vplay{position:absolute;inset:0;margin:auto;width:24px;height:24px;border-radius:50%;background:rgb(0 0 0/.55);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;padding-left:3px}
 #vbox{position:fixed;inset:0;z-index:2147483000;background:rgb(0 0 0/.88);display:flex;align-items:center;justify-content:center;padding:16px 16px 80px}#vbox[hidden]{display:none!important}.vwrap{position:relative;width:min(100%,380px,calc((100vh - 130px)*9/16))}#vid{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:16px;background:#000}#vclose{position:absolute;left:50%;transform:translateX(-50%);bottom:-62px;width:auto;min-height:48px;padding:0 22px;background:#fff;color:#14202a;border-radius:24px;box-shadow:none}
 .locnote a[href="privacy.html"],.notice a[href="privacy.html"]{white-space:nowrap}
 </style>
@@ -367,6 +367,7 @@ body{background:light-dark(#fbf4e4,#10160f)}
 </nav>
 <main>
  <div class="pg" data-pg="home">
+  <button type="button" id="vopen" class="vcard" aria-label="15초 소개 영상 보기 (누르면 크게 재생)"><span class="vthumb"><img src="media/promo-poster.jpg" alt="" width="540" height="960"><span class="vplay">▶</span></span><span class="vtx"><b>🎬 15초 소개 영상</b><small>처음이세요? 누르면 크게 재생돼요</small></span><span class="vgo">›</span></button>
   <section class="box">
     <h2 class="hometitle">무엇을 도와드릴까요?</h2>
     <div class="tiles">
@@ -390,10 +391,6 @@ body{background:light-dark(#fbf4e4,#10160f)}
     <p class="hint" style="font-size:13px">병원이 직접 입력한 숫자라 실제와 다를 수 있어요. 가기 전에 꼭 전화로 확인하고, 위급하면 먼저 119에 전화하세요. 출처: 국립중앙의료원 전국 응급의료기관 정보 조회 서비스(공공데이터포털)</p>
       </details>
     </div>
-  </section>
-  <section class="box promo">
-    <button type="button" id="vopen" class="vthumb" aria-label="골목병원 소개 영상 보기"><img src="media/promo-poster.jpg" alt="" width="540" height="960" loading="lazy"><span class="vplay">▶</span></button>
-    <div><h2 style="margin:0 0 4px">🎬 골목병원 소개 영상</h2><p class="hint" style="margin:0">15초 · 누르면 크게 재생돼요<br>(자동 재생 안 해요)</p></div>
   </section>
   <section class="box homeshare">
     <button type="button" id="share" style="background:light-dark(#fff,#0f1416);color:var(--main)">📤 이 앱 공유하기 (카톡·문자)</button>
