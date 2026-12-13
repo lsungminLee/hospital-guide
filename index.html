@@ -289,6 +289,19 @@ main{padding-bottom:170px}
 .hc{flex-wrap:wrap;padding:10px 12px}.hc .hm{flex:1 1 100%}.hc .bt{flex:1 1 100%;gap:8px}
 .hc .bt a,.hc .bt .fav{flex:1;width:auto;height:48px;flex-direction:row;gap:6px;font-size:18px}
 .hc .bt a small,.hc .bt .fav small{font-size:15px;margin:0;white-space:nowrap}.hc .bt a,.hc .bt .fav{padding:0 6px;min-width:0;gap:4px;font-size:16px}
+/* 12-13 첫 화면 다듬기: 위 블록 작게, 홈에서 바로 증상 입력, 119+메뉴는 아래 한 덩어리 */
+header .guide{display:none}
+header{padding-bottom:64px}header .hero .txt{padding:12px 14px}
+header .brand{gap:8px}header .brand .pin{padding-bottom:6px}header .brand .pin img{width:40px;height:40px;border-radius:10px;transform:translateY(-2px)}header .brand .pin::after{left:6px;right:6px;height:5px}
+header .brand h1{font-size:28px;line-height:1.1}
+header .hero p.sub1{margin:2px 0 0;font-size:16px;font-weight:700;color:#0a4d30}
+header .hero p.svc{display:block;margin:8px 0 0;font-size:13px;padding:4px 8px}
+.hsearch{margin-top:10px}.hsearch input{font-size:17px;background:#fff;border-color:#e2d5b6;color:#14202a}
+.homeshare button{width:100%;margin-top:8px}.homeshare #share{margin-top:0}
+.locnote{font-size:14px;line-height:1.55;color:var(--mute);background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0 0}
+.bnav{padding-top:66px}.bnav button{min-height:54px}
+.sos{left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));justify-content:center;min-height:52px;border:0;border-radius:14px;box-shadow:none;font-size:20px}
+main{padding-bottom:150px}
 </style>
 </head>
 <body>
@@ -296,14 +309,10 @@ main{padding-bottom:170px}
 <header>
  <div id="adtop"></div>
  <div class="hero"><div class="txt">
-  <div class="brand"><span class="pin"><img src="icons/logo-mark.png" alt="골목병원 로고" width="52" height="52"></span><div><h1>골목병원</h1><span class="sub">지금 문 연 <span style="white-space:nowrap">병원·약국</span> 찾기</span></div></div>
-  <p class="svc">ℹ️ 진료하는 병원이 아닌 <b>병원 안내 서비스</b>예요<br><small>옛 이름: 병원가이드</small></p>
-  <p class="ask">어디가 아프세요?</p>
-  <p>증상이나 병명을 쓰면 가 볼 진료과와 동네 병원을 알려드려요.</p>
-  <button type="button" id="share" style="margin-top:14px;background:light-dark(#fff,#0f1416);color:var(--main)">📤 이 앱 공유하기 (카톡·문자)</button>
-  <button type="button" id="install" style="margin-top:8px;display:none;background:#ffe27a;color:#14202a">📲 휴대폰에 앱으로 설치하기</button>
-  <p id="installmsg" style="font-size:14px;margin:6px 0 0"></p>
-  <p id="sharemsg" style="font-size:14px;margin:6px 0 0"></p>
+  <div class="brand"><span class="pin"><img src="icons/logo-pin.png" alt="골목병원 로고" width="40" height="40"></span><h1>골목병원</h1></div>
+  <p class="sub1">지금 문 연 병원·약국 찾기</p>
+  <p class="svc">ℹ️ 병원 안내 서비스예요 · 옛 이름: 병원가이드</p>
+  <form id="hf" class="row hsearch"><input id="hq" type="search" enterkeyhint="search" placeholder="어디가 아프세요? 예) 두통" autocomplete="off" aria-label="증상 또는 병명"><button type="submit">찾기</button></form>
  </div>
  <svg class="guide" viewBox="0 0 160 200" role="img" aria-label="병원 안내를 도와주는 안내원 그림">
   <ellipse cx="80" cy="194" rx="52" ry="6" fill="#000" opacity=".15"/>
@@ -375,6 +384,13 @@ main{padding-bottom:170px}
       </details>
     </div>
   </section>
+  <section class="box homeshare">
+    <button type="button" id="share" style="background:light-dark(#fff,#0f1416);color:var(--main)">📤 이 앱 공유하기 (카톡·문자)</button>
+    <button type="button" id="install" style="margin-top:8px;display:none;background:#ffe27a;color:#14202a">📲 휴대폰에 앱으로 설치하기</button>
+    <p id="installmsg" style="font-size:14px;margin:6px 0 0"></p>
+    <p id="sharemsg" style="font-size:14px;margin:6px 0 0"></p>
+    <p class="locnote">🔒 내 위치는 허용하실 때만, 가까운 병원·응급실을 찾는 데 써요. 위치는 휴대폰 안에서만 계산하고 서버에 보내거나 저장하지 않아요. 회원가입도 없어요. 단, 지도·길찾기·택시 버튼을 누르면 그 서비스(네이버·카카오·구글)에 내 위치가 전달돼요.</p>
+  </section>
   <div class="adslot"></div>
  </div>
 
@@ -402,6 +418,7 @@ main{padding-bottom:170px}
       <button type="button" id="gps">📍 내 위치로 찾기</button>
     </div>
     <p class="hint" id="gpsmsg">내 위치나 동네 이름으로 가까운 병원을 찾아요.</p>
+    <p class="locnote">🔒 내 위치는 허용하실 때만, 가까운 병원·응급실을 찾는 데 써요. 위치는 휴대폰 안에서만 계산하고 서버에 보내거나 저장하지 않아요. 회원가입도 없어요. 단, 지도·길찾기·택시 버튼을 누르면 그 서비스(네이버·카카오·구글)에 내 위치가 전달돼요.</p>
     <div class="row" style="margin-top:10px">
       <input id="area" type="search" enterkeyhint="search" placeholder="또는 동네 이름 예) 수원 영통동" autocomplete="off" aria-label="동네 이름">
       <button type="button" id="areago" style="width:auto;flex:none;padding:0 20px">확인</button>
@@ -905,6 +922,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b
   if(b.id==="hdept"){hAll=false;hosp()}
   if(b.dataset.taxi){$("#dest").value=b.dataset.taxi;go("taxi");$("#taxi").scrollIntoView({behavior:"smooth",block:"start"})}});
 $("#f").addEventListener("submit",ev=>{ev.preventDefault();show($("#q").value)});
+$("#hf").addEventListener("submit",ev=>{ev.preventDefault();const v=$("#hq").value.trim();go("find");$("#q").value=v;if(v)show(v);else $("#q").focus()});
 $("#area").addEventListener("input",()=>{apos=null;$("#areamsg").textContent="";maps()});
 $("#area").addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();areaGo()}});
 setTimeout(()=>{if(norm($("#area").value)&&!apos)areaGo(true)},300);
