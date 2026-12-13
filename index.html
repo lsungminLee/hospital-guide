@@ -308,6 +308,7 @@ body{background:light-dark(#fbf4e4,#10160f)}
 #howbox .hb2{background:var(--card);color:var(--ink);border-radius:20px;padding:20px;max-width:420px;width:100%;box-shadow:0 12px 30px rgb(0 0 0/.3)}
 #howbox .ht{display:block;font-size:22px;color:var(--main);margin-bottom:6px}#howbox ol{margin:8px 0;padding-left:24px;font-size:19px;line-height:1.6}#howbox li{margin:6px 0}
 #howbox .hn{font-size:15px;color:var(--mute);margin:8px 0 12px}#howbox button{width:100%;min-height:54px;font-size:19px}
+.promo video{display:block;width:min(100%,300px);height:auto;aspect-ratio:9/16;margin:8px auto 0;border-radius:16px;background:#000;box-shadow:0 4px 0 var(--ledge),0 10px 20px var(--sh)}
 </style>
 </head>
 <body>
@@ -388,6 +389,11 @@ body{background:light-dark(#fbf4e4,#10160f)}
     <p class="hint" style="font-size:13px">병원이 직접 입력한 숫자라 실제와 다를 수 있어요. 가기 전에 꼭 전화로 확인하고, 위급하면 먼저 119에 전화하세요. 출처: 국립중앙의료원 전국 응급의료기관 정보 조회 서비스(공공데이터포털)</p>
       </details>
     </div>
+  </section>
+  <section class="box promo">
+    <h2 style="margin-top:0">🎬 골목병원 소개 영상</h2>
+    <p class="hint" style="margin-top:0">15초 · 누르면 재생돼요 (자동 재생 안 해요)</p>
+    <video controls playsinline preload="none" poster="media/promo-poster.jpg" width="540" height="960"><source src="media/promo.mp4" type="video/mp4">이 휴대폰에서는 영상을 볼 수 없어요.</video>
   </section>
   <section class="box homeshare">
     <button type="button" id="share" style="background:light-dark(#fff,#0f1416);color:var(--main)">📤 이 앱 공유하기 (카톡·문자)</button>
