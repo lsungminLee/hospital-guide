@@ -139,9 +139,9 @@ details.tip{margin-top:10px;font-size:14px;color:var(--mute)}details.tip summary
 /* 그림 꾸미기 */
 .box[data-ico]{position:relative}.box[data-ico]::before{content:'';position:absolute;top:16px;right:16px;width:58px;height:58px;border-radius:var(--icr,50%);background:var(--ic) var(--isvg) center/32px no-repeat;box-shadow:0 6px 14px color-mix(in srgb,var(--ic) 35%,transparent)}.box[data-ico]>.step,.box[data-ico]>h2:first-of-type{padding-right:70px}.box[data-ico]>h2:first-child{min-height:58px;display:flex;align-items:center}
 .box[data-ico=sos]{--ic:#d93a3a;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 18v-6a5 5 0 0 1 10 0v6'/%3E%3Cpath d='M5 18h14v3H5z'/%3E%3Cpath d='M12 2v2M4.5 5.5l1.4 1.4M19.5 5.5l-1.4 1.4'/%3E%3C/svg%3E")}
-.box[data-ico=search],.tile[data-ico=search]{--ic:#0b8fb0;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-5-5M11 8v6M8 11h6'/%3E%3C/svg%3E")}
+.box[data-ico=search],.tile[data-ico=search]{--ic:#0b8fb0;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-5-5'/%3E%3C/svg%3E")}
 .box[data-ico=result]{--ic:#2e9e6a;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3H4v6a5 5 0 0 0 10 0V3h-1'/%3E%3Cpath d='M9 14v1a5 5 0 0 0 10 0v-3'/%3E%3Ccircle cx='19' cy='10' r='2'/%3E%3C/svg%3E")}
-.box[data-ico=map],.tile[data-ico=map]{--ic:#ef7d1a;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z'/%3E%3Cpath d='M12 7v6M9 10h6'/%3E%3C/svg%3E")}
+.box[data-ico=map],.tile[data-ico=map]{--ic:#ef7d1a;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E")}
 .box[data-ico=flow],.tile[data-ico=flow]{--ic:#7a5cc7;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='18' rx='2'/%3E%3Cpath d='M9 4V2h6v2M9 11h6M9 15h4'/%3E%3C/svg%3E")}
 .box[data-ico=taxi],.tile[data-ico=taxi]{--ic:#d99000;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 16v-5l2-5h10l2 5v5'/%3E%3Cpath d='M3 16h18v3H3zM10 3h4v3'/%3E%3Ccircle cx='7.5' cy='13' r='.5'/%3E%3Ccircle cx='16.5' cy='13' r='.5'/%3E%3C/svg%3E")}
 .box[data-ico=aff]{--ic:#d94c84;--isvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l-1 13H6z'/%3E%3Cpath d='M9 8V6a3 3 0 0 1 6 0v2'/%3E%3C/svg%3E")}
@@ -176,7 +176,7 @@ header h1,header .hero p{color:#fff;text-shadow:0 2px 6px rgb(0 0 0/.45)}header 
 header #adtop{background:rgb(6 52 70/.78)}
 header h1,header .hero p,header .hero button{word-break:keep-all}@media(max-width:480px){header .hero{gap:6px}header .hero .txt{padding:12px}header .guide{width:92px}header h1{font-size:29px}header .hero button{font-size:16px;padding:0 10px}}
 /* 상담 도우미(규칙 기반 대화, 진짜 AI 아님) */
-:root{--face:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 30 80 80'%3E%3Ccircle cx='80' cy='78' r='34' fill='%23f8d3b0'/%3E%3Cpath d='M46 76c0-24 16-38 34-38s34 14 34 38c-6-12-18-18-34-18s-28 6-34 18z' fill='%233b2a20'/%3E%3Cpath d='M54 50h52v-8a26 12 0 0 0-52 0z' fill='%23fff'/%3E%3Cpath d='M76 43h8M80 39v8' stroke='%23d93a3a' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='80' r='4' fill='%232a1d15'/%3E%3Ccircle cx='92' cy='80' r='4' fill='%232a1d15'/%3E%3Ccircle cx='60' cy='90' r='5' fill='%23f2a08a' opacity='.6'/%3E%3Ccircle cx='100' cy='90' r='5' fill='%23f2a08a' opacity='.6'/%3E%3Cpath d='M70 94q10 9 20 0' stroke='%232a1d15' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+:root{--face:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 30 80 80'%3E%3Ccircle cx='80' cy='78' r='34' fill='%23f8d3b0'/%3E%3Cpath d='M46 76c0-24 16-38 34-38s34 14 34 38c-6-12-18-18-34-18s-28 6-34 18z' fill='%233b2a20'/%3E%3Cpath d='M54 50h52v-8a26 12 0 0 0-52 0z' fill='%23fff'/%3E%3Ccircle cx='68' cy='80' r='4' fill='%232a1d15'/%3E%3Ccircle cx='92' cy='80' r='4' fill='%232a1d15'/%3E%3Ccircle cx='60' cy='90' r='5' fill='%23f2a08a' opacity='.6'/%3E%3Ccircle cx='100' cy='90' r='5' fill='%23f2a08a' opacity='.6'/%3E%3Cpath d='M70 94q10 9 20 0' stroke='%232a1d15' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
 .cbopen{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;min-height:72px;padding:10px 16px;border-radius:16px;background:linear-gradient(135deg,#0b8fb0,#0b5c78);color:#fff;text-align:left;box-shadow:0 6px 16px rgb(11 92 120/.25)}
 .cbopen .fa{flex:none;width:50px;height:50px;border-radius:50%;background:#fff var(--face) center/100% no-repeat}
 .cbopen b{display:block;font-size:19px;line-height:1.3}.cbopen small{display:block;font-size:14px;font-weight:400;opacity:.92;line-height:1.4}
@@ -298,10 +298,12 @@ header .hero p.sub1{margin:2px 0 0;font-size:16px;font-weight:700;color:#0a4d30}
 header .hero p.svc{display:block;margin:8px 0 0;font-size:13px;padding:4px 8px}
 .hsearch{margin-top:10px}.hsearch input{font-size:17px;background:#fff;border-color:#e2d5b6;color:#14202a}
 .homeshare button{width:100%;margin-top:8px}.homeshare #share{margin-top:0}
-.locnote{font-size:14px;line-height:1.55;color:var(--mute);background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0 0}
+.locnote{font-size:14px;line-height:1.55;color:var(--mute);background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0 0}.locnote a,.notice a{color:var(--main);font-weight:700}
 .bnav{padding-top:66px}.bnav button{min-height:54px}
 .sos{left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));justify-content:center;min-height:52px;border:0;border-radius:14px;box-shadow:none;font-size:20px}
 main{padding-bottom:150px}
+/* 12-13 의료기관 오해 방지: 배경 십자 무늬 없애고 단색으로 */
+body{background:light-dark(#fbf4e4,#10160f)}
 </style>
 </head>
 <body>
@@ -312,18 +314,17 @@ main{padding-bottom:150px}
   <div class="brand"><span class="pin"><img src="icons/logo-pin.png" alt="골목병원 로고" width="40" height="40"></span><h1>골목병원</h1></div>
   <p class="sub1">지금 문 연 병원·약국 찾기</p>
   <p class="svc">ℹ️ 병원 안내 서비스예요 · 옛 이름: 병원가이드</p>
-  <form id="hf" class="row hsearch"><input id="hq" type="search" enterkeyhint="search" placeholder="어디가 아프세요? 예) 두통" autocomplete="off" aria-label="증상 또는 병명"><button type="submit">찾기</button></form>
+  <form id="hf" class="row hsearch"><input id="hq" type="search" enterkeyhint="search" placeholder="어디가 아프세요?" autocomplete="off" aria-label="증상 또는 병명"><button type="submit">찾기</button></form>
  </div>
  <svg class="guide" viewBox="0 0 160 200" role="img" aria-label="병원 안내를 도와주는 안내원 그림">
   <ellipse cx="80" cy="194" rx="52" ry="6" fill="#000" opacity=".15"/>
   <path d="M30 196c0-46 22-70 50-70s50 24 50 70z" fill="#fff"/>
   <path d="M68 128l12 22 12-22" fill="#e6f2f6"/>
-  <rect x="70" y="150" width="20" height="20" rx="3" fill="#fff" stroke="#d93a3a" stroke-width="3"/>
-  <path d="M80 154v12M74 160h12" stroke="#d93a3a" stroke-width="3" stroke-linecap="round"/>
+  
   <rect x="70" y="104" width="20" height="24" rx="8" fill="#f4c7a1"/>
   <circle cx="80" cy="78" r="34" fill="#f8d3b0"/>
   <path d="M46 76c0-24 16-38 34-38s34 14 34 38c-6-12-18-18-34-18s-28 6-34 18z" fill="#3b2a20"/>
-  <path d="M54 50h52v-8a26 12 0 0 0-52 0z" fill="#fff"/><path d="M76 43h8M80 39v8" stroke="#d93a3a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M54 50h52v-8a26 12 0 0 0-52 0z" fill="#fff"/>
   <circle cx="68" cy="80" r="4" fill="#2a1d15"/><circle cx="92" cy="80" r="4" fill="#2a1d15"/>
   <circle cx="60" cy="90" r="5" fill="#f2a08a" opacity=".6"/><circle cx="100" cy="90" r="5" fill="#f2a08a" opacity=".6"/>
   <path d="M70 94q10 9 20 0" stroke="#2a1d15" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -389,7 +390,7 @@ main{padding-bottom:150px}
     <button type="button" id="install" style="margin-top:8px;display:none;background:#ffe27a;color:#14202a">📲 휴대폰에 앱으로 설치하기</button>
     <p id="installmsg" style="font-size:14px;margin:6px 0 0"></p>
     <p id="sharemsg" style="font-size:14px;margin:6px 0 0"></p>
-    <p class="locnote">🔒 내 위치는 허용하실 때만, 가까운 병원·응급실을 찾는 데 써요. 위치는 휴대폰 안에서만 계산하고 서버에 보내거나 저장하지 않아요. 회원가입도 없어요. 단, 지도·길찾기·택시 버튼을 누르면 그 서비스(네이버·카카오·구글)에 내 위치가 전달돼요.</p>
+    <p class="locnote">🔒 내 위치는 허용하실 때만, 가까운 병원·약국·응급실을 찾는 데 써요. 위치는 휴대폰 안에서만 계산하고 서버에 보내거나 저장하지 않아요. 회원가입도 없어요. 단, 구글·네이버 지도 버튼을 누르면 그 지도 서비스에 내 위치가 전달되고, 동네 이름으로 찾으면 그 이름이 오픈스트리트맵 검색으로 보내져요. 카카오T 택시 버튼은 앱만 열고 위치는 보내지 않아요. <a href="privacy.html">개인정보처리방침 보기</a></p>
   </section>
   <div class="adslot"></div>
  </div>
@@ -418,7 +419,7 @@ main{padding-bottom:150px}
       <button type="button" id="gps">📍 내 위치로 찾기</button>
     </div>
     <p class="hint" id="gpsmsg">내 위치나 동네 이름으로 가까운 병원을 찾아요.</p>
-    <p class="locnote">🔒 내 위치는 허용하실 때만, 가까운 병원·응급실을 찾는 데 써요. 위치는 휴대폰 안에서만 계산하고 서버에 보내거나 저장하지 않아요. 회원가입도 없어요. 단, 지도·길찾기·택시 버튼을 누르면 그 서비스(네이버·카카오·구글)에 내 위치가 전달돼요.</p>
+    <p class="locnote">🔒 내 위치는 허용하실 때만, 가까운 병원·약국·응급실을 찾는 데 써요. 위치는 휴대폰 안에서만 계산하고 서버에 보내거나 저장하지 않아요. 회원가입도 없어요. 단, 구글·네이버 지도 버튼을 누르면 그 지도 서비스에 내 위치가 전달되고, 동네 이름으로 찾으면 그 이름이 오픈스트리트맵 검색으로 보내져요. 카카오T 택시 버튼은 앱만 열고 위치는 보내지 않아요. <a href="privacy.html">개인정보처리방침 보기</a></p>
     <div class="row" style="margin-top:10px">
       <input id="area" type="search" enterkeyhint="search" placeholder="또는 동네 이름 예) 수원 영통동" autocomplete="off" aria-label="동네 이름">
       <button type="button" id="areago" style="width:auto;flex:none;padding:0 20px">확인</button>
@@ -507,7 +508,7 @@ main{padding-bottom:150px}
  </div>
 
   <p id="adask"></p>
-  <p class="notice"><b>꼭 읽어주세요.</b> 이 앱은 진료과를 고를 때 참고하라고 만든 안내용이에요. 의사의 진단이나 치료를 대신하지 않아요. 증상이 심하거나 갑자기 나빠지면 바로 119(응급)에 전화하세요. 병원 운영 시간과 진료 여부는 방문 전에 병원에 꼭 확인하세요.</p>
+  <p class="notice"><b>꼭 읽어주세요.</b> 이 앱은 진료과를 고를 때 참고하라고 만든 안내용이에요. 의사의 진단이나 치료를 대신하지 않아요. 증상이 심하거나 갑자기 나빠지면 바로 119(응급)에 전화하세요. 병원 운영 시간과 진료 여부는 방문 전에 병원에 꼭 확인하세요. <a href="privacy.html">개인정보처리방침</a></p>
 </main>
 
 <script>
