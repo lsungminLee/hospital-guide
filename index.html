@@ -304,6 +304,10 @@ header .hero p.svc{display:block;margin:8px 0 0;font-size:13px;padding:4px 8px}
 main{padding-bottom:150px}
 /* 12-13 의료기관 오해 방지: 배경 십자 무늬 없애고 단색으로 */
 body{background:light-dark(#fbf4e4,#10160f)}
+#howbox{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:16px;background:rgb(0 0 0/.45)}#howbox.on{display:flex}
+#howbox .hb2{background:var(--card);color:var(--ink);border-radius:20px;padding:20px;max-width:420px;width:100%;box-shadow:0 12px 30px rgb(0 0 0/.3)}
+#howbox .ht{display:block;font-size:22px;color:var(--main);margin-bottom:6px}#howbox ol{margin:8px 0;padding-left:24px;font-size:19px;line-height:1.6}#howbox li{margin:6px 0}
+#howbox .hn{font-size:15px;color:var(--mute);margin:8px 0 12px}#howbox button{width:100%;min-height:54px;font-size:19px}
 </style>
 </head>
 <body>
@@ -626,6 +630,14 @@ function show(t){
 }
 function recent(){const r=store.get();$("#recent").innerHTML=r.length?`<span class="hint" style="width:100%;margin:0">최근 검색</span>`+r.map(x=>`<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join(""):""}
 let deferred=null;
+// 설치 창이 바로 안 뜰 때: 화면 가운데 큰 안내 상자(아래 119·메뉴에 가리지 않게)
+function showHow(){let d=document.getElementById("howbox");if(!d){d=document.createElement("div");d.id="howbox";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");document.body.append(d)}
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),sam=/SamsungBrowser/i.test(navigator.userAgent);
+  const steps=ios?["아래 가운데 <b>공유 버튼(□↑)</b>을 눌러요","<b>'홈 화면에 추가'</b>를 눌러요","오른쪽 위 <b>'추가'</b>를 눌러요"]
+   :sam?["아래 오른쪽 <b>메뉴(≡)</b>를 눌러요","<b>'현재 페이지 추가'</b>를 눌러요","<b>'홈 화면'</b>을 골라요"]
+   :["오른쪽 위 <b>점 3개(⋮)</b>를 눌러요","<b>'앱 설치'</b> 또는 <b>'홈 화면에 추가'</b>를 눌러요","<b>'설치'</b>를 눌러요"];
+  d.innerHTML=`<div class="hb2"><b class="ht">📲 이렇게 설치해요</b><ol>${steps.map(x=>`<li>${x}</li>`).join("")}</ol><p class="hn">이미 홈 화면에 골목병원 아이콘이 있으면 그걸 눌러 쓰시면 돼요.</p><button type="button" id="howx">알겠어요</button></div>`;
+  d.classList.add("on");document.getElementById("howx").onclick=()=>d.classList.remove("on");d.onclick=e=>{if(e.target===d)d.classList.remove("on")}}
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 const inFrame=(()=>{try{return window.self!==window.top}catch(x){return true}})();
 const UA=navigator.userAgent;
@@ -636,7 +648,7 @@ if(inFrame){$("#install").style.display="inline-block";$("#install").addEventLis
 if(!standalone&&!inFrame){
   $("#install").style.display="inline-block";
   window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
-  $("#install").addEventListener("click",async()=>{if(!deferred){$("#installmsg").textContent=how;return}
+  $("#install").addEventListener("click",async()=>{if(!deferred){$("#installmsg").textContent=how;showHow();return}
     deferred.prompt();const r=await deferred.userChoice;deferred=null;$("#install").style.display="none";
     $("#installmsg").textContent=r.outcome==="accepted"?"설치했어요. 홈 화면의 '골목병원' 아이콘으로 여세요.":"나중에 다시 눌러 설치할 수 있어요."});
   window.addEventListener("appinstalled",()=>{$("#install").style.display="none"});
