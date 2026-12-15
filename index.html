@@ -1093,9 +1093,10 @@ window.addEventListener("hashchange",()=>{if(!box.hidden)close()})})();
 #tpop .tsec{flex:1;font-size:14px;color:var(--mute)}
 #tpop .tx{min-height:44px;min-width:44px;padding:0 12px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);font-size:16px;font-weight:700;margin:0;width:auto}
 #tpop .tb{display:flex;gap:12px;align-items:center;padding:10px 14px 14px;text-decoration:none;color:inherit}
-#tpop .tb img{flex:none;width:110px;height:110px;object-fit:cover;border-radius:14px}
+#tpop .tb img{flex:none;width:80px;height:80px;object-fit:cover;border-radius:14px}
 #tpop .tb .ic{flex:none;width:76px;height:76px;border-radius:18px;background:var(--soft);display:grid;place-items:center;font-size:40px}
 #tpop .tt b{display:block;font-size:20px;line-height:1.25;word-break:keep-all}
+#tpop .tf{list-style:none;margin:4px 0 0;padding:0;font-size:14.5px;line-height:1.4;color:var(--ink)}#tpop .tf li{display:flex;gap:6px;word-break:keep-all}#tpop .tb img{align-self:flex-start}
 #tpop .tt small{display:block;font-size:15px;color:var(--mute);margin-top:4px;line-height:1.4;word-break:keep-all}
 #tpop .tt .go{display:inline-flex;align-items:center;min-height:40px;margin-top:8px;padding:0 14px;border-radius:12px;background:var(--main);color:light-dark(#fff,#0f1416);font-weight:700;font-size:15.5px}
 #tpop .why{font-size:12px;color:var(--mute);margin:-6px 14px 10px}
@@ -1119,7 +1120,9 @@ window.addEventListener("hashchange",()=>{if(!box.hidden)close()})})();
   {
     const x=hs[Math.floor(Math.random()*hs.length)],tel=(x.tel||"").replace(/[^0-9]/g,"");
     const img=(Array.isArray(x.img)?x.img:[x.img]).filter(okUrl)[0]||"",link=okUrl(x.link)?x.link:(tel?"tel:"+tel:"");
-    const inner=`${img?`<img src="${esc(img)}" alt="${esc(x.name)} 광고">`:`<span class="ic" aria-hidden="true">📣</span>`}<span class="tt"><b>${esc(x.name)}</b>${x.text?`<small>${esc(x.text)}</small>`:""}${link?`<span class="go">${link.startsWith("tel:")?"📞 전화하기":"자세히 보기 ›"}</span>`:""}</span>`;
+    // 의료광고 심의 걱정 없게 사실 정보만: 병원 이름·주소·진료과목·진료시간·전화번호 (치료 효과·후기·'최고' 같은 문구는 안 보여 줌)
+    const li=[["📍",x.addr],["🩺",x.dept],["🕘",x.hours],["📞",x.tel]].filter(r=>r[1]).map(r=>`<li><span aria-hidden="true">${r[0]}</span>${esc(r[1])}</li>`).join("");
+    const inner=`${img?`<img src="${esc(img)}" alt="${esc(x.name)}">`:""}<span class="tt"><b>${esc(x.name)}</b>${li?`<ul class="tf">${li}</ul>`:""}${link?`<span class="go">${link.startsWith("tel:")?"📞 전화하기":"자세히 보기 ›"}</span>`:""}</span>`;
     body=(link?`<a class="tb" href="${esc(link)}" ${link.startsWith("tel:")?"":`target="_blank" rel="noopener sponsored"`}>${inner}</a>`:`<div class="tb">${inner}</div>`)+`<p class="why">광고비를 받고 싣는 광고예요. 앱이 추천하는 병원이 아니에요.</p>`;
   }
   box.innerHTML=`<div class="tp" role="region" aria-label="광고"><div class="tph"><span class="tag">광고</span><span class="tsec">5초 뒤 자동으로 닫혀요</span><button type="button" class="tx" aria-label="광고 닫기">✕ 닫기</button></div>${body}<div class="bar"><i></i></div></div>`;
