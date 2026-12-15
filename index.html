@@ -1083,11 +1083,11 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden)close()
 window.addEventListener("hashchange",()=>{if(!box.hidden)close()})})();
 </script>
 <style>
-/* 홈 맨 위 잠깐 광고 카드: 하루 한 번, 5초 뒤 자동으로 닫힘. 119·아래 메뉴는 가리지 않음 */
-#tpop{position:fixed;top:0;left:0;right:0;z-index:60;padding:10px 10px 0;pointer-events:none}
+/* 홈 잠깐 광고 카드: 증상 입력칸 바로 아래에 떠요. 하루 한 번, 5초 뒤 자동으로 닫힘. 입력칸·119·아래 메뉴는 가리지 않음 */
+#tpop{position:absolute;left:0;right:0;z-index:60;padding:0 10px;pointer-events:none}
 #tpop .tp{pointer-events:auto;position:relative;max-width:520px;margin:0 auto;background:var(--card);color:var(--ink);border:3px solid var(--coral);border-radius:20px;box-shadow:0 10px 28px rgb(0 0 0/.28);overflow:hidden}
-@media(prefers-reduced-motion:no-preference){#tpop .tp{animation:tpin .45s ease-out}@keyframes tpin{from{transform:translateY(-110%)}}}
-#tpop.out .tp{transition:transform .3s ease-in,opacity .3s;transform:translateY(-110%);opacity:0}
+@media(prefers-reduced-motion:no-preference){#tpop .tp{animation:tpin .45s ease-out}@keyframes tpin{from{opacity:0;transform:translateY(-14px)}}}
+#tpop.out .tp{transition:transform .3s ease-in,opacity .3s;transform:translateY(-14px);opacity:0}
 #tpop .tph{display:flex;align-items:center;gap:8px;padding:8px 8px 0 14px}
 #tpop .tag{font-size:13px;font-weight:700;color:#fff;background:var(--coral);border-radius:8px;padding:2px 8px}
 #tpop .tsec{flex:1;font-size:14px;color:var(--mute)}
@@ -1104,7 +1104,7 @@ window.addEventListener("hashchange",()=>{if(!box.hidden)close()})})();
 </style>
 <div id="tpop" hidden aria-live="polite"></div>
 <script>
-// 홈 맨 위 잠깐 광고: 병원 광고(ads.js의 house.pop → 없으면 house.top) 우선, 없으면 '광고 문의' 안내.
+// 홈 잠깐 광고: 병원 광고(ads.js의 house.pop → 없으면 house.top)가 있을 때만 떠요. 없으면 아무것도 안 떠요(광고 문의는 아래 배너).
 // 하루 한 번만, 5초 뒤 자동으로 닫혀요. 닫기 버튼은 처음부터 보여요.
 (()=>{
   const A=window.ADS,box=document.querySelector("#tpop");if(!A||!box||A.popup===false)return;
@@ -1114,19 +1114,16 @@ window.addEventListener("hashchange",()=>{if(!box.hidden)close()})})();
   const pg=(location.hash||"").replace("#","");if(pg&&pg!=="home")return;
   const H=A.house||{},okUrl=u=>/^(https:\/\/|ads\/)/.test(u||"");
   const hs=[...(H.pop||[]),...(H.top||[])].filter(x=>x&&x.name&&(!x.until||x.until>=today));
+  if(!hs.length)return;
   let body="";
-  if(hs.length){
+  {
     const x=hs[Math.floor(Math.random()*hs.length)],tel=(x.tel||"").replace(/[^0-9]/g,"");
     const img=(Array.isArray(x.img)?x.img:[x.img]).filter(okUrl)[0]||"",link=okUrl(x.link)?x.link:(tel?"tel:"+tel:"");
     const inner=`${img?`<img src="${esc(img)}" alt="${esc(x.name)} 광고">`:`<span class="ic" aria-hidden="true">📣</span>`}<span class="tt"><b>${esc(x.name)}</b>${x.text?`<small>${esc(x.text)}</small>`:""}${link?`<span class="go">${link.startsWith("tel:")?"📞 전화하기":"자세히 보기 ›"}</span>`:""}</span>`;
     body=(link?`<a class="tb" href="${esc(link)}" ${link.startsWith("tel:")?"":`target="_blank" rel="noopener sponsored"`}>${inner}</a>`:`<div class="tb">${inner}</div>`)+`<p class="why">광고비를 받고 싣는 광고예요. 앱이 추천하는 병원이 아니에요.</p>`;
-  }else{
-    const C=A.contact||{},em=Array.isArray(C.email)?C.email.join("@"):(C.email||"");
-    if(!/^[^@\s]+@[^@\s]+$/.test(em))return;
-    const mail=`mailto:${em}?subject=${encodeURIComponent("골목병원 광고 문의")}&body=${encodeURIComponent("병원 이름:\n연락처:\n원하는 광고 자리(맨 위 잠깐 광고/위/아래):\n광고 기간:\n문의 내용:\n")}`;
-    body=`<a class="tb" href="${esc(mail)}"><span class="ic" aria-hidden="true">📣</span><span class="tt"><b>우리 동네 병원을 알려 보세요</b><small>이 자리에 병원 광고를 실을 수 있어요.<br>월 정액 · 첫 달 무료</small><span class="go">✉️ 광고 문의</span></span></a>`;
   }
   box.innerHTML=`<div class="tp" role="region" aria-label="광고"><div class="tph"><span class="tag">광고</span><span class="tsec">5초 뒤 자동으로 닫혀요</span><button type="button" class="tx" aria-label="광고 닫기">✕ 닫기</button></div>${body}<div class="bar"><i></i></div></div>`;
+  const hf=document.querySelector("#hf");box.style.top=((hf?hf.getBoundingClientRect().bottom:0)+scrollY+10)+"px";
   box.hidden=false;try{localStorage.setItem(K,today)}catch(e){}
   let t,left=5;const sec=box.querySelector(".tsec");
   const close=()=>{clearInterval(t);box.classList.add("out");setTimeout(()=>{box.hidden=true;box.innerHTML=""},320)};
