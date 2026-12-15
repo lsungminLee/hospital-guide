@@ -1128,9 +1128,9 @@ window.addEventListener("hashchange",()=>{if(!box.hidden)close()})})();
   box.innerHTML=`<div class="tp" role="region" aria-label="광고"><div class="tph"><span class="tag">광고</span><span class="tsec">5초 뒤 자동으로 닫혀요</span><button type="button" class="tx" aria-label="광고 닫기">✕ 닫기</button></div>${body}<div class="bar"><i></i></div></div>`;
   const hf=document.querySelector("#hf");box.style.top=((hf?hf.getBoundingClientRect().bottom:0)+scrollY+10)+"px";
   box.hidden=false;try{localStorage.setItem(K,today)}catch(e){}
-  let t,left=5;const sec=box.querySelector(".tsec");
+  let t,left=5;
   const close=()=>{clearInterval(t);box.classList.add("out");setTimeout(()=>{box.hidden=true;box.innerHTML=""},320)};
-  t=setInterval(()=>{if(document.hidden)return;left--;if(left<=0)close();else sec.textContent=left+"초 뒤 자동으로 닫혀요"},1000);
+  t=setInterval(()=>{if(document.hidden)return;left--;if(left<=0)close()},1000);
   box.querySelector(".tx").addEventListener("click",close);
   box.querySelector(".tb").addEventListener("click",()=>setTimeout(close,300));
   window.addEventListener("hashchange",close,{once:true});
